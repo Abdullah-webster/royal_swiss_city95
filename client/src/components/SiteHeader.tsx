@@ -154,7 +154,7 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
               <img src="/logo.webp?v=2" alt="Royal Swiss City" width={48} height={48} />
               <div>
                 <span className="luxury-drawer-title">ROYAL SWISS CITY</span>
-                <span className="luxury-drawer-sub">HRL CONSTRUCTION PVT LTD</span>
+                <span className="luxury-drawer-sub">HABIB RAFIQ CONSTRUCTION PVT LTD</span>
               </div>
             </div>
             <button className="luxury-drawer-close" onClick={() => setMenuOpen(false)} aria-label="Close Menu">

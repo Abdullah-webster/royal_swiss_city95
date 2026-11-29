@@ -24,9 +24,9 @@ interface SEOHeadProps {
 }
 
 export function SEOHead({
-  title = "Royal Swiss City Lahore | Official Portal | HRL Construction Pvt Ltd",
-  description = "Official website of Royal Swiss City Lahore by HRL Construction Pvt Ltd. Explore luxury residential plots (3.5 & 5 Marla) on Ravi Riverfront with an official 4-year installment plan.",
-  keywords = "Royal Swiss City Lahore, payment plan, installment schedule, location map, HRL Construction Pvt Ltd, Habib Rafiq Construction Pvt Ltd, Ravi Riverfront",
+  title = "Royal Swiss City Lahore | Official Portal | HABIB RAFIQ CONSTRUCTION PVT LTD",
+  description = "Official website of Royal Swiss City Lahore by HABIB RAFIQ CONSTRUCTION PVT LTD Explore luxury residential plots (3.5 & 5 Marla) on Ravi Riverfront with an official 4-year installment plan.",
+  keywords = "Royal Swiss City Lahore, payment plan, installment schedule, location map, HABIB RAFIQ CONSTRUCTION PVT LTD, Habib Rafiq Construction Pvt Ltd, Ravi Riverfront",
   canonical = "https://royalswisscity.com/",
   ogImage = "https://royalswisscity.com/images/og-share.jpg",
   ogType = "website",
@@ -68,7 +68,7 @@ export function SEOHead({
     // Core Meta Tags
     setMeta("description", description);
     setMeta("keywords", keywords);
-    setMeta("author", "HRL Construction Pvt Ltd");
+    setMeta("author", "HABIB RAFIQ CONSTRUCTION PVT LTD");
     setMeta("viewport", "width=device-width, initial-scale=1.0, maximum-scale=5.0");
     setMeta("robots", `${noindex ? "noindex" : "index"},${nofollow ? "nofollow" : "follow"},max-snippet:-1,max-image-preview:large,max-video-preview:-1`);
     setMeta("googlebot", "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1");

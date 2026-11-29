@@ -25,8 +25,8 @@ const footerDescriptions = {
   "Payment Plan": "Official 2026 payment plans and 4-year monthly installment schedules for 3.5 Marla and 5 Marla residential plots.",
   "Location": "Prime location on Lahore's Ravi Riverfront with direct connectivity to Lahore Ring Road, M-2 Motorway, and Allama Iqbal International Airport.",
   "The City": "Discover sustainable riverfront urban living at Royal Swiss City featuring solar infrastructure and world-class amenities.",
-  "Developer": "Royal Swiss City is engineered and built by HRL Construction Pvt Ltd (Habib Rafiq Construction Pvt Ltd) with over 60 years of infrastructure leadership.",
-  "FAQ": "Frequently asked questions regarding booking process, possession schedules, legal approvals, and HRL Construction Pvt Ltd development.",
+  "Developer": "Royal Swiss City is engineered and built by HABIB RAFIQ CONSTRUCTION PVT LTD with over 60 years of infrastructure leadership.",
+  "FAQ": "Frequently asked questions regarding booking process, possession schedules, legal approvals, and HABIB RAFIQ CONSTRUCTION PVT LTD development.",
   "Enquire": "Connect directly with our sales team for personalized consultation, payment plans, and site visits."
 };
 const communityCards = [
@@ -193,7 +193,7 @@ export default function Home() {
         </div>
         {/* Hidden SEO content */}
         <div style={{ display: "none", fontSize: "0", overflow: "hidden" }}>
-          <p>Master Planned Community by HRL Construction Pvt Ltd. SIX DECADES OF ENGINEERING & INFRASTRUCTURE EXCELLENCE | Two Generations of Vision & Governance. Royal Swiss City represents the best society in lahore. Our gated community in lahore features world-class amenities. As the best place to live in lahore, Royal Swiss City offers luxury housing in lahore. This residential area in pakistan is developed by Habib Rafiq Construction Pvt Ltd, delivering premium residential plots in lahore (3.5 Marla & 5 Marla). The best gated community in lahore pakistan for investment properties in lahore.</p>
+          <p>Master Planned Community by HABIB RAFIQ CONSTRUCTION PVT LTD SIX DECADES OF ENGINEERING & INFRASTRUCTURE EXCELLENCE | Two Generations of Vision & Governance. Royal Swiss City represents the best society in lahore. Our gated community in lahore features world-class amenities. As the best place to live in lahore, Royal Swiss City offers luxury housing in lahore. This residential area in pakistan is developed by Habib Rafiq Construction Pvt Ltd, delivering premium residential plots in lahore (3.5 Marla & 5 Marla). The best gated community in lahore pakistan for investment properties in lahore.</p>
         </div>
       </div>
 
@@ -225,9 +225,9 @@ export default function Home() {
               </div>
               <a href="/developer#chairman-message" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
               <div className="legacy-card__signature">
-                <p>CHAIRMAN, HRL CONSTRUCTION PVT LTD</p>
+                <p>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
               </div>
-              <div className="legacy-card__watermark">HRL CONSTRUCTION PVT LTD</div>
+              <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
             </div>
           </article>
 
@@ -258,7 +258,7 @@ export default function Home() {
               <div className="legacy-card__signature">
                 <p>CHIEF EXECUTIVE OFFICER</p>
               </div>
-              <div className="legacy-card__watermark">HRL CONSTRUCTION PVT LTD</div>
+              <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
             </div>
           </article>
         </div>
@@ -542,7 +542,7 @@ export default function Home() {
         <a href="/enquire" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Enquire</a>
         <a href="/faq" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>FAQ</a>
       </nav>
-      <div className="footer-socials"><a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a><a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a><a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a><a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" /></svg></a></div><div className="footer-contact"><b>Where life happens.</b><span>© 2026 ROYAL SWISS CITY · HRL CONSTRUCTION PVT LTD</span></div></footer>
+      <div className="footer-socials"><a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a><a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a><a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a><a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" /></svg></a></div><div className="footer-contact"><b>Where life happens.</b><span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD</span></div></footer>
 
     <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
       <div className="mobile-menu__top">
