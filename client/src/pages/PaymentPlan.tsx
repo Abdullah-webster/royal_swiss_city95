@@ -48,7 +48,6 @@ export default function PaymentPlan() {
   const residentialPlots = [
     {
       size: "3.5 Marla",
-      dimension: "20' × 40'",
       category: "Residential",
       badge: "Pre-Launch Price",
       totalPrice: "1,850,000",
@@ -60,7 +59,6 @@ export default function PaymentPlan() {
     },
     {
       size: "5 Marla",
-      dimension: "25' × 45'",
       category: "Residential",
       badge: "Most Popular",
       totalPrice: "2,500,000",
@@ -78,14 +76,14 @@ export default function PaymentPlan() {
     "The above payment plan is cost of land only.",
     "Development charges will be 300,000/- Per Marla.",
     "These are pre-launch prices and are applicable for a limited time only.",
-    "The Management reserves the right to revise prices and payment plans without prior notice.",
+    "The Management reserves the right to revise prices, payment plans, without prior notice.",
   ];
 
   const bookingSteps = [
     {
       step: "01",
       title: "Booking (Down Payment)",
-      desc: "Submit your booking application with CNIC/NICOP and initial down payment (PKR 250,000 for 3.5 Marla / PKR 350,000 for 5 Marla).",
+      desc: "Submit your booking application with initial down payment (PKR 250,000 for 3.5 Marla / PKR 350,000 for 5 Marla).",
     },
     {
       step: "02",
@@ -94,13 +92,13 @@ export default function PaymentPlan() {
     },
     {
       step: "03",
-      title: "Allocation",
-      desc: "Receive your official allocation certificate (PKR 277,500 for 3.5 Marla / PKR 375,000 for 5 Marla) under HABIB RAFIQ CONSTRUCTION PVT LTD corporate governance.",
+      title: "Allocation & 48 Monthly Installments",
+      desc: "Receive your official allocation certificate (PKR 277,500 for 3.5 Marla / PKR 375,000 for 5 Marla) and complete 48 monthly installments (PKR 25,000/mo for 3.5 Marla / PKR 33,000/mo for 5 Marla).",
     },
     {
       step: "04",
-      title: "48 Monthly Installments & Possession",
-      desc: "Complete the 4-year journey with 48 convenient monthly payments (PKR 25,000/mo for 3.5 Marla / PKR 33,000/mo for 5 Marla) leading to possession.",
+      title: "Possession",
+      desc: "Complete the 4-year installment journey leading to physical handover and plot possession.",
     },
   ];
 
@@ -236,7 +234,7 @@ export default function PaymentPlan() {
             }}
           >
             Engineered by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong> on Lahore’s Ravi Riverfront. 
-            Secure your future with flexible 3.5 to 4 year quarterly installment plans tailored for end-users and investors.
+            Pre-launch booking prices with an official 4-Year Payment Plan (48 Monthly Installments).
           </p>
 
           <div
@@ -378,7 +376,7 @@ export default function PaymentPlan() {
                           {plot.badge}
                         </span>
                       </div>
-                      <span style={{ fontSize: "11px", color: "#888", display: "block", marginTop: "2px" }}>{plot.dimension}</span>
+                      <span style={{ fontSize: "11px", color: "#888", display: "block", marginTop: "2px" }}>Residential Plot</span>
                     </td>
                     <td style={{ padding: "18px 20px" }}>
                       <span style={{ fontSize: "16px", fontWeight: 700, color: "#1a3a52" }}>
@@ -462,7 +460,7 @@ export default function PaymentPlan() {
                       </span>
                     </div>
                     <span style={{ fontSize: "11.5px", color: "rgba(255, 255, 255, 0.7)", marginTop: "2px", display: "block" }}>
-                      {plot.dimension} · Residential Plot
+                      Residential Plot
                     </span>
                   </div>
                   <div style={{ textAlign: "right" }}>
@@ -534,6 +532,65 @@ export default function PaymentPlan() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Amenities & Features Included in Official Payment Plan */}
+          <div
+            style={{
+              marginTop: "24px",
+              padding: "20px 24px",
+              background: "#ffffff",
+              borderRadius: "12px",
+              border: "1px solid #e5e7eb",
+              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.03)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
+              <Sparkles size={16} color="#b2996a" />
+              <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "1.5px", textTransform: "uppercase", color: "#0B1E2B" }}>
+                Community Amenities (Official Payment Plan Master Plan)
+              </span>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "8px 10px",
+              }}
+            >
+              {[
+                "SPORTS COMPLEX",
+                "MEDICAL COMPLEX",
+                "GATED COMMUNITY",
+                "24/7 SAFE AND SECURE",
+                "SUSTAINABLE LIVING",
+                "INTERNATIONAL SCHOOL",
+                "PARK",
+                "SAFARI PARK",
+                "WATER PARK",
+                "FOREST",
+              ].map((amenity) => (
+                <span
+                  key={amenity}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    padding: "6px 12px",
+                    borderRadius: "6px",
+                    background: "rgba(178, 153, 106, 0.08)",
+                    border: "1px solid rgba(178, 153, 106, 0.22)",
+                    fontSize: "11px",
+                    fontWeight: 600,
+                    letterSpacing: "0.5px",
+                    color: "#0B1E2B",
+                  }}
+                >
+                  <CheckCircle size={12} color="#b2996a" />
+                  {amenity}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -609,10 +666,9 @@ export default function PaymentPlan() {
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 {[
                   { num: "01", label: "Booking", desc: "Initial down payment to reserve your plot" },
-                  { num: "02", label: "Confirmation", desc: "Confirmation dues payable after 45 days" },
-                  { num: "03", label: "Allocation", desc: "Official plot allocation certificate" },
-                  { num: "04", label: "48 Monthly Installments", desc: "Easy, structured monthly payments over 4 years" },
-                  { num: "05", label: "Possession", desc: "Handover and possession of your residential plot" },
+                  { num: "02", label: "Confirmation", desc: "Confirmation payment dues payable after 45 days" },
+                  { num: "03", label: "48 Monthly Installments", desc: "48 convenient monthly installments & allocation" },
+                  { num: "04", label: "Possession", desc: "Project completion and physical plot possession" },
                 ].map((item) => (
                   <div key={item.num} style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
                     <span
@@ -793,7 +849,7 @@ export default function PaymentPlan() {
               Frequently Asked Questions About Installments
             </h2>
             <p style={{ color: "#666", fontSize: "15px" }}>
-              Everything you need to know about payment terms, quarterly schedules, possession, and transfer procedures.
+              Everything you need to know about payment terms, 48 monthly installments, possession, and allotment procedures.
             </p>
           </div>
 

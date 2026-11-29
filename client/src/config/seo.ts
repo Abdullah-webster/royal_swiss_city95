@@ -303,7 +303,7 @@ export const SEO_CONFIG = {
           "name": "What installment plans are offered?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Plots are available on flexible 3 to 4 year quarterly installment plans with low initial down payments."
+            "text": "Plots are available on an official 4-year payment plan with 48 convenient monthly installments."
           }
         }
       ]

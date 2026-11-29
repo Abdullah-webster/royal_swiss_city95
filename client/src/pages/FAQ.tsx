@@ -183,7 +183,7 @@ const comprehensiveFAQs: FAQItem[] = [
     summary: "Flexible, buyer-friendly 3 to 5-year installment structures designed to accommodate diverse financial portfolios.",
     highlights: [
       "Convenient initial booking down payment (typically 10%–15%).",
-      "Easy quarterly or monthly installment breakdown spread comfortably across project milestones.",
+      "Convenient monthly installment breakdown spread comfortably across 48 months (4 years).",
       "Attractive cash discount incentives on full upfront lump-sum settlements."
     ],
     details: "Our payment schedules are designed to align seamlessly with infrastructure completion milestones. For personalized payment plans tailored to your investment timeline, please connect directly with our advisory desk."
