@@ -16,7 +16,7 @@ const SEO_KEYWORDS = {
   tertiary: "gated community lahore",
   quaternary: "residential area pakistan",
   quinary: "luxury housing lahore",
-  senary: "Habib Rafiq Construction Pvt Ltd royal swiss city"
+  senary: "HABIB RAFIQ CONSTRUCTION PVT LTD royal swiss city"
 };
 const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
 const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
@@ -193,7 +193,7 @@ export default function Home() {
         </div>
         {/* Hidden SEO content */}
         <div style={{ display: "none", fontSize: "0", overflow: "hidden" }}>
-          <p>Master Planned Community by HABIB RAFIQ CONSTRUCTION PVT LTD SIX DECADES OF ENGINEERING & INFRASTRUCTURE EXCELLENCE | Two Generations of Vision & Governance. Royal Swiss City represents the best society in lahore. Our gated community in lahore features world-class amenities. As the best place to live in lahore, Royal Swiss City offers luxury housing in lahore. This residential area in pakistan is developed by Habib Rafiq Construction Pvt Ltd, delivering premium residential plots in lahore (3.5 Marla & 5 Marla). The best gated community in lahore pakistan for investment properties in lahore.</p>
+          <p>Master Planned Community by HABIB RAFIQ CONSTRUCTION PVT LTD SIX DECADES OF ENGINEERING & INFRASTRUCTURE EXCELLENCE | Two Generations of Vision & Governance. Royal Swiss City represents the best society in lahore. Our gated community in lahore features world-class amenities. As the best place to live in lahore, Royal Swiss City offers luxury housing in lahore. This residential area in pakistan is developed by HABIB RAFIQ CONSTRUCTION PVT LTD, delivering premium residential plots in lahore (3.5 Marla & 5 Marla). The best gated community in lahore pakistan for investment properties in lahore.</p>
         </div>
       </div>
 
@@ -203,7 +203,7 @@ export default function Home() {
           {/* Chairman Card */}
           <article className="legacy-card legacy-card--chairman reveal-item">
             <div className="legacy-card__image-wrapper">
-              <img src={img.chairman} alt="Shahid Rafiq - Chairman Habib Rafiq Construction Pvt Ltd, 60 Years Real Estate Leadership" />
+              <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" />
               <div className="legacy-card__image-label">
                 <span>YEARS OF TRUST, QUALITY & EXCELLENCE</span>
               </div>
@@ -234,7 +234,7 @@ export default function Home() {
           {/* CEO Card */}
           <article className="legacy-card legacy-card--ceo reveal-item">
             <div className="legacy-card__image-wrapper">
-              <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City, Leading Premium Development" />
+              <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD, Leading Premium Development" />
               <div className="legacy-card__image-label">
                 <span>A VISION FOR TODAY. A PROMISE FOR TOMORROW.</span>
               </div>
@@ -256,7 +256,7 @@ export default function Home() {
               </div>
               <a href="/developer#ceo-message" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
               <div className="legacy-card__signature">
-                <p>CHIEF EXECUTIVE OFFICER</p>
+                <p>CHIEF EXECUTIVE OFFICER, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
               </div>
               <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
             </div>
@@ -270,10 +270,10 @@ export default function Home() {
           {/* Chairman Card Mobile */}
           <div style={{ textAlign: "center" }}>
             <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
-              <img src={img.chairman} alt="Shahid Rafiq - Chairman Habib Rafiq Construction Pvt Ltd, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+              <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
             <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
-            <p style={{ fontSize: "10px", color: "#b2996a", margin: "0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>Chairman</p>
+            <p style={{ fontSize: "10px", color: "#b2996a", margin: "0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
           </div>
 
           {/* CEO Card Mobile */}
@@ -282,7 +282,7 @@ export default function Home() {
               <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City, Leading Premium Development" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
             <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
-            <p style={{ fontSize: "10px", color: "#b2996a", margin: "0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>Chief Executive Officer</p>
+            <p style={{ fontSize: "10px", color: "#b2996a", margin: "0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHIEF EXECUTIVE OFFICER, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
           </div>
         </div>
       )}
@@ -614,8 +614,8 @@ export default function Home() {
       <p>Looking for the best society in lahore or the best place to live in lahore? Royal Swiss City is Pakistan's premier gated community in lahore offering world-class amenities. This residential area in pakistan combines luxury housing in lahore with premium residential plots in lahore. Our best gated community in lahore provides everything needed.</p>
       <h3>Premium Residential Plots in Lahore (3.5 & 5 Marla)</h3>
       <p>Royal Swiss City offers residential plots in lahore in MARLA 3.5 (PKR 1,850,000) and MARLA 5 (PKR 2,500,000) on an official 4-year installment plan. These investment properties in lahore are ideal for both end-users and investors looking for the best housing in lahore.</p>
-      <h3>Habib Rafiq Construction Pvt Ltd: Building Pakistan's Best Communities</h3>
-      <p>With over 60 years of experience, Habib Rafiq Construction Pvt Ltd has created iconic projects across Pakistan. Royal Swiss City represents the best of this legacy - combining infrastructure expertise with modern residential planning. Our Habib Rafiq Construction Pvt Ltd royal swiss city project brings best practices in gated communities to create the ultimate best place to live in lahore.</p>
+      <h3>HABIB RAFIQ CONSTRUCTION PVT LTD: Building Pakistan's Best Communities</h3>
+      <p>With over 60 years of experience, HABIB RAFIQ CONSTRUCTION PVT LTD has created iconic projects across Pakistan. Royal Swiss City represents the best of this legacy - combining infrastructure expertise with modern residential planning. Our HABIB RAFIQ CONSTRUCTION PVT LTD royal swiss city project brings best practices in gated communities to create the ultimate best place to live in lahore.</p>
       <h3>Sustainable Living in Lahore's Best Society</h3>
       <p>Royal Swiss City is committed to sustainable development with solar infrastructure, comprehensive water management, and environmental conservation. This eco-friendly residential community proves that the best society in lahore must be green and sustainable. Located in the riverfront development zone of lahore, it offers natural beauty with modern infrastructure.</p>
     </div>

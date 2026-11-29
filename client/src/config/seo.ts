@@ -7,7 +7,7 @@ export const SEO_CONFIG = {
   // Global Meta Tags
   site: {
     name: "Royal Swiss City",
-    description: "بہترین سوسائٹی لاہور میں - Best Residential Community in Lahore, Pakistan. Premium gated community with 60+ years of legacy by Habib Rafiq Construction Pvt Ltd",
+    description: "بہترین سوسائٹی لاہور میں - Best Residential Community in Lahore, Pakistan. Premium gated community with 60+ years of legacy by HABIB RAFIQ CONSTRUCTION PVT LTD",
     url: "https://royalswisscity.com",
     language: "en",
     alternateLanguages: ["ur", "en"],
@@ -23,8 +23,8 @@ export const SEO_CONFIG = {
       "Royal Swiss Multan",
       "Royal Swiss Housing",
       "Royal Swiss Payment plan",
-      "Habib Rafiq Construction Pvt Ltd ltd",
-      "Habib Rafiq Construction Pvt Ltd construction",
+      "HABIB RAFIQ CONSTRUCTION PVT LTD ltd",
+      "HABIB RAFIQ CONSTRUCTION PVT LTD construction",
       "HABIB RAFIQ CONSTRUCTION PVT LTD",
       "Smart city",
       "green city",
@@ -95,7 +95,7 @@ export const SEO_CONFIG = {
     longtail: [
       "best gated community in lahore pakistan",
       "luxury residential plots in lahore dha",
-      "Habib Rafiq Construction Pvt Ltd projects in lahore",
+      "HABIB RAFIQ CONSTRUCTION PVT LTD projects in lahore",
       "royal swiss city plots for sale",
       "marla plots in lahore",
       "kanal plots in lahore",
@@ -129,7 +129,7 @@ export const SEO_CONFIG = {
     home: {
       title: "Royal Swiss City Lahore | Official Portal | HABIB RAFIQ CONSTRUCTION PVT LTD",
       description: "Official website of Royal Swiss City Lahore by HABIB RAFIQ CONSTRUCTION PVT LTD Explore luxury residential plots (3.5 & 5 Marla) on Ravi Riverfront with an official 4-year installment plan.",
-      keywords: "Royal Swiss City, Royal Swiss City Lahore, payment plan, location map, HABIB RAFIQ CONSTRUCTION PVT LTD, Habib Rafiq Construction Pvt Ltd housing, residential plots Lahore, 3.5 marla, 5 marla, Ravi Riverfront",
+      keywords: "Royal Swiss City, Royal Swiss City Lahore, payment plan, location map, HABIB RAFIQ CONSTRUCTION PVT LTD, HABIB RAFIQ CONSTRUCTION PVT LTD housing, residential plots Lahore, 3.5 marla, 5 marla, Ravi Riverfront",
       canonical: "https://royalswisscity.com/",
     },
     
@@ -143,7 +143,7 @@ export const SEO_CONFIG = {
     developer: {
       title: "Developer & Builder | HABIB RAFIQ CONSTRUCTION PVT LTD - Royal Swiss City",
       description: "Royal Swiss City is engineered and built by HABIB RAFIQ CONSTRUCTION PVT LTD. Over 60 years of national infrastructure leadership, engineering, and trust.",
-      keywords: "HABIB RAFIQ CONSTRUCTION PVT LTD, Habib Rafiq Construction Pvt Ltd, Shahid Rafiq, Sohaib Shahid Rafiq, Royal Swiss City developer, builder, EPC contractor Pakistan",
+      keywords: "HABIB RAFIQ CONSTRUCTION PVT LTD, HABIB RAFIQ CONSTRUCTION PVT LTD, Shahid Rafiq, Sohaib Shahid Rafiq, Royal Swiss City developer, builder, EPC contractor Pakistan",
       canonical: "https://royalswisscity.com/developer",
     },
 
@@ -195,10 +195,10 @@ export const SEO_CONFIG = {
       "@context": "https://schema.org",
       "@type": "HomeAndConstructionBusiness",
       "name": "HABIB RAFIQ CONSTRUCTION PVT LTD",
-      "alternateName": ["Habib Rafiq Construction Pvt Ltd", "HRL", "HRL Group"],
+      "alternateName": ["HABIB RAFIQ CONSTRUCTION PVT LTD", "HRL", "HRL Group"],
       "parentOrganization": {
         "@type": "Organization",
-        "name": "Habib Rafiq Construction Pvt Ltd Group"
+        "name": "HABIB RAFIQ CONSTRUCTION PVT LTD Group"
       },
       "url": "https://royalswisscity.com/developer",
       "description": "HABIB RAFIQ CONSTRUCTION PVT LTD is the official engineering and infrastructure developer behind Royal Swiss City Lahore.",
@@ -420,7 +420,7 @@ export const SEO_CONFIG = {
     googlebot: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     bingbot: "index, follow",
     revisitAfter: "7 days",
-    author: "Habib Rafiq Construction Pvt Ltd",
+    author: "HABIB RAFIQ CONSTRUCTION PVT LTD",
     rights: "© 2026 Royal Swiss City. All rights reserved.",
   },
 

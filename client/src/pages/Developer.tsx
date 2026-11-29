@@ -130,8 +130,7 @@ export default function Developer() {
       <img src="/HRL LOGO.jpeg" alt="HABIB RAFIQ CONSTRUCTION PVT LTD Logo" style={{ position: "absolute", top: "60px", left: "50%", transform: "translateX(-50%)", zIndex: 10, maxWidth: "120px", height: "auto" }} loading="eager" />
       <div className="hero-copy" style={{ color: "#1a3a52", position: "absolute", zIndex: 5 }}>
         <h1 style={{ color: "#1a3a52", fontVariant: "small-caps", letterSpacing: "0.05em", textShadow: "0 2px 4px rgba(0,0,0,0.1)", fontSize: isMobileView ? "24px" : "clamp(32px, 3.8vw, 50px)", lineHeight: 1.15, margin: "0 0 10px 0" }}>
-          Built by HABIB RAFIQ CONSTRUCTION PVT LTD<br />
-          <span style={{ fontSize: "0.75em", fontWeight: 400 }}>(Habib Rafiq Construction Pvt Ltd)</span>
+          Built by HABIB RAFIQ CONSTRUCTION PVT LTD
         </h1>
         <p style={{ color: "#1a3a52", fontSize: isMobileView ? "14px" : "22px", letterSpacing: "0.15em", textTransform: "uppercase" }}>ENGINEERING THE NATION SINCE 1962</p>
       </div>
@@ -180,7 +179,7 @@ export default function Developer() {
                   <p className="legacy-quote">Building on this legacy, we now bring national-scale engineering expertise to modern riverfront housing.</p>
                 </div>
                 <p style={{ fontSize: "12px", lineHeight: "1.6", color: "#666", margin: "0 0 16px 0" }}>
-                  Shahid Rafiq is Chairman of HABIB RAFIQ CONSTRUCTION PVT LTD (Habib Rafiq Construction Pvt Ltd Group) and lead developer behind Royal Swiss City Lahore. With over four decades steering Pakistan's most prominent civil infrastructure developments, his governance ensures landmark execution and long-term asset value.
+                  Shahid Rafiq is Chairman of HABIB RAFIQ CONSTRUCTION PVT LTD and lead developer behind Royal Swiss City Lahore. With over four decades steering Pakistan's most prominent civil infrastructure developments, his governance ensures landmark execution and long-term asset value.
                 </p>
                 <div className="legacy-card__signature">
                   <p>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
@@ -233,7 +232,7 @@ export default function Developer() {
                 <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, Royal Swiss City Developer" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
               </div>
               <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
-              <p style={{ fontSize: "10px", color: "#b2996a", margin: "0 0 4px 0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>Chairman, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
+              <p style={{ fontSize: "10px", color: "#b2996a", margin: "0 0 4px 0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
               <p style={{ fontSize: "9px", color: "#777", lineHeight: 1.4, margin: 0 }}>40+ years leading national mega-infrastructure & urban development</p>
             </div>
 
@@ -243,7 +242,7 @@ export default function Developer() {
                 <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD, Royal Swiss City Developer" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
               </div>
               <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
-              <p style={{ fontSize: "10px", color: "#b2996a", margin: "0 0 4px 0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CEO, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
+              <p style={{ fontSize: "10px", color: "#b2996a", margin: "0 0 4px 0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHIEF EXECUTIVE OFFICER, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
               <p style={{ fontSize: "9px", color: "#777", lineHeight: 1.4, margin: 0 }}>Spearheading Royal Swiss City's master planning & smart riverfront engineering</p>
             </div>
           </div>
@@ -444,7 +443,7 @@ export default function Developer() {
             {projectsByCategory[activeModal as keyof typeof projectsByCategory]?.map((project) => (
               <div key={project.name} style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid #e0d9d1", position: "relative" }}>
                 <div style={{ position: "relative", width: "100%", height: isMobileView ? "180px" : "200px" }}>
-                  <img src={project.image} alt={project.name + " - " + project.location + " by Habib Rafiq Construction Pvt Ltd"} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+                  <img src={project.image} alt={project.name + " - " + project.location + " by HABIB RAFIQ CONSTRUCTION PVT LTD"} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
                 </div>
                 <div style={{ padding: isMobileView ? "12px" : "16px" }}>
                   <h3 style={{ fontFamily: "var(--serif)", fontSize: isMobileView ? "14px" : "16px", fontWeight: 600, margin: "0 0 6px 0", color: "#1a3a52" }}>{project.name}</h3>

@@ -125,7 +125,7 @@ const comprehensiveFAQs: FAQItem[] = [
   {
     id: "dev-2",
     category: "Developer",
-    question: "What iconic national developments are in Habib Rafiq Construction Pvt Ltd's portfolio?",
+    question: "What iconic national developments are in HABIB RAFIQ CONSTRUCTION PVT LTD's portfolio?",
     summary: "HABIB RAFIQ CONSTRUCTION PVT LTD's engineering pedigree includes some of the most celebrated high-rises, motorways, and landmarks across Pakistan.",
     highlights: [
       "Bahria Icon Tower Karachi: 60-storey mixed-use skyscraper with advanced titanium façade.",
@@ -166,7 +166,7 @@ const comprehensiveFAQs: FAQItem[] = [
     id: "plots-3",
     category: "Plots & Pricing",
     question: "What is the projected return on investment (ROI) and appreciation potential?",
-    summary: "Historically, early-stage investments in Habib Rafiq Construction Pvt Ltd developments yield 15%–20% annualized capital gains.",
+    summary: "Historically, early-stage investments in HABIB RAFIQ CONSTRUCTION PVT LTD developments yield 15%–20% annualized capital gains.",
     highlights: [
       "High-growth development corridor near M-2 Motorway and Lahore Ring Road.",
       "Prime off-plan entry pricing offering significant capital appreciation during infrastructure progression.",
@@ -218,7 +218,7 @@ const comprehensiveFAQs: FAQItem[] = [
     id: "pay-4",
     category: "Payment Plans",
     question: "Are there any hidden costs, escalations, or unexpected surcharges?",
-    summary: "100% pricing transparency is an institutional guarantee at Habib Rafiq Construction Pvt Ltd developments.",
+    summary: "100% pricing transparency is an institutional guarantee at HABIB RAFIQ CONSTRUCTION PVT LTD developments.",
     highlights: [
       "Zero hidden overheads: Plot cost, government taxes, and registration fees are clearly line-itemed.",
       "Development charges are scheduled upfront with no retroactive mid-development surprises.",
@@ -303,7 +303,7 @@ const comprehensiveFAQs: FAQItem[] = [
       "Embassy / Consulate attested Power of Attorney (POA) support for nominee management.",
       "Courier delivery of original stamped Allocation Certificates to your international address."
     ],
-    details: "Thousands of overseas Pakistanis in the UK, UAE, USA, Canada, Saudi Arabia, and Europe trust Habib Rafiq Construction Pvt Ltd for secure, transparent property investments with dedicated 24/7 diaspora relationship managers."
+    details: "Thousands of overseas Pakistanis in the UK, UAE, USA, Canada, Saudi Arabia, and Europe trust HABIB RAFIQ CONSTRUCTION PVT LTD for secure, transparent property investments with dedicated 24/7 diaspora relationship managers."
   },
   {
     id: "overseas-2",
@@ -401,7 +401,7 @@ export default function FAQ() {
     <main className="walkthrough-page faq-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
       {/* Hidden SEO H1 */}
       <h1 style={{ position: "absolute", left: "-9999px", top: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-        Royal Swiss City Lahore FAQs - Master Plan, Plot Sizes, Payment Plans, Approvals & Habib Rafiq Construction Pvt Ltd Legacy
+        Royal Swiss City Lahore FAQs - Master Plan, Plot Sizes, Payment Plans, Approvals & HABIB RAFIQ CONSTRUCTION PVT LTD Legacy
       </h1>
 
       {/* Structured SEO Head */}
@@ -515,7 +515,7 @@ export default function FAQ() {
               fontWeight: 300 
             }}
           >
-            Everything you need to know about Royal Swiss City — from plot categories, flexible installment plans, and legal clearances to Habib Rafiq Construction Pvt Ltd’s 60-year development legacy.
+            Everything you need to know about Royal Swiss City — from plot categories, flexible installment plans, and legal clearances to HABIB RAFIQ CONSTRUCTION PVT LTD’s 60-year development legacy.
           </p>
 
           {/* Interactive Live Search Input */}
@@ -607,7 +607,7 @@ export default function FAQ() {
             <Building2 size={22} color="#b2996a" />
             <div style={{ textAlign: "left" }}>
               <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)" }}>60+ YEARS LEGACY</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>Habib Rafiq Construction Pvt Ltd</p>
+              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</p>
             </div>
           </div>
 
