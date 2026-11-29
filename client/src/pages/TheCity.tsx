@@ -387,7 +387,7 @@ export default function TheCity() {
           <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram">
             <Instagram size={24} />
           </a>
-          <a href="https://facebook.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Facebook">
+          <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook">
             <Facebook size={24} />
           </a>
           <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube">

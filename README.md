@@ -334,7 +334,7 @@ NODE_ENV=production
 
 **Social Media:**
 - Instagram: [@royalswisscity](https://instagram.com/royalswisscity)
-- Facebook: [Royal Swiss City](https://facebook.com/royalswisscity)
+- Facebook: [Royal Swiss City](https://www.facebook.com/royalswisscitylhr)
 - LinkedIn: [Royal Swiss City](https://linkedin.com/company/royalswisscity)
 - YouTube: [@royalswisscity](https://youtube.com/@royalswisscity)
 - TikTok: [@royalswisscity](https://tiktok.com/@royalswisscity)

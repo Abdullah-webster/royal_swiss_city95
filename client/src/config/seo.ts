@@ -317,7 +317,7 @@ export const SEO_CONFIG = {
       "logo": "https://royalswisscity.com/logo.webp",
       "description": "Premium gated community on Ravi Riverfront, Lahore engineered by HRL Construction Pvt Ltd",
       "sameAs": [
-        "https://www.facebook.com/royalswisscity",
+        "https://www.facebook.com/royalswisscitylhr",
         "https://www.instagram.com/royalswisscity",
         "https://www.linkedin.com/company/royalswisscity",
         "https://www.youtube.com/@royalswisscity"
@@ -372,7 +372,7 @@ export const SEO_CONFIG = {
   socialMedia: {
     facebook: {
       appId: "YOUR_FACEBOOK_APP_ID",
-      pageUrl: "https://www.facebook.com/royalswisscity",
+      pageUrl: "https://www.facebook.com/royalswisscitylhr",
       image: "https://royalswisscity.com/og-image.jpg",
     },
     instagram: {

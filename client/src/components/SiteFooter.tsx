@@ -155,7 +155,7 @@ export function SiteFooter() {
         <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
           <Instagram size={22} />
         </a>
-        <a href="https://facebook.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
+        <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
           <Facebook size={22} />
         </a>
         <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
