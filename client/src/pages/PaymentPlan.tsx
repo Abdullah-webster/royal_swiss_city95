@@ -21,9 +21,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export default function PaymentPlan() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
-  const [downloadSuccess, setDownloadSuccess] = useState(false);
-  const [leadForm, setLeadForm] = useState({ name: "", phone: "", email: "", plotInterest: "3.5 Marla Residential (PKR 1,850,000)" });
   const [scrolled, setScrolled] = useState(false);
   const [scrollY, setScrollY] = useState(0);
 
@@ -124,19 +121,6 @@ export default function PaymentPlan() {
       a: "The payment plan is the cost of land only. Development charges are PKR 300,000/- per Marla. Corner, Boulevard, or Park-facing plots are charged at 10% extra.",
     },
   ];
-
-  const handleDownloadSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setDownloadSuccess(true);
-    setTimeout(() => {
-      const link = document.createElement("a");
-      link.href = "/1,850,000 (1).pdf";
-      link.download = "Royal_Swiss_City_Official_4_Years_Payment_Plan.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }, 600);
-  };
 
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
   const heroProgress = Math.min(scrollY / Math.max(vh, 800), 1);
@@ -246,38 +230,34 @@ export default function PaymentPlan() {
               alignItems: "center",
             }}
           >
-            <button
-              className="plan-hero-btn"
-              onClick={() => setDownloadModalOpen(true)}
+            <a
+              href="#residential-plan"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "10px",
-                padding: "14px 30px",
-                backgroundColor: "#b2996a",
-                color: "#0B1E2B",
+                gap: "8px",
+                padding: "13px 28px",
+                backgroundColor: "rgba(255, 255, 255, 0.12)",
+                color: "#ffffff",
+                border: "1px solid rgba(255, 255, 255, 0.28)",
                 borderRadius: "999px",
                 fontSize: "12px",
                 letterSpacing: "1.5px",
                 textTransform: "uppercase",
-                fontWeight: 700,
-                border: "none",
-                cursor: "pointer",
-                boxShadow: "0 8px 24px rgba(178, 153, 106, 0.35)",
+                fontWeight: 600,
+                textDecoration: "none",
+                backdropFilter: "blur(4px)",
                 transition: "all 0.3s ease",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.backgroundColor = "#c4b08a";
+                e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.22)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.backgroundColor = "#b2996a";
+                e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.12)";
               }}
             >
-              <Download size={16} />
-              Download Official Payment Plan PDF
-            </button>
+              View Payment Schedules <ChevronDown size={14} />
+            </a>
           </div>
         </div>
       </section>
@@ -933,12 +913,16 @@ export default function PaymentPlan() {
             <p style={{ color: "rgba(255, 255, 255, 0.8)", fontSize: "15px", lineHeight: 1.6, margin: "0 0 28px 0" }}>
               Our senior property advisors from HABIB RAFIQ CONSTRUCTION PVT LTD are available 7 days a week to review custom installment solutions, corner plot availability, and corporate bookings.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", justifyContent: "center", alignItems: "center" }}>
               <a
-                href="/enquire"
+                href="/OFFICIAL_RSC_PAYMENT_PLAN.pdf"
+                download="OFFICIAL_RSC_PAYMENT PLAN.pdf"
                 style={{
-                  padding: "12px 28px",
-                  background: "#b2996a",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  padding: "14px 28px",
+                  backgroundColor: "#b2996a",
                   color: "#0B1E2B",
                   borderRadius: "999px",
                   fontSize: "12px",
@@ -946,6 +930,43 @@ export default function PaymentPlan() {
                   letterSpacing: "1px",
                   textTransform: "uppercase",
                   textDecoration: "none",
+                  boxShadow: "0 8px 24px rgba(178, 153, 106, 0.35)",
+                  transition: "all 0.3s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-2px)";
+                  e.currentTarget.style.backgroundColor = "#c4b08a";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.backgroundColor = "#b2996a";
+                }}
+              >
+                <Download size={16} />
+                Download Official Payment Plan (PDF)
+              </a>
+              <a
+                href="/enquire"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: "13px 26px",
+                  background: "transparent",
+                  color: "#ffffff",
+                  border: "1px solid rgba(255, 255, 255, 0.3)",
+                  borderRadius: "999px",
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  letterSpacing: "1px",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  transition: "all 0.3s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.1)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "transparent";
                 }}
               >
                 Book Guided Consultation
@@ -954,191 +975,6 @@ export default function PaymentPlan() {
           </div>
         </div>
       </div>
-
-      {/* Download PDF Modal */}
-      {downloadModalOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 100,
-            background: "rgba(0, 0, 0, 0.65)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px",
-            backdropFilter: "blur(6px)",
-          }}
-          onClick={() => setDownloadModalOpen(false)}
-        >
-          <div
-            style={{
-              background: "#ffffff",
-              borderRadius: "14px",
-              maxWidth: "480px",
-              width: "100%",
-              padding: "36px",
-              position: "relative",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setDownloadModalOpen(false)}
-              style={{
-                position: "absolute",
-                top: "16px",
-                right: "16px",
-                background: "none",
-                border: "none",
-                fontSize: "18px",
-                color: "#888",
-                cursor: "pointer",
-              }}
-              aria-label="Close"
-            >
-              ✕
-            </button>
-
-            {!downloadSuccess ? (
-              <form onSubmit={handleDownloadSubmit}>
-                <div style={{ textAlign: "center", marginBottom: "24px" }}>
-                  <div
-                    style={{
-                      width: "52px",
-                      height: "52px",
-                      borderRadius: "50%",
-                      background: "rgba(178, 153, 106, 0.15)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      margin: "0 auto 12px auto",
-                      color: "#b2996a",
-                    }}
-                  >
-                    <Download size={24} />
-                  </div>
-                  <h3 style={{ margin: "0 0 6px 0", fontSize: "20px", color: "#0B1E2B", fontFamily: "var(--serif)" }}>
-                    Download Official Payment Plan PDF
-                  </h3>
-                  <p style={{ margin: 0, fontSize: "13px", color: "#666" }}>
-                    Please confirm your contact details to download the complete 2026 installment schedule.
-                  </p>
-                </div>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#333", marginBottom: "4px" }}>
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Tariq Mehmood"
-                      value={leadForm.name}
-                      onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
-                      style={{
-                        width: "100%",
-                        padding: "10px 14px",
-                        borderRadius: "8px",
-                        border: "1px solid #ccc",
-                        fontSize: "14px",
-                      }}
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#333", marginBottom: "4px" }}>
-                      Mobile / Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+92 300 1234567"
-                      value={leadForm.phone}
-                      onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
-                      style={{
-                        width: "100%",
-                        padding: "10px 14px",
-                        borderRadius: "8px",
-                        border: "1px solid #ccc",
-                        fontSize: "14px",
-                      }}
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#333", marginBottom: "4px" }}>
-                      Plot Interest
-                    </label>
-                    <select
-                      value={leadForm.plotInterest}
-                      onChange={(e) => setLeadForm({ ...leadForm, plotInterest: e.target.value })}
-                      style={{
-                        width: "100%",
-                        padding: "10px 14px",
-                        borderRadius: "8px",
-                        border: "1px solid #ccc",
-                        fontSize: "14px",
-                        background: "#fff",
-                      }}
-                    >
-                      <option>3.5 Marla Residential (PKR 1,850,000)</option>
-                      <option>5 Marla Residential (PKR 2,500,000)</option>
-                    </select>
-                  </div>
-
-                  <button
-                    type="submit"
-                    style={{
-                      marginTop: "10px",
-                      padding: "12px",
-                      borderRadius: "8px",
-                      background: "#b2996a",
-                      color: "#0B1E2B",
-                      fontWeight: 700,
-                      fontSize: "13px",
-                      letterSpacing: "1px",
-                      textTransform: "uppercase",
-                      border: "none",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Confirm & Download PDF
-                  </button>
-                </div>
-              </form>
-            ) : (
-              <div style={{ textAlign: "center", padding: "20px 0" }}>
-                <CheckCircle size={48} color="#10B981" style={{ margin: "0 auto 16px auto" }} />
-                <h4 style={{ margin: "0 0 8px 0", fontSize: "20px", color: "#0B1E2B" }}>
-                  Download Started!
-                </h4>
-                <p style={{ margin: "0 0 20px 0", fontSize: "14px", color: "#666", lineHeight: 1.6 }}>
-                  Thank you, <strong>{leadForm.name}</strong>. Your official Royal Swiss City payment schedule PDF is downloading. An HABIB RAFIQ CONSTRUCTION PVT LTD representative will also share detailed allotment guidelines with you.
-                </p>
-                <button
-                  onClick={() => {
-                    setDownloadModalOpen(false);
-                    setDownloadSuccess(false);
-                  }}
-                  style={{
-                    padding: "10px 24px",
-                    borderRadius: "999px",
-                    background: "#0B1E2B",
-                    color: "#ffffff",
-                    fontSize: "12px",
-                    border: "none",
-                    cursor: "pointer",
-                  }}
-                >
-                  Close Window
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
 
       <SiteFooter />
     </main>
