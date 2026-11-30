@@ -77,7 +77,7 @@ export default function Enquire() {
     "The City": "Discover a considered way to experience the city at Royal Swiss City.",
     "Developer": "Discover a considered way to experience developer at Royal Swiss City.",
     "FAQ": "Discover a considered way to experience faq at Royal Swiss City.",
-    "Enquire": "Discover a considered way to experience enquire at Royal Swiss City."
+    "Enquire": "Connect directly with our sales advisory desk. Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan."
   };
 
   const getFooterLink = (item: string): string => {
@@ -738,7 +738,7 @@ export default function Enquire() {
                 </div>
                 <div>
                   <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>CORPORATE OFFICE</span>
-                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, lineHeight: 1.5 }}>213-C Commercial Broadway, DHA Phase 5, Lahore, Pakistan</p>
+                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, lineHeight: 1.5 }}>C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan</p>
                 </div>
               </div>
 
@@ -826,6 +826,9 @@ export default function Enquire() {
         <div className="footer-contact">
           <b>Where life happens.</b>
           <span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD · PRIVACY POLICY</span>
+          <span style={{ display: "block", marginTop: "4px", fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
+            Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan
+          </span>
         </div>
       </footer>
 

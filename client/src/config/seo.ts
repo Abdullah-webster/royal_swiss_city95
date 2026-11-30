@@ -249,10 +249,10 @@ export const SEO_CONFIG = {
       "description": "Official location map for Royal Swiss City Lahore on Ravi Riverfront. Access route details, drive-times from Lahore Ring Road, M2 Motorway, and City Center.",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Ravi Riverfront Development Zone",
+        "streetAddress": "C, 213-C, Commercial Broadway, Phase-08, DHA",
         "addressLocality": "Lahore",
         "addressRegion": "Punjab",
-        "postalCode": "54000",
+        "postalCode": "54800",
         "addressCountry": "PK"
       },
       "geo": {
@@ -324,10 +324,10 @@ export const SEO_CONFIG = {
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Ravi Riverfront Development Zone",
+        "streetAddress": "C, 213-C, Commercial Broadway, Phase-08, DHA",
         "addressLocality": "Lahore",
         "addressRegion": "Punjab",
-        "postalCode": "54000",
+        "postalCode": "54800",
         "addressCountry": "PK"
       },
       "contactPoint": {

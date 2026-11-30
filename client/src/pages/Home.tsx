@@ -27,7 +27,7 @@ const footerDescriptions = {
   "The City": "Discover sustainable riverfront urban living at Royal Swiss City featuring solar infrastructure and world-class amenities.",
   "Developer": "Royal Swiss City is engineered and built by HABIB RAFIQ CONSTRUCTION PVT LTD with over 60 years of infrastructure leadership.",
   "FAQ": "Frequently asked questions regarding booking process, possession schedules, legal approvals, and HABIB RAFIQ CONSTRUCTION PVT LTD development.",
-  "Enquire": "Connect directly with our sales team for personalized consultation, payment plans, and site visits."
+  "Enquire": "Connect directly with our sales team at our Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan."
 };
 const communityCards = [
   { eyebrow: "BUILDINGS", title: "Convention Center Islamabad", body: "An EPC contract completed in record 11 months with 2,000 seats capacity and 18,000 m² area featuring advanced audio-visual facilities.", image: "/convention-centre-islamabad.webp" },
@@ -536,7 +536,15 @@ export default function Home() {
         <a href="/enquire" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Enquire</a>
         <a href="/faq" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>FAQ</a>
       </nav>
-      <div className="footer-socials"><a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a><a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a><a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a></div><div className="footer-contact"><b>Where life happens.</b><span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD</span></div></footer>
+      <div className="footer-socials"><a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a><a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a><a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a></div>
+      <div className="footer-contact">
+        <b>Where life happens.</b>
+        <span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD</span>
+        <span style={{ display: "block", marginTop: "4px", fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
+          Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan
+        </span>
+      </div>
+    </footer>
 
     <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
       <div className="mobile-menu__top">

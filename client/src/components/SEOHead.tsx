@@ -95,10 +95,10 @@ export function SEOHead({
     setMeta("twitter:creator", "@royalswisscity");
 
     // Business Tags
-    setMeta("business:contact_data:street_address", "Ravi Riverfront Development Zone");
+    setMeta("business:contact_data:street_address", "C, 213-C, Commercial Broadway, Phase-08, DHA");
     setMeta("business:contact_data:locality", "Lahore");
     setMeta("business:contact_data:region", "Punjab");
-    setMeta("business:contact_data:postal_code", "54000");
+    setMeta("business:contact_data:postal_code", "54800");
     setMeta("business:contact_data:country_name", "Pakistan");
 
     // Theme Color

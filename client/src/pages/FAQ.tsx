@@ -238,7 +238,7 @@ const comprehensiveFAQs: FAQItem[] = [
       "Comprehensive planning, environmental, and infrastructure approvals in place.",
       "Backed by HABIB RAFIQ CONSTRUCTION PVT LTD's 60-year institutional compliance record with government regulatory bodies."
     ],
-    details: "All layout plans, zoning demarcations, and environmental impact assessments undergo rigorous multi-tier statutory vetting. Prospective buyers are welcome to review certified legal credentials at our corporate head office."
+    details: "All layout plans, zoning demarcations, and environmental impact assessments undergo rigorous multi-tier statutory vetting. Prospective buyers are welcome to review certified legal credentials at our corporate head office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan."
   },
   {
     id: "legal-2",

@@ -37,7 +37,7 @@ export function SiteFooter() {
     },
     {
       title: "Enquire",
-      desc: "Connect directly with the official HABIB RAFIQ CONSTRUCTION PVT LTD sales desk for customized quotations, plot availability, site tour bookings, and dealership authorizations.",
+      desc: "Connect directly with the official HABIB RAFIQ CONSTRUCTION PVT LTD sales desk for customized quotations, plot availability, site tour bookings, and dealership authorizations. Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan.",
       link: "/enquire",
       cta: "SUBMIT INQUIRY →",
     },
@@ -143,6 +143,9 @@ export function SiteFooter() {
         <b>Where life happens.</b>
         <span>
           © 2026 ROYAL SWISS CITY LAHORE · DEVELOPED BY HABIB RAFIQ CONSTRUCTION PVT LTD · ALL RIGHTS RESERVED
+        </span>
+        <span style={{ display: "block", marginTop: "4px", fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
+          Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan
         </span>
       </div>
     </footer>
