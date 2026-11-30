@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, X, Instagram, Facebook, Youtube } from "lucide-react";
-import { animateFooter } from "@/utils/sectionAnimations";
+import { ArrowUpRight } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
 
-const img = { logo: "/logo.webp?v=2", heroDesktop: "/dev-hero-desktop.webp", heroMobile: "/hero-dev-mobile.webp", chairman: "/chairman.webp", ceo: "/ceo.webp", md: "/md.png" };
-const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
+const img = {
+  logo: "/logo.webp?v=2",
+  heroDesktop: "/dev-hero-desktop.webp",
+  heroMobile: "/hero-dev-mobile.webp",
+  chairman: "/chairman.webp",
+  ceo: "/ceo.webp",
+};
 
 const projectsByCategory = {
   buildings: [
@@ -41,424 +45,410 @@ const projectsByCategory = {
   ],
 };
 
-function Logo() { return <img className="brand-logo" src={img.logo} alt="Royal Swiss City" width={132} height={132} /> }
-function Anchor({ item }: { item: string }) { 
-  if (item === "DEVELOPER") {
-    return <a href="/developer">{item}</a>;
-  }
-  if (item === "HOME") {
-    return <a href="/">{item}</a>;
-  }
-  if (item === "THE CITY") {
-    return <a href="/the-city">{item}</a>;
-  }
-  if (item === "PAYMENT PLAN") {
-    return <a href="/payment-plan">{item}</a>;
-  }
-  if (item === "LOCATION") {
-    return <a href="/location">{item}</a>;
-  }
-  if (item === "FAQ") {
-    return <a href="/faq">{item}</a>;
-  }
-  if (item === "ENQUIRE") {
-    return <a href="/enquire">{item}</a>;
-  }
-  if (item === "PARTNERS/DEALERS" || item === "PARTNER" || item === "DEALER") {
-    return <a href="/#partner">{item}</a>;
-  }
-  return <a href={`#${item.toLowerCase().replaceAll(" ", "-")}`}>{item}</a>;
-}
+const sectors = [
+  { name: "INFRASTRUCTURE", image: "/bahria-heights.webp", category: "infrastructure" },
+  { name: "BUILDINGS", image: "/grand-jamia-mosque-bahria-town-lahore.webp", category: "buildings" },
+  { name: "INDUSTRIAL", image: "/infrastructure.jpg", category: "industrial" },
+  { name: "AVIATION", image: "/multan-international-airport-card.webp", category: "aviation" },
+  { name: "POWER & ENERGY", image: "/green-energy.webp", category: "industrial" },
+  { name: "OIL & GAS", image: "/convention-centre-islamabad.webp", category: "industrial" },
+  { name: "ENVIRONMENTAL & WATER", image: "/kohat tunnel and access roads.webp", category: "infrastructure" },
+];
 
 export default function Developer() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [activeModal, setActiveModal] = useState<string | null>(null);
-  const [openFooterItem, setOpenFooterItem] = useState<string | null>(null);
   const isMobileView = typeof window !== "undefined" ? window.innerWidth <= 760 : false;
 
-  useEffect(() => { 
-    let f = 0; 
-    const fn = () => { 
-      cancelAnimationFrame(f); 
-      f = requestAnimationFrame(() => { 
-        setScrollY(window.scrollY); 
-        setScrolled(window.scrollY > 28) 
-      }) 
-    }; 
-    fn(); 
-    window.addEventListener("scroll", fn, { passive: true }); 
-    return () => { 
-      cancelAnimationFrame(f); 
-      window.removeEventListener("scroll", fn) 
-    } 
-  }, []);
-
-  useEffect(() => { 
-    const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("is-visible")), { threshold: .12, rootMargin: "0px 0px -10% 0px" }); 
-    document.querySelectorAll(".reveal-section,.reveal-item").forEach(n => o.observe(n)); 
-    return () => o.disconnect() 
+  useEffect(() => {
+    let f = 0;
+    const fn = () => {
+      cancelAnimationFrame(f);
+      f = requestAnimationFrame(() => {
+        setScrollY(window.scrollY);
+        setScrolled(window.scrollY > 28);
+      });
+    };
+    fn();
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => {
+      cancelAnimationFrame(f);
+      window.removeEventListener("scroll", fn);
+    };
   }, []);
 
   useEffect(() => {
-    const footerElement = document.querySelector(".walk-footer.reveal-section");
-
-    if (footerElement) animateFooter(footerElement);
+    const o = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-visible")),
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
+    );
+    document.querySelectorAll(".reveal-section, .reveal-item").forEach((n) => o.observe(n));
+    return () => o.disconnect();
   }, []);
 
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
   const heroProgress = Math.min(scrollY / Math.max(vh, 800), 1);
 
-  return <main className="walkthrough-page developer-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
-    <SEOHead
-      title={SEO_CONFIG.pages.developer.title}
-      description={SEO_CONFIG.pages.developer.description}
-      keywords={SEO_CONFIG.pages.developer.keywords}
-      canonical="https://royalswisscity.com/developer"
-      ogImage="https://royalswisscity.com/images/og-share.jpg"
-      structuredData={SEO_CONFIG.schema.developer}
-    />
-    
-    {/* Breadcrumb Navigation */}
-    <Breadcrumb />
-    
-    <SiteHeader scrolled={scrolled} />
+  return (
+    <main className="walkthrough-page developer-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
+      <SEOHead
+        title={SEO_CONFIG.pages.developer.title}
+        description={SEO_CONFIG.pages.developer.description}
+        keywords={SEO_CONFIG.pages.developer.keywords}
+        canonical="https://royalswisscity.com/developer"
+        ogImage="https://royalswisscity.com/images/og-share.jpg"
+        structuredData={SEO_CONFIG.schema.developer}
+      />
 
-    <section id="home" className="walk-hero reveal-section">
-      <img src={isMobileView ? img.heroMobile : img.heroDesktop} alt={"Built by HABIB RAFIQ CONSTRUCTION PVT LTD"} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} loading="eager" />
-      <img src="/HRL LOGO.jpeg" alt="HABIB RAFIQ CONSTRUCTION PVT LTD Logo" style={{ position: "absolute", top: "60px", left: "50%", transform: "translateX(-50%)", zIndex: 10, maxWidth: "120px", height: "auto" }} loading="eager" />
-      <div className="hero-copy" style={{ color: "#1a3a52", position: "absolute", zIndex: 5 }}>
-        <h1 style={{ color: "#1a3a52", fontVariant: "small-caps", letterSpacing: "0.05em", textShadow: "0 2px 4px rgba(0,0,0,0.1)", fontSize: isMobileView ? "24px" : "clamp(32px, 3.8vw, 50px)", lineHeight: 1.15, margin: "0 0 10px 0" }}>
-          Built by HABIB RAFIQ CONSTRUCTION PVT LTD
-        </h1>
-        <p style={{ color: "#1a3a52", fontSize: isMobileView ? "14px" : "22px", letterSpacing: "0.15em", textTransform: "uppercase" }}>ENGINEERING THE NATION SINCE 1962</p>
-      </div>
-    </section>
+      <Breadcrumb />
+      <SiteHeader scrolled={scrolled} />
 
-    <section className="legacy-quotes-section reveal-section" style={{ background: "#F7F7F7", backgroundColor: "#F7F7F7", marginTop: "-5vh", paddingBottom: "60px" }}>
-        {/* Section Header */}
-        <div className="legacy-section-header">
-          <div className="header-title">
-            <h2>Leadership: Two Generations of Vision & Governance</h2>
-          </div>
-          <p className="header-subtitle">EXECUTIVE STEWARDSHIP & OWNERSHIP | 60+ Years of Innovation & Integrity</p>
-          <div className="header-divider">
-            <span></span>
-            <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
-              <circle cx="4" cy="4" r="4" />
-            </svg>
-            <span></span>
-          </div>
-        </div>
-
-        {/* Desktop Version - Full Cards */}
-        {!isMobileView && (
-          <div className="legacy-quotes">
-            {/* Chairman Card */}
-            <article id="chairman-message" className="legacy-card legacy-card--chairman reveal-item">
-              <div className="legacy-card__image-wrapper">
-                <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, Royal Swiss City Developer" loading="eager" />
-                <div className="legacy-card__image-label">
-                  <span>YEARS OF TRUST, QUALITY & EXCELLENCE</span>
-                </div>
-              </div>
-              <div className="legacy-card__divider"></div>
-              <div className="legacy-card__content">
-                <small>CHAIRMAN & MASTER DEVELOPER</small>
-                <h3 style={{ textTransform: "uppercase" }}>SHAHID RAFIQ</h3>
-                <div className="legacy-card__decoration">
-                  <span></span>
-                  <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
-                    <circle cx="3" cy="3" r="3" />
-                  </svg>
-                  <span></span>
-                </div>
-                <div className="legacy-card__quote-section">
-                  <div className="legacy-card__quote-mark">"</div>
-                  <p className="legacy-quote">Building on this legacy, we now bring national-scale engineering expertise to modern riverfront housing.</p>
-                </div>
-                <p style={{ fontSize: "12px", lineHeight: "1.6", color: "#666", margin: "0 0 16px 0" }}>
-                  Shahid Rafiq is Chairman of HABIB RAFIQ CONSTRUCTION PVT LTD and lead developer behind Royal Swiss City Lahore. With over four decades steering Pakistan's most prominent civil infrastructure developments, his governance ensures landmark execution and long-term asset value.
-                </p>
-                <div className="legacy-card__signature">
-                  <p>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
-                </div>
-                <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
-              </div>
-            </article>
-
-            {/* CEO Card */}
-            <article id="ceo-message" className="legacy-card legacy-card--ceo reveal-item">
-              <div className="legacy-card__image-wrapper">
-                <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD, Royal Swiss City Developer" loading="eager" />
-                <div className="legacy-card__image-label">
-                  <span>A VISION FOR TODAY. A PROMISE FOR TOMORROW.</span>
-                </div>
-              </div>
-              <div className="legacy-card__divider"></div>
-              <div className="legacy-card__content">
-                <small>CHIEF EXECUTIVE OFFICER</small>
-                <h3 style={{ textTransform: "uppercase" }}>SOHAIB SHAHID RAFIQ</h3>
-                <div className="legacy-card__decoration">
-                  <span></span>
-                  <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
-                    <circle cx="3" cy="3" r="3" />
-                  </svg>
-                  <span></span>
-                </div>
-                <div className="legacy-card__quote-section">
-                  <div className="legacy-card__quote-mark">"</div>
-                  <p className="legacy-quote">We are creating smart, sustainable communities where future generations can live, thrive, and prosper.</p>
-                </div>
-                <p style={{ fontSize: "12px", lineHeight: "1.6", color: "#666", margin: "0 0 16px 0" }}>
-                  Sohaib Shahid Rafiq serves as Chief Executive Officer of HABIB RAFIQ CONSTRUCTION PVT LTD Spearheading the master planning and execution of Royal Swiss City Lahore, he drives solar integration, riverfront connectivity, and state-of-the-art urban engineering.
-                </p>
-                <div className="legacy-card__signature">
-                  <p>CHIEF EXECUTIVE OFFICER, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
-                </div>
-                <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
-              </div>
-            </article>
-          </div>
-        )}
-
-        {/* Mobile Version - Simple Layout */}
-        {isMobileView && (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", margin: "30px 0 40px 0" }}>
-            {/* Chairman Card Mobile */}
-            <div style={{ textAlign: "center" }}>
-              <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
-                <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, Royal Swiss City Developer" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-              </div>
-              <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
-              <p style={{ fontSize: "10px", color: "#b2996a", margin: "0 0 4px 0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
-              <p style={{ fontSize: "9px", color: "#777", lineHeight: 1.4, margin: 0 }}>40+ years leading national mega-infrastructure & urban development</p>
-            </div>
-
-            {/* CEO Card Mobile */}
-            <div style={{ textAlign: "center" }}>
-              <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
-                <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD, Royal Swiss City Developer" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-              </div>
-              <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
-              <p style={{ fontSize: "10px", color: "#b2996a", margin: "0 0 4px 0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHIEF EXECUTIVE OFFICER, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
-              <p style={{ fontSize: "9px", color: "#777", lineHeight: 1.4, margin: 0 }}>Spearheading Royal Swiss City's master planning & smart riverfront engineering</p>
-            </div>
-          </div>
-        )}
+      {/* Hero Banner */}
+      <section id="home" className="walk-hero reveal-section">
+        <img
+          src={isMobileView ? img.heroMobile : img.heroDesktop}
+          alt="HABIB RAFIQ CONSTRUCTION PVT LTD"
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
+          loading="eager"
+        />
       </section>
 
-    <section className="impact-timeline-section reveal-section" style={{ backgroundImage: !isMobileView ? "url('/six_impact.webp')" : "url('/six_impact_mobile.webp')", backgroundSize: isMobileView ? "cover" : "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundColor: "#2C3F5E", minHeight: !isMobileView ? "320px" : "80vh", height: "auto", width: isMobileView ? "100vw" : "auto", marginLeft: isMobileView ? "calc(-50vw + 50%)" : "0" }} />
+      {/* 1. Leadership Section */}
+      <section className="legacy-quotes-section reveal-section" style={{ background: "#FAF8F5", padding: "48px 20px 40px" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
 
-    {/* Desktop Version */}
-    {!isMobileView && (
-      <section className="sectors-expertise-section reveal-section" style={{ padding: "30px 40px 80px 40px", background: "#f4f4f4" }}>
-        <div style={{ textAlign: "center", marginBottom: "30px" }}>
-          <span style={{ fontSize: "12px", letterSpacing: "0.23em", textTransform: "uppercase", color: "rgba(150, 148, 148, 0.797)", margin: "0 0 4px 0", fontWeight: 600, display: "block" }}>OUR EXPERTISE</span>
-          <h2 style={{ fontSize: "clamp(32px, 4vw, 54px)", fontWeight: 300, letterSpacing: "0.06em", lineHeight: 1.2, margin: "0 0 12px 0", fontFamily: "var(--serif)", color: "#1a3a52" }}>
-            Key National Infrastructure Portfolio
-          </h2>
-          <p style={{ fontSize: "16px", lineHeight: 1.6, color: "#666", maxWidth: "700px", margin: "0 auto" }}>
-            Our multidisciplinary expertise enables us to deliver complex projects of national and international significance, with an unwavering focus on engineering precision, quality, and sustainability.
-          </p>
-        </div>
+          {/* Section Header */}
+          <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 32px" }}>
+            <span style={{ fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, display: "block", marginBottom: "6px" }}>
+              GOVERNANCE & STEWARDSHIP
+            </span>
+            <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
+              Generations of Vision, Engineering & Trust
+            </h2>
+            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0 }}>
+              Over six decades of civil infrastructure leadership steering Pakistan's premier national urban developments.
+            </p>
+          </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "12px", maxWidth: "1400px", margin: "0 auto" }}>
-          {[
-            { name: "INFRASTRUCTURE", image: "/bahria-heights.webp", category: "infrastructure" },
-            { name: "BUILDINGS", image: "/grand-jamia-mosque-bahria-town-lahore.webp", category: "buildings" },
-            { name: "INDUSTRIAL", image: "/infrastructure.jpg", category: "industrial" },
-            { name: "AVIATION", image: "/multan-international-airport-card.webp", category: "aviation" },
-            { name: "POWER & ENERGY", image: "/green-energy.webp", category: "industrial" },
-            { name: "OIL & GAS", image: "/convention-centre-islamabad.webp", category: "industrial" },
-            { name: "ENVIRONMENTAL & WATER", image: "/kohat tunnel and access roads.webp", category: "infrastructure" },
-          ].map((sector) => (
-            <div key={sector.name} onClick={() => setActiveModal(sector.category)} style={{ position: "relative", height: "180px", borderRadius: "2px", overflow: "hidden", cursor: "pointer", transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.02)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1)"; }}>
-              <img src={sector.image} alt={sector.name + " - HABIB RAFIQ CONSTRUCTION PVT LTD expertise"} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.2))" }}></div>
-              <div style={{ position: "absolute", bottom: "30px", right: "14px", color: "white", textAlign: "right" }}>
-                <p style={{ fontSize: "10px", letterSpacing: "1.5px", margin: "0", opacity: 0.85, textTransform: "uppercase", fontFamily: "var(--serif)", fontWeight: 400 }}></p>
-                <p style={{ fontSize: "12px", fontWeight: 500, margin: "2px 0 0 0", textTransform: "uppercase", letterSpacing: "0.8px", fontFamily: "var(--serif)" }}>{sector.name}</p>
+          {/* Desktop Version: Two Proportional, Balanced Cards */}
+          {!isMobileView && (
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
+
+              {/* Chairman Card */}
+              <article id="chairman-message" style={{ background: "#ffffff", borderRadius: "14px", border: "1px solid #dcd5ca", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", overflow: "hidden", display: "flex", minHeight: "360px" }}>
+                <div style={{ width: "38%", minWidth: "38%", background: "#111", position: "relative" }}>
+                  <img
+                    src={img.chairman}
+                    alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
+                    loading="eager"
+                  />
+                </div>
+                <div style={{ flex: 1, padding: "26px 26px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                  <div>
+                    <span style={{ fontSize: "10.5px", letterSpacing: "1.8px", color: "#b2996a", fontWeight: 700, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
+                      CHAIRMAN
+                    </span>
+                    <h3 style={{ fontFamily: "var(--serif)", fontSize: "22px", fontWeight: 600, color: "#1a3a52", margin: "0 0 12px 0", letterSpacing: "0.5px" }}>
+                      SHAHID RAFIQ
+                    </h3>
+                    <blockquote style={{ margin: "0 0 12px 0", paddingLeft: "12px", borderLeft: "2.5px solid #b2996a", fontFamily: "var(--serif)", fontSize: "14.5px", fontStyle: "italic", color: "#1a3a52", lineHeight: 1.45 }}>
+                      "Building on this legacy, we now bring national-scale engineering expertise to modern riverfront housing."
+                    </blockquote>
+                    <p style={{ fontSize: "12px", lineHeight: "1.6", color: "#555", margin: 0 }}>
+                      Shahid Rafiq is Chairman of HABIB RAFIQ CONSTRUCTION PVT LTD and lead developer behind Royal Swiss City Lahore. With over four decades steering Pakistan's most prominent civil infrastructure developments, his governance ensures landmark execution and long-term asset value.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              {/* CEO Card */}
+              <article id="ceo-message" style={{ background: "#ffffff", borderRadius: "14px", border: "1px solid #dcd5ca", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", overflow: "hidden", display: "flex", minHeight: "360px" }}>
+                <div style={{ width: "38%", minWidth: "38%", background: "#111", position: "relative" }}>
+                  <img
+                    src={img.ceo}
+                    alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
+                    loading="eager"
+                  />
+                </div>
+                <div style={{ flex: 1, padding: "26px 26px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                  <div>
+                    <span style={{ fontSize: "10.5px", letterSpacing: "1.8px", color: "#b2996a", fontWeight: 700, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
+                      CHIEF EXECUTIVE OFFICER
+                    </span>
+                    <h3 style={{ fontFamily: "var(--serif)", fontSize: "22px", fontWeight: 600, color: "#1a3a52", margin: "0 0 12px 0", letterSpacing: "0.5px" }}>
+                      SOHAIB SHAHID RAFIQ
+                    </h3>
+                    <blockquote style={{ margin: "0 0 12px 0", paddingLeft: "12px", borderLeft: "2.5px solid #b2996a", fontFamily: "var(--serif)", fontSize: "14.5px", fontStyle: "italic", color: "#1a3a52", lineHeight: 1.45 }}>
+                      "We are creating smart, sustainable communities where future generations can live, thrive, and prosper."
+                    </blockquote>
+                    <p style={{ fontSize: "12px", lineHeight: "1.6", color: "#555", margin: 0 }}>
+                      Sohaib Shahid Rafiq serves as Chief Executive Officer of HABIB RAFIQ CONSTRUCTION PVT LTD. Spearheading the master planning and execution of Royal Swiss City Lahore, he drives solar integration, riverfront connectivity, and state-of-the-art urban engineering.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          )}
+
+          {/* Mobile Version - Clean 2-Column Grid */}
+          {isMobileView && (
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", margin: "16px 0 0 0" }}>
+              {/* Chairman Card Mobile */}
+              <div style={{ textAlign: "center", background: "#ffffff", borderRadius: "10px", padding: "10px", border: "1px solid #dcd5ca", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}>
+                <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
+                  <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
+                </div>
+                <h4 style={{ fontSize: "13.5px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
+                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
+              </div>
+
+              {/* CEO Card Mobile */}
+              <div style={{ textAlign: "center", background: "#ffffff", borderRadius: "10px", padding: "10px", border: "1px solid #dcd5ca", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}>
+                <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
+                  <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
+                </div>
+                <h4 style={{ fontSize: "13.5px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
+                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
               </div>
             </div>
-          ))}
+          )}
+
         </div>
       </section>
-    )}
 
-    {/* Mobile Version */}
-    {isMobileView && (
-      <section className="sectors-expertise-section reveal-section" style={{ padding: "40px 20px", background: "#f4f4f4" }}>
-        <div style={{ textAlign: "center", marginBottom: "30px" }}>
-          <p style={{ fontSize: "10px", letterSpacing: "0.23em", textTransform: "uppercase", color: "rgba(150, 148, 148, 0.797)", margin: "0 0 16px 0", fontWeight: 600 }}>OUR EXPERTISE</p>
-          <h2 style={{ fontSize: "26px", fontWeight: 300, letterSpacing: "0.06em", lineHeight: 1.2, margin: "0 0 16px 0", fontFamily: "var(--serif)", color: "#1a3a52" }}>
-            Key National Infrastructure Portfolio
-          </h2>
-          <p style={{ fontSize: "13px", lineHeight: 1.6, color: "#666", maxWidth: "100%" }}>
-            Our multidisciplinary expertise enables us to deliver landmark projects of national and international significance.
-          </p>
-        </div>
+      {/* 2. Historical Timeline Section */}
+      <section className="reveal-section" style={{ background: "#ffffff", padding: "40px 20px" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", maxWidth: "100%" }}>
-          {[
-            { name: "INFRASTRUCTURE", image: "/bahria-heights.webp", category: "infrastructure" },
-            { name: "BUILDINGS", image: "/grand-jamia-mosque-bahria-town-lahore.webp", category: "buildings" },
-            { name: "INDUSTRIAL", image: "/infrastructure.jpg", category: "industrial" },
-            { name: "AVIATION", image: "/multan-international-airport-card.webp", category: "aviation" },
-            { name: "POWER & ENERGY", image: "/green-energy.webp", category: "industrial" },
-            { name: "OIL & GAS", image: "/convention-centre-islamabad.webp", category: "industrial" },
-          ].map((sector) => (
-            <div key={sector.name} onClick={() => setActiveModal(sector.category)} style={{ position: "relative", height: "140px", borderRadius: "6px", overflow: "hidden", cursor: "pointer", transition: "all 0.3s ease" }}>
-              <img src={sector.image} alt={sector.name + " - HABIB RAFIQ CONSTRUCTION PVT LTD expertise"} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2))" }}></div>
-              <div style={{ position: "absolute", bottom: "12px", left: "12px", right: "12px", color: "white" }}>
-                <p style={{ fontSize: "11px", fontWeight: 500, margin: "0", textTransform: "uppercase", letterSpacing: "0.5px", fontFamily: "var(--serif)", lineHeight: 1.2 }}>{sector.name}</p>
-              </div>
-            </div>
-          ))}
+          <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 24px" }}>
+            <span style={{ fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, display: "block", marginBottom: "6px" }}>
+              HISTORICAL TIMELINE (1962 – PRESENT)
+            </span>
+            <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
+              Six Decades of National Engineering Milestones
+            </h2>
+            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0 }}>
+              Chronicle of landmark achievements in motorways, international airports, commercial high-rises, and smart cities.
+            </p>
+          </div>
+
+          <div style={{ borderRadius: "14px", overflow: "hidden", border: "1px solid #dcd5ca", boxShadow: "0 4px 18px rgba(0,0,0,0.06)", background: "#2C3F5E" }}>
+            <img
+              src={isMobileView ? "/six_impact_mobile.webp" : "/six_impact.webp"}
+              alt="HABIB RAFIQ CONSTRUCTION PVT LTD - Six Decades of National Impact Historical Timeline"
+              style={{ width: "100%", height: "auto", display: "block" }}
+              loading="lazy"
+            />
+          </div>
+
         </div>
       </section>
-    )}
 
-    {/* Royal Swiss Multan Section */}
-    <section className="reveal-section" style={{ padding: isMobileView ? "40px 20px 20px 20px" : "150px 40px", background: "#ffffff", backgroundImage: isMobileView ? "url(/royal_swiss_multan_mobile.webp)" : "url(/royal_swiss_multan.webp)", backgroundSize: "cover", backgroundPosition: isMobileView ? "center 95%" : "center", backgroundRepeat: "no-repeat", position: "relative", minHeight: isMobileView ? "650px" : "700px" }}>
-      {/* Overlay */}
-      <div style={{ position: "absolute", inset: 0, background: isMobileView ? "linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0) 100%)" : "linear-gradient(to right, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0) 100%)", pointerEvents: "none" }}></div>
-      
-      <div style={{ maxWidth: "1400px", margin: "0 auto", position: "relative", zIndex: 1 }}>
-        {/* Content */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: isMobileView ? "100%" : "550px" }}>
-          <span style={{ fontSize: isMobileView ? "10px" : "12px", letterSpacing: "0.23em", textTransform: "uppercase", color: "rgba(150, 148, 148, 0.797)", margin: "0", fontWeight: 600, display: "block" }}>A MILESTONE IN OUR JOURNEY</span>
-          <h2 style={{ fontSize: isMobileView ? "24px" : "clamp(32px, 4vw, 56px)", fontWeight: 300, letterSpacing: "0.08em", lineHeight: 1.15, margin: "0", fontFamily: "var(--serif)", color: "#1a3a52" }}>ROYAL SWISS<br />MULTAN</h2>
-          <p style={{ fontSize: isMobileView ? "13px" : "16px", lineHeight: 1.8, color: "#666", margin: "0" }}>Royal Swiss Housing Multan represents an important chapter in our evolution — combining decades of engineering expertise with the creation of a thoughtfully planned residential community.</p>
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <a href="https://royalswisshousing.com/home" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: isMobileView ? "10px 20px" : "12px 28px", background: "#b2996a", color: "#111", borderRadius: "999px", textDecoration: "none", fontSize: isMobileView ? "11px" : "10px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", transition: "all 0.3s ease" }} onMouseEnter={(e) => { if (!isMobileView) { (e.currentTarget as HTMLElement).style.opacity = "0.7"; (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; } }} onMouseLeave={(e) => { if (!isMobileView) { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; } }}>
-              EXPLORE EXPERTISE
-            </a>
+      {/* 3. Portfolio Section: Landmarks That Shaped Pakistan */}
+      <section className="sectors-expertise-section reveal-section" style={{ padding: "44px 20px 48px", background: "#FAF8F5" }}>
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+
+          <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 30px" }}>
+            <span style={{ fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, display: "block", marginBottom: "6px" }}>
+              KEY INFRASTRUCTURE PORTFOLIO
+            </span>
+            <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
+              Landmarks That Shaped Pakistan
+            </h2>
+            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0 }}>
+              Our multidisciplinary expertise enables us to deliver complex projects of national significance with engineering precision, durability, and sustainability.
+            </p>
+          </div>
+
+          {/* Desktop Portfolio Grid (7 Sectors) */}
+          {!isMobileView && (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "12px" }}>
+              {sectors.map((sector) => (
+                <div
+                  key={sector.name}
+                  onClick={() => setActiveModal(sector.category)}
+                  style={{
+                    position: "relative",
+                    height: "190px",
+                    borderRadius: "10px",
+                    overflow: "hidden",
+                    cursor: "pointer",
+                    boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
+                    border: "1px solid #dcd5ca",
+                    transition: "all 0.25s ease",
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-3px)"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; }}
+                >
+                  <img src={sector.image} alt={`${sector.name} - HABIB RAFIQ CONSTRUCTION PVT LTD`} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,30,43,0.88) 0%, rgba(11,30,43,0.15) 60%)" }} />
+                  <div style={{ position: "absolute", bottom: "14px", left: "10px", right: "10px", textAlign: "center", color: "#ffffff" }}>
+                    <span style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "1px", textTransform: "uppercase", display: "block", color: "#b2996a" }}>
+                      {sector.name}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Mobile Portfolio Grid (2 Columns) */}
+          {isMobileView && (
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+              {sectors.map((sector) => (
+                <div
+                  key={sector.name}
+                  onClick={() => setActiveModal(sector.category)}
+                  style={{
+                    position: "relative",
+                    height: "130px",
+                    borderRadius: "8px",
+                    overflow: "hidden",
+                    cursor: "pointer",
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+                    border: "1px solid #dcd5ca",
+                  }}
+                >
+                  <img src={sector.image} alt={`${sector.name} - HABIB RAFIQ CONSTRUCTION PVT LTD`} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,30,43,0.88) 0%, rgba(11,30,43,0.2) 60%)" }} />
+                  <div style={{ position: "absolute", bottom: "10px", left: "8px", right: "8px", textAlign: "center", color: "#ffffff" }}>
+                    <span style={{ fontSize: "9.5px", fontWeight: 700, letterSpacing: "0.5px", textTransform: "uppercase", display: "block", color: "#b2996a" }}>
+                      {sector.name}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+        </div>
+      </section>
+
+      {/* 4. Milestone Showcase: Royal Swiss Multan */}
+      <section className="reveal-section" style={{ padding: isMobileView ? "36px 20px" : "56px 40px", background: "#ffffff", backgroundImage: isMobileView ? "url('/royal_swiss_multan_mobile.webp')" : "url('/royal_swiss_multan.webp')", backgroundSize: "cover", backgroundPosition: isMobileView ? "center 95%" : "center", backgroundRepeat: "no-repeat", position: "relative", minHeight: isMobileView ? "460px" : "480px", display: "flex", alignItems: "center" }}>
+        <div style={{ position: "absolute", inset: 0, background: isMobileView ? "rgba(255, 255, 255, 0.62)" : "linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 55%, rgba(255,255,255,0) 100%)", pointerEvents: "none" }} />
+
+        <div style={{ maxWidth: "1280px", margin: "0 auto", position: "relative", zIndex: 1, width: "100%" }}>
+          <div
+            className="multan-content-card"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              maxWidth: isMobileView ? "100%" : "540px",
+            }}
+          >
+            <span style={{ fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, display: "block" }}>
+              A MILESTONE IN OUR JOURNEY
+            </span>
+            <h2 style={{ fontSize: isMobileView ? "24px" : "clamp(30px, 3.5vw, 48px)", fontWeight: 400, letterSpacing: "0.04em", lineHeight: 1.15, margin: 0, fontFamily: "var(--serif)", color: "#1a3a52" }}>
+              ROYAL SWISS MULTAN
+            </h2>
+            <p
+              className="multan-description-text"
+              style={{
+                fontSize: isMobileView ? "13.5px" : "15px",
+                lineHeight: 1.65,
+                color: "#1a3a52",
+                fontWeight: isMobileView ? 500 : 400,
+                margin: 0,
+                textShadow: isMobileView
+                  ? "0 0 16px rgba(178, 153, 106, 0.65), 0 0 32px rgba(178, 153, 106, 0.35), 0 1px 2px rgba(255, 255, 255, 0.9)"
+                  : "0 0 12px rgba(178, 153, 106, 0.25)",
+              }}
+            >
+              Royal Swiss Housing Multan represents an important chapter in our evolution — combining decades of engineering expertise with the creation of a thoughtfully planned residential community.
+            </p>
+            <div>
+              <a
+                href="https://royalswisshousing.com/home"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="multan-explore-btn"
+              >
+                <span>EXPLORE EXPERTISE</span>
+                <ArrowUpRight size={14} className="multan-btn-arrow" />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer className="walk-footer reveal-section" style={{ backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.jpeg')" : "url('/footer_bg_mobile.jpeg')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
-      <div className="footer-accordions">
-        <div className="footer-accordion-col">
-          {[
-            { title: "ABOUT HABIB RAFIQ CONSTRUCTION PVT LTD", description: "HABIB RAFIQ CONSTRUCTION PVT LTD has been at the forefront of engineering and construction in Pakistan for over 60 years. Our expertise spans infrastructure, buildings, industrial, aviation, power & energy, oil & gas, and environmental projects.", link: "/developer" },
-            { title: "PAYMENT PLANS & BOOKING", description: "Explore official 4-year installment schedules for 3.5 Marla (PKR 1,850,000) and 5 Marla (PKR 2,500,000) residential plots with convenient 48 monthly payments.", link: "/payment-plan" },
-            { title: "ROYAL SWISS CITY MASTER PLAN", description: "Royal Swiss City represents our evolution into premium residential development. Combining decades of engineering expertise with modern planning, we've created a master-planned community with world-class infrastructure and amenities.", link: "/the-city" },
-            { title: "LOCATION & CONNECTIVITY", description: "Conveniently situated on the Ravi Riverfront with direct interchange access to Lahore Ring Road, M-2 Motorway, and rapid connection to Allama Iqbal International Airport.", link: "/location" },
-            { title: "SALES & SITE ENQUIRIES", description: "For inquiries about residential plots, installment schedules, or guided site tours, please contact our official sales desk at 042-111-777-588 or info@royalswisscity.com.", link: "/enquire" }
-          ].filter((_, i) => i % 2 === 0).map(item => (
-            <div className={openFooterItem === item.title ? "open" : ""} key={item.title}>
-              <button onClick={() => setOpenFooterItem(openFooterItem === item.title ? null : item.title)}>
-                {item.title}
-                <ChevronDown size={14} />
-              </button>
-              {openFooterItem === item.title && (
-                <div>
-                  <p style={{ whiteSpace: "pre-line" }}>{item.description}</p>
-                  {item.link && (
-                    <a href={item.link} style={{ display: "inline-block", marginTop: "12px", color: "#b2996a", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}>LEARN MORE →</a>
-                  )}
+      {/* Standardized Global Footer */}
+      <SiteFooter />
+
+      {/* Project Details Modal */}
+      {activeModal && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(4, 15, 26, 0.75)",
+            zIndex: 10000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            backdropFilter: "blur(6px)",
+          }}
+          onClick={() => setActiveModal(null)}
+        >
+          <div
+            style={{
+              background: "#ffffff",
+              borderRadius: "14px",
+              maxWidth: isMobileView ? "100%" : "840px",
+              width: "100%",
+              maxHeight: "85vh",
+              overflow: "auto",
+              padding: isMobileView ? "24px 18px" : "32px 30px",
+              position: "relative",
+              boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+              border: "1px solid #dcd5ca",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setActiveModal(null)}
+              style={{
+                position: "absolute",
+                top: "16px",
+                right: "16px",
+                background: "none",
+                border: "none",
+                fontSize: "20px",
+                color: "#666",
+                cursor: "pointer",
+              }}
+              aria-label="Close"
+            >
+              ✕
+            </button>
+
+            <h2 style={{ fontFamily: "var(--serif)", fontSize: isMobileView ? "22px" : "28px", fontWeight: 600, margin: "0 0 16px 0", color: "#1a3a52", textTransform: "capitalize" }}>
+              {activeModal} Projects Portfolio
+            </h2>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              {(projectsByCategory[activeModal as keyof typeof projectsByCategory] || []).map((project) => (
+                <div key={project.name} style={{ display: "flex", flexDirection: isMobileView ? "column" : "row", gap: "16px", border: "1px solid #eee8df", borderRadius: "10px", padding: "14px", background: "#FAF8F5" }}>
+                  <img src={project.image} alt={project.name} style={{ width: isMobileView ? "100%" : "180px", height: isMobileView ? "140px" : "120px", objectFit: "cover", borderRadius: "6px" }} loading="lazy" />
+                  <div style={{ flex: 1 }}>
+                    <h3 style={{ margin: "0 0 4px 0", fontSize: "16px", color: "#1a3a52", fontWeight: 700 }}>{project.name}</h3>
+                    <span style={{ fontSize: "11px", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "8px" }}>{project.location}</span>
+                    <p style={{ margin: 0, fontSize: "12px", color: "#555", lineHeight: 1.5 }}>{project.description}</p>
+                  </div>
                 </div>
-              )}
+              ))}
             </div>
-          ))}
-        </div>
-        <div className="footer-accordion-col">
-          {[
-            { title: "ABOUT HABIB RAFIQ CONSTRUCTION PVT LTD", description: "HABIB RAFIQ CONSTRUCTION PVT LTD has been at the forefront of engineering and construction in Pakistan for over 60 years. Our expertise spans infrastructure, buildings, industrial, aviation, power & energy, oil & gas, and environmental projects.", link: "/developer" },
-            { title: "PAYMENT PLANS & BOOKING", description: "Explore official 4-year installment schedules for 3.5 Marla (PKR 1,850,000) and 5 Marla (PKR 2,500,000) residential plots with convenient 48 monthly payments.", link: "/payment-plan" },
-            { title: "ROYAL SWISS CITY MASTER PLAN", description: "Royal Swiss City represents our evolution into premium residential development. Combining decades of engineering expertise with modern planning, we've created a master-planned community with world-class infrastructure and amenities.", link: "/the-city" },
-            { title: "LOCATION & CONNECTIVITY", description: "Conveniently situated on the Ravi Riverfront with direct interchange access to Lahore Ring Road, M-2 Motorway, and rapid connection to Allama Iqbal International Airport.", link: "/location" },
-            { title: "SALES & SITE ENQUIRIES", description: "For inquiries about residential plots, installment schedules, or guided site tours, please contact our official sales desk at 042-111-777-588 or info@royalswisscity.com.", link: "/enquire" }
-          ].filter((_, i) => i % 2 === 1).map(item => (
-            <div className={openFooterItem === item.title ? "open" : ""} key={item.title}>
-              <button onClick={() => setOpenFooterItem(openFooterItem === item.title ? null : item.title)}>
-                {item.title}
-                <ChevronDown size={14} />
-              </button>
-              {openFooterItem === item.title && (
-                <div>
-                  <p style={{ whiteSpace: "pre-line" }}>{item.description}</p>
-                  {item.link && (
-                    <a href={item.link} style={{ display: "inline-block", marginTop: "12px", color: "#b2996a", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}>LEARN MORE →</a>
-                  )}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="footer-socials">
-        <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a>
-        <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a>
-        <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a>
-        <a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" /></svg></a>
-      </div>
-      <div className="footer-contact"><b>Engineering the Nation Since 1962</b><span>© 2026 HABIB RAFIQ CONSTRUCTION PVT LTD · PRIVACY POLICY</span></div>
-    </footer>
-
-    <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-      <div className="mobile-menu__top">
-        <button onClick={() => setMenuOpen(false)} aria-label="Close"><ChevronDown size={22} /></button>
-        <button onClick={() => setMenuOpen(false)} aria-label="Close"><X size={22} /></button>
-      </div>
-      <div className="mobile-menu__links">
-        {navMobile.map(item => {
-          let href = "";
-          if (item === "HOME") href = "/";
-          else if (item === "THE CITY") href = "/the-city";
-          else if (item === "PAYMENT PLAN") href = "/payment-plan";
-          else if (item === "LOCATION") href = "/location";
-          else if (item === "DEVELOPER") href = "/developer";
-          else if (item === "ENQUIRE") href = "/enquire";
-          else if (item === "FAQ") href = "/faq";
-          else if (item === "PARTNERS/DEALERS" || item === "PARTNER" || item === "DEALER") href = "/#partner";
-          
-          return <a href={href} onClick={() => setMenuOpen(false)} key={item}>{item}</a>;
-        })}
-      </div>
-      <div className="mobile-menu__bottom">
-        <Logo /><span>HABIB RAFIQ CONSTRUCTION PVT LTD</span>
-      </div>
-    </div>
-
-    {activeModal && (
-      <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }} onClick={() => setActiveModal(null)}>
-        <div style={{ background: "#fff", borderRadius: "8px", maxWidth: isMobileView ? "100%" : "900px", width: "100%", maxHeight: isMobileView ? "85vh" : "80vh", overflow: "auto", padding: isMobileView ? "30px 20px" : "40px", position: "relative", scrollbarWidth: "none", msOverflowStyle: "none" }} onClick={(e) => e.stopPropagation()} className="hide-scrollbar">
-          <button onClick={() => setActiveModal(null)} style={{ position: "absolute", top: isMobileView ? "16px" : "20px", right: isMobileView ? "16px" : "20px", background: "none", border: "none", fontSize: isMobileView ? "20px" : "24px", cursor: "pointer" }}>×</button>
-          
-          <h2 style={{ fontFamily: "var(--serif)", fontSize: isMobileView ? "24px" : "32px", fontWeight: 300, letterSpacing: "0.08em", lineHeight: 1.15, margin: isMobileView ? "0 0 20px 0" : "0 0 30px 0", textTransform: "uppercase", color: "#1a3a52", paddingRight: isMobileView ? "30px" : "0" }}>
-            {activeModal === "buildings" && "BUILDINGS"}
-            {activeModal === "housing" && "HOUSING"}
-            {activeModal === "infrastructure" && "INFRASTRUCTURE"}
-            {activeModal === "aviation" && "AVIATION"}
-            {activeModal === "industrial" && "INDUSTRIAL & ENERGY EPC"}
-          </h2>
-
-          <div style={{ display: "grid", gridTemplateColumns: isMobileView ? "1fr" : "repeat(auto-fit, minmax(250px, 1fr))", gap: isMobileView ? "16px" : "20px" }}>
-            {projectsByCategory[activeModal as keyof typeof projectsByCategory]?.map((project) => (
-              <div key={project.name} style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid #e0d9d1", position: "relative" }}>
-                <div style={{ position: "relative", width: "100%", height: isMobileView ? "180px" : "200px" }}>
-                  <img src={project.image} alt={project.name + " - " + project.location + " by HABIB RAFIQ CONSTRUCTION PVT LTD"} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-                </div>
-                <div style={{ padding: isMobileView ? "12px" : "16px" }}>
-                  <h3 style={{ fontFamily: "var(--serif)", fontSize: isMobileView ? "14px" : "16px", fontWeight: 600, margin: "0 0 6px 0", color: "#1a3a52" }}>{project.name}</h3>
-                  <p style={{ fontSize: isMobileView ? "12px" : "13px", color: "#b2996a", margin: "0 0 8px 0", fontWeight: 500 }}>{project.location}</p>
-                  <p style={{ fontSize: isMobileView ? "12px" : "13px", lineHeight: 1.6, color: "#666", margin: 0 }}>{project.description}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
-      </div>
-    )}
-  </main>
+      )}
+
+    </main>
+  );
 }
-
-
-
-

@@ -1,17 +1,15 @@
 import { useState, useEffect } from "react";
-import { 
-  FileText, 
-  Download, 
-  CheckCircle, 
-  CreditCard, 
-  HelpCircle, 
-  ChevronDown, 
-  ShieldCheck, 
+import {
+  FileText,
+  Download,
+  HelpCircle,
+  ChevronDown,
+  ShieldCheck,
   ArrowRight,
   Phone,
+  MessageSquare,
   Sparkles,
-  Calendar,
-  Building
+  Send
 } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
@@ -20,9 +18,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export default function PaymentPlan() {
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [termsExpanded, setTermsExpanded] = useState<boolean>(false);
+  const [faqExpanded, setFaqExpanded] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -30,7 +29,6 @@ export default function PaymentPlan() {
     const fn = () => {
       cancelAnimationFrame(f);
       f = requestAnimationFrame(() => {
-        setScrollY(window.scrollY);
         setScrolled(window.scrollY > 28);
       });
     };
@@ -45,89 +43,71 @@ export default function PaymentPlan() {
   const residentialPlots = [
     {
       size: "3.5 Marla",
-      category: "Residential",
+      category: "Residential Plot",
       badge: "Pre-Launch Price",
       totalPrice: "1,850,000",
       downPayment: "250,000",
       confirmation: "120,000",
       allocation: "277,500",
       monthlyInstallment: "25,000",
-      installmentsCount: "48 Monthly Installments",
+      tenure: "48 Months (4 Years)",
     },
     {
       size: "5 Marla",
-      category: "Residential",
+      category: "Residential Plot",
       badge: "Most Popular",
       totalPrice: "2,500,000",
       downPayment: "350,000",
       confirmation: "150,000",
       allocation: "375,000",
       monthlyInstallment: "33,000",
-      installmentsCount: "48 Monthly Installments",
+      tenure: "48 Months (4 Years)",
     },
   ];
 
   const termsAndConditions = [
-    "10% Discount will be given on full payment.",
-    "Corner | Boulevard | Park Facing will be charged at 10% extra.",
-    "The above payment plan is cost of land only.",
-    "Development charges will be 300,000/- Per Marla.",
+    "10% Discount will be given on 100% upfront full payment.",
+    "Corner | Boulevard | Park Facing plots will be charged at 10% extra.",
+    "The above payment plan represents the cost of land only.",
+    "Development charges will be PKR 300,000/- Per Marla.",
     "These are pre-launch prices and are applicable for a limited time only.",
-    "The Management reserves the right to revise prices, payment plans, without prior notice.",
+    "Management reserves the right to revise prices or payment plans without prior notice.",
+    "All pay orders, bank drafts, and cross cheques must be drawn exclusively in favor of HABIB RAFIQ CONSTRUCTION PVT LTD.",
   ];
 
-  const bookingSteps = [
-    {
-      step: "01",
-      title: "Booking (Down Payment)",
-      desc: "Submit your booking application with initial down payment (PKR 250,000 for 3.5 Marla / PKR 350,000 for 5 Marla).",
-    },
-    {
-      step: "02",
-      title: "Confirmation (After 45 Days)",
-      desc: "Process confirmation payment within 45 days (PKR 120,000 for 3.5 Marla / PKR 150,000 for 5 Marla).",
-    },
-    {
-      step: "03",
-      title: "Allocation & 48 Monthly Installments",
-      desc: "Receive your official allocation certificate (PKR 277,500 for 3.5 Marla / PKR 375,000 for 5 Marla) and complete 48 monthly installments (PKR 25,000/mo for 3.5 Marla / PKR 33,000/mo for 5 Marla).",
-    },
-    {
-      step: "04",
-      title: "Possession",
-      desc: "Complete the 4-year installment journey leading to physical handover and plot possession.",
-    },
+  const compactSteps = [
+    { num: "01", label: "Booking", detail: "Down Payment (PKR 250K / 350K)" },
+    { num: "02", label: "Confirmation", detail: "Within 45 Days (PKR 120K / 150K)" },
+    { num: "03", label: "Allocation", detail: "Allotment & 48 Monthly Dues" },
+    { num: "04", label: "Possession", detail: "Physical Handover on Ravi Riverfront" },
   ];
 
   const faqs = [
     {
-      q: "What plot sizes and prices are available in Royal Swiss City Lahore?",
-      a: "Royal Swiss City Lahore currently offers 3.5 Marla residential plots at PKR 1,850,000 (PKR 250,000 down payment, PKR 25,000/month) and 5 Marla residential plots at PKR 2,500,000 (PKR 350,000 down payment, PKR 33,000/month) on an official 4-year installment plan.",
+      q: "What plot sizes and prices are available?",
+      a: "3.5 Marla residential plots are priced at PKR 1,850,000 (PKR 250,000 down payment, PKR 25,000/month) and 5 Marla at PKR 2,500,000 (PKR 350,000 down payment, PKR 33,000/month) on an official 4-year installment plan.",
     },
     {
-      q: "What is the duration of the installment schedule?",
-      a: "The official payment plan is structured across 4 years with 48 convenient monthly installments following down payment, 45-day confirmation, and allocation.",
+      q: "What is the installment tenure?",
+      a: "The payment schedule spans 4 years with 48 equal monthly installments following down payment, 45-day confirmation, and allocation.",
     },
     {
-      q: "Is there a discount on full payment?",
-      a: "Yes, an official 10% discount is granted on 100% full upfront payment.",
+      q: "Is there an upfront payment discount?",
+      a: "Yes, an official 10% discount is granted on 100% upfront payment of the total land cost.",
     },
     {
-      q: "Who is the official developer and builder for Royal Swiss City Lahore?",
-      a: "Royal Swiss City Lahore is exclusively developed and engineered by HABIB RAFIQ CONSTRUCTION PVT LTD, bringing over six decades of mega infrastructure excellence.",
+      q: "Who is the official developer?",
+      a: "Royal Swiss City Lahore is exclusively developed and engineered by HABIB RAFIQ CONSTRUCTION PVT LTD, with 60+ years of national infrastructure excellence.",
     },
     {
-      q: "What are the development charges and extra location charges?",
-      a: "The payment plan is the cost of land only. Development charges are PKR 300,000/- per Marla. Corner, Boulevard, or Park-facing plots are charged at 10% extra.",
+      q: "What are the development charges & prime location fees?",
+      a: "The payment plan covers land cost. Development charges are PKR 300,000/- per Marla. Corner, Boulevard, or Park-facing plots carry a 10% category surcharge.",
     },
   ];
 
-  const vh = typeof window !== "undefined" ? window.innerHeight : 800;
-  const heroProgress = Math.min(scrollY / Math.max(vh, 800), 1);
-
   return (
-    <main className="walkthrough-page payment-plan-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
-      {/* Self-referencing Canonical & Standardized Global Technical SEO */}
+    <main className="walkthrough-page payment-plan-page compact-layout">
+      {/* Self-referencing Canonical & Technical SEO */}
       <SEOHead
         title={SEO_CONFIG.pages.paymentPlan.title}
         description={SEO_CONFIG.pages.paymentPlan.description}
@@ -142,839 +122,293 @@ export default function PaymentPlan() {
       <Breadcrumb />
       <SiteHeader scrolled={scrolled} />
 
-      {/* Hero Section */}
-      <section
-        className="plan-hero"
-        style={{
-          position: "relative",
-          minHeight: "440px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          padding: "140px 20px 70px 20px",
-          background: "linear-gradient(180deg, #0B1E2B 0%, #152E40 60%, #1a3a52 100%)",
-          color: "#ffffff",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: "url('/desktop_city_aerial.webp')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            opacity: 0.18,
-            filter: "brightness(0.9)",
-          }}
-        />
-
-        <div style={{ position: "relative", zIndex: 2, maxWidth: "960px", margin: "0 auto" }}>
-          <div
-            className="plan-hero-badge"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "6px 16px",
-              borderRadius: "999px",
-              background: "rgba(178, 153, 106, 0.18)",
-              border: "1px solid rgba(178, 153, 106, 0.4)",
-              color: "#c4b08a",
-              fontSize: "11px",
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-              marginBottom: "18px",
-              fontWeight: 600,
-            }}
-          >
-            <Sparkles size={14} />
-            Official 2026 Installment Schedules
+      {/* Ultra-Compact Hero Header (No wasted vertical height) */}
+      <section className="plan-ultra-hero">
+        <div className="plan-ultra-hero-inner">
+          <div className="plan-ultra-kicker">
+            <Sparkles size={12} color="#b2996a" />
+            <span>OFFICIAL 4-YEAR INSTALLMENT SCHEDULE • PRE-LAUNCH</span>
           </div>
-
-          <h1
-            style={{
-              fontSize: "clamp(32px, 5vw, 54px)",
-              fontFamily: "var(--serif)",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              lineHeight: 1.15,
-              margin: "0 0 16px 0",
-              color: "#ffffff",
-            }}
-          >
-            Royal Swiss City Lahore Payment Plan & Pricing
-          </h1>
-
-          <p
-            style={{
-              fontSize: "clamp(15px, 2vw, 18px)",
-              color: "rgba(255, 255, 255, 0.82)",
-              maxWidth: "740px",
-              margin: "0 auto 30px auto",
-              lineHeight: 1.6,
-              fontWeight: 300,
-            }}
-          >
-            Engineered by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong> on Lahore’s Ravi Riverfront. 
-            Pre-launch booking prices with an official 4-Year Payment Plan (48 Monthly Installments).
+          <h1 className="plan-ultra-title">Royal Swiss City Lahore — Payment Plan</h1>
+          <p className="plan-ultra-sub">
+            Pre-launch residential plots engineered by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. 48 monthly installments with 10% upfront payment discount.
           </p>
-
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "14px",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <a
-              href="#residential-plan"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "13px 28px",
-                backgroundColor: "rgba(255, 255, 255, 0.12)",
-                color: "#ffffff",
-                border: "1px solid rgba(255, 255, 255, 0.28)",
-                borderRadius: "999px",
-                fontSize: "12px",
-                letterSpacing: "1.5px",
-                textTransform: "uppercase",
-                fontWeight: 600,
-                textDecoration: "none",
-                backdropFilter: "blur(4px)",
-                transition: "all 0.3s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.22)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.12)";
-              }}
-            >
-              View Payment Schedules <ChevronDown size={14} />
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <div className="plan-main-container" style={{ maxWidth: "1280px", margin: "0 auto", padding: "60px 20px" }}>
-        
-        {/* Section 1: Residential Plots 4-Years Plan */}
-        <section id="residential-plan" className="plan-section" style={{ marginBottom: "60px" }}>
-          <div className="plan-section-header" style={{ marginBottom: "28px" }}>
-            <span
-              style={{
-                fontSize: "11px",
-                letterSpacing: "2.5px",
-                textTransform: "uppercase",
-                color: "#b2996a",
-                fontWeight: 700,
-                display: "block",
-                marginBottom: "6px",
-              }}
-            >
-              Official 4 Years Payment Plan
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(26px, 3.5vw, 36px)",
-                fontFamily: "var(--serif)",
-                color: "#0B1E2B",
-                margin: 0,
-                lineHeight: 1.2,
-                fontWeight: 600,
-              }}
-            >
-              Residential Plots (3.5 Marla & 5 Marla)
-            </h2>
-            <p style={{ color: "#666", fontSize: "15px", marginTop: "8px", maxWidth: "800px" }}>
-              Pre-launch booking prices on Lahore's Ravi Riverfront engineered by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong> with 48 convenient monthly installments.
-            </p>
-          </div>
+      {/* Compact Main Container */}
+      <div className="plan-compact-container">
 
-          {/* Desktop Residential Table (Hidden on Mobile) */}
-          <div
-            className="desktop-plan-table"
-            style={{
-              overflowX: "auto",
-              background: "#ffffff",
-              borderRadius: "12px",
-              border: "1px solid #e5e7eb",
-              boxShadow: "0 10px 30px rgba(0, 0, 0, 0.05)",
-            }}
-          >
-            <table
-              style={{
-                width: "100%",
-                minWidth: "820px",
-                borderCollapse: "collapse",
-                textAlign: "left",
-                fontFamily: "var(--sans)",
-              }}
-            >
+        {/* Core Pricing: Prominent Desktop Table & Mobile Stacked Cards */}
+        <section id="pricing" className="plan-core-section">
+
+          {/* Desktop Table (> 768px): Prominent, Crisp, High-Contrast */}
+          <div className="plan-desktop-table-wrapper">
+            <table className="plan-luxury-table">
               <thead>
-                <tr style={{ background: "#0B1E2B", color: "#ffffff" }}>
-                  <th style={{ padding: "18px 20px", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 700 }}>Plot Size</th>
-                  <th style={{ padding: "18px 20px", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 700 }}>Total Price</th>
-                  <th style={{ padding: "18px 20px", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 700 }}>Down Payment</th>
-                  <th style={{ padding: "18px 20px", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 700 }}>Confirmation (After 45 Days)</th>
-                  <th style={{ padding: "18px 20px", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 700 }}>Allocation</th>
-                  <th style={{ padding: "18px 20px", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 700, textAlign: "right" }}>48 Monthly Installment</th>
+                <tr>
+                  <th style={{ width: "20%" }}>Plot Size</th>
+                  <th style={{ width: "16%" }}>Total Price (Land)</th>
+                  <th style={{ width: "16%" }}>Down Payment</th>
+                  <th style={{ width: "16%" }}>Confirmation (45 Days)</th>
+                  <th style={{ width: "16%" }}>Allocation</th>
+                  <th style={{ width: "16%", textAlign: "right" }}>48 Monthly Installments</th>
                 </tr>
               </thead>
               <tbody>
                 {residentialPlots.map((plot, idx) => (
-                  <tr
-                    key={plot.size}
-                    style={{
-                      borderBottom: "1px solid #f0f0f0",
-                      backgroundColor: idx % 2 === 0 ? "#ffffff" : "#FAFAFA",
-                      transition: "background 0.2s ease",
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = "#F3EFE6"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = idx % 2 === 0 ? "#ffffff" : "#FAFAFA"; }}
-                  >
-                    <td style={{ padding: "18px 20px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                        <span style={{ fontSize: "18px", fontWeight: 700, color: "#0B1E2B" }}>{plot.size}</span>
-                        <span
-                          style={{
-                            fontSize: "10px",
-                            padding: "3px 8px",
-                            borderRadius: "4px",
-                            background: "rgba(178, 153, 106, 0.15)",
-                            color: "#8c6e3b",
-                            fontWeight: 600,
-                          }}
-                        >
-                          {plot.badge}
-                        </span>
+                  <tr key={plot.size} className={idx % 2 === 0 ? "row-even" : "row-odd"}>
+                    <td>
+                      <div className="plot-size-cell">
+                        <span className="plot-size-name">{plot.size}</span>
+                        <span className="plot-badge-label">{plot.badge}</span>
                       </div>
-                      <span style={{ fontSize: "11px", color: "#888", display: "block", marginTop: "2px" }}>Residential Plot</span>
+                      <span className="plot-cat-name">{plot.category}</span>
                     </td>
-                    <td style={{ padding: "18px 20px" }}>
-                      <span style={{ fontSize: "16px", fontWeight: 700, color: "#1a3a52" }}>
-                        PKR {plot.totalPrice}
-                      </span>
+                    <td>
+                      <span className="price-primary">PKR {plot.totalPrice}</span>
                     </td>
-                    <td style={{ padding: "18px 20px", fontSize: "14px", color: "#333", fontWeight: 600 }}>
-                      PKR {plot.downPayment}
+                    <td>
+                      <span className="price-regular">PKR {plot.downPayment}</span>
                     </td>
-                    <td style={{ padding: "18px 20px", fontSize: "14px", color: "#333" }}>
-                      PKR {plot.confirmation}
+                    <td>
+                      <span className="price-regular">PKR {plot.confirmation}</span>
                     </td>
-                    <td style={{ padding: "18px 20px", fontSize: "14px", color: "#333" }}>
-                      PKR {plot.allocation}
+                    <td>
+                      <span className="price-regular">PKR {plot.allocation}</span>
                     </td>
-                    <td style={{ padding: "18px 20px", textAlign: "right" }}>
-                      <span
-                        style={{
-                          display: "inline-block",
-                          padding: "6px 14px",
-                          borderRadius: "6px",
-                          background: "#0B1E2B",
-                          color: "#c4b08a",
-                          fontSize: "13px",
-                          fontWeight: 700,
-                          letterSpacing: "0.5px",
-                        }}
-                      >
-                        PKR {plot.monthlyInstallment} / mo
+                    <td style={{ textAlign: "right" }}>
+                      <span className="monthly-highlight-badge">
+                        PKR {plot.monthlyInstallment} <small>/ mo</small>
                       </span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+
+            {/* Quick Footnote Ribbon inside Table Wrapper */}
+            <div className="plan-policy-ribbon desktop">
+              <div className="policy-item">
+                <span className="policy-label">Development Charges:</span>
+                <span className="policy-val">PKR 300,000 / Marla</span>
+              </div>
+              <span className="policy-sep" />
+              <div className="policy-item">
+                <span className="policy-label">Category Surcharge:</span>
+                <span className="policy-val">+10% Corner / Boulevard / Park Facing</span>
+              </div>
+              <span className="policy-sep" />
+              <div className="policy-item">
+                <span className="policy-label">Upfront Discount:</span>
+                <span className="policy-val gold">10% Off on 100% Full Payment</span>
+              </div>
+            </div>
           </div>
 
-          {/* Mobile Slim Plan Cards (Shown only on Mobile <= 768px) */}
-          <div className="mobile-plan-cards" style={{ display: "none" }}>
+          {/* Mobile Stacked Cards (<= 768px): Zero horizontal scroll, prioritizes Total, Down & Monthly */}
+          <div className="plan-mobile-cards-wrapper">
             {residentialPlots.map((plot) => (
-              <div
-                key={plot.size}
-                className="mobile-plan-card"
-                style={{
-                  background: "#ffffff",
-                  borderRadius: "14px",
-                  border: "1px solid #e5e7eb",
-                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.05)",
-                  overflow: "hidden",
-                }}
-              >
-                {/* Header */}
-                <div
-                  style={{
-                    background: "linear-gradient(135deg, #0B1E2B 0%, #152E40 100%)",
-                    color: "#ffffff",
-                    padding: "16px 18px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
+              <div key={plot.size} className="plan-mobile-card">
+                {/* Card Header */}
+                <div className="mobile-card-header">
                   <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <span style={{ fontSize: "18px", fontWeight: 700, fontFamily: "var(--serif)", color: "#ffffff" }}>
-                        {plot.size}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: "9.5px",
-                          letterSpacing: "0.5px",
-                          textTransform: "uppercase",
-                          padding: "2px 7px",
-                          borderRadius: "4px",
-                          background: "rgba(178, 153, 106, 0.22)",
-                          color: "#c4b08a",
-                          fontWeight: 600,
-                        }}
-                      >
-                        {plot.badge}
-                      </span>
-                    </div>
-                    <span style={{ fontSize: "11.5px", color: "rgba(255, 255, 255, 0.7)", marginTop: "2px", display: "block" }}>
-                      Residential Plot
-                    </span>
+                    <span className="mobile-card-size">{plot.size}</span>
+                    <span className="mobile-card-badge">{plot.badge}</span>
                   </div>
-                  <div style={{ textAlign: "right" }}>
-                    <span style={{ fontSize: "9px", color: "#c4b08a", textTransform: "uppercase", letterSpacing: "1px", display: "block" }}>
-                      Total Price
-                    </span>
-                    <span style={{ fontSize: "16px", fontWeight: 700, color: "#ffffff" }}>
-                      PKR {plot.totalPrice}
-                    </span>
+                  <div className="mobile-card-total-box">
+                    <span className="mobile-total-label">Total Price</span>
+                    <span className="mobile-total-value">PKR {plot.totalPrice}</span>
                   </div>
                 </div>
 
-                {/* Content grid */}
-                <div style={{ padding: "16px 18px" }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 14px", marginBottom: "14px" }}>
-                    <div style={{ borderBottom: "1px solid #f2f2f2", paddingBottom: "7px" }}>
-                      <span style={{ fontSize: "10.5px", color: "#888", textTransform: "uppercase", letterSpacing: "0.5px", display: "block" }}>
-                        Down Payment
-                      </span>
-                      <span style={{ fontSize: "13.5px", fontWeight: 700, color: "#0B1E2B" }}>
-                        PKR {plot.downPayment}
-                      </span>
-                    </div>
-                    <div style={{ borderBottom: "1px solid #f2f2f2", paddingBottom: "7px" }}>
-                      <span style={{ fontSize: "10.5px", color: "#888", textTransform: "uppercase", letterSpacing: "0.5px", display: "block" }}>
-                        Confirmation (45 Days)
-                      </span>
-                      <span style={{ fontSize: "13.5px", fontWeight: 700, color: "#0B1E2B" }}>
-                        PKR {plot.confirmation}
-                      </span>
-                    </div>
-                    <div style={{ borderBottom: "1px solid #f2f2f2", paddingBottom: "7px" }}>
-                      <span style={{ fontSize: "10.5px", color: "#888", textTransform: "uppercase", letterSpacing: "0.5px", display: "block" }}>
-                        Allocation
-                      </span>
-                      <span style={{ fontSize: "13.5px", fontWeight: 700, color: "#0B1E2B" }}>
-                        PKR {plot.allocation}
-                      </span>
-                    </div>
-                    <div style={{ borderBottom: "1px solid #f2f2f2", paddingBottom: "7px" }}>
-                      <span style={{ fontSize: "10.5px", color: "#888", textTransform: "uppercase", letterSpacing: "0.5px", display: "block" }}>
-                        Tenure
-                      </span>
-                      <span style={{ fontSize: "13.5px", fontWeight: 600, color: "#555" }}>
-                        48 Mo (4 Years)
-                      </span>
-                    </div>
+                {/* Priority Highlight Box: Down Payment & Monthly */}
+                <div className="mobile-card-priority-row">
+                  <div className="mobile-priority-col">
+                    <span className="priority-label">Down Payment</span>
+                    <span className="priority-value">PKR {plot.downPayment}</span>
                   </div>
+                  <div className="mobile-priority-col highlight">
+                    <span className="priority-label">Monthly Installment</span>
+                    <span className="priority-value gold">PKR {plot.monthlyInstallment} <small>/ mo</small></span>
+                  </div>
+                </div>
 
-                  {/* Highlighted monthly payment bar */}
-                  <div
-                    style={{
-                      background: "rgba(178, 153, 106, 0.09)",
-                      border: "1px solid rgba(178, 153, 106, 0.25)",
-                      borderRadius: "8px",
-                      padding: "10px 14px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <span style={{ fontSize: "11px", fontWeight: 700, color: "#8c6e3b", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                      Monthly Installment
-                    </span>
-                    <span style={{ fontSize: "14px", fontWeight: 700, color: "#0B1E2B" }}>
-                      PKR {plot.monthlyInstallment} <small style={{ fontSize: "10px", fontWeight: 400, color: "#666" }}>/ mo</small>
-                    </span>
+                {/* Secondary Schedule Details */}
+                <div className="mobile-card-schedule-grid">
+                  <div className="schedule-item">
+                    <span className="sched-label">Confirmation (45 Days)</span>
+                    <span className="sched-val">PKR {plot.confirmation}</span>
+                  </div>
+                  <div className="schedule-item">
+                    <span className="sched-label">Allocation</span>
+                    <span className="sched-val">PKR {plot.allocation}</span>
+                  </div>
+                  <div className="schedule-item full">
+                    <span className="sched-label">Schedule Duration</span>
+                    <span className="sched-val">{plot.tenure}</span>
                   </div>
                 </div>
               </div>
             ))}
-          </div>
 
-          {/* Amenities & Features Included in Official Payment Plan */}
-          <div
-            style={{
-              marginTop: "24px",
-              padding: "20px 24px",
-              background: "#ffffff",
-              borderRadius: "12px",
-              border: "1px solid #e5e7eb",
-              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.03)",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-              <Sparkles size={16} color="#b2996a" />
-              <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "1.5px", textTransform: "uppercase", color: "#0B1E2B" }}>
-                Community Amenities (Official Payment Plan Master Plan)
-              </span>
+            {/* Mobile Policy Card: Fully Styled, Rounded, High Contrast */}
+            <div className="plan-policy-ribbon mobile">
+              <div className="policy-item">
+                <span className="policy-label">Development Charges</span>
+                <span className="policy-val">PKR 300,000 / Marla</span>
+              </div>
+              <div className="policy-divider" />
+              <div className="policy-item">
+                <span className="policy-label">Category Surcharge</span>
+                <span className="policy-val">+10% Corner / Boulevard / Park</span>
+              </div>
+              <div className="policy-divider" />
+              <div className="policy-item">
+                <span className="policy-label">Upfront Discount</span>
+                <span className="policy-val gold">10% Off on 100% Full Payment</span>
+              </div>
             </div>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "8px 10px",
-              }}
-            >
-              {[
-                "SPORTS COMPLEX",
-                "MEDICAL COMPLEX",
-                "GATED COMMUNITY",
-                "24/7 SAFE AND SECURE",
-                "SUSTAINABLE LIVING",
-                "INTERNATIONAL SCHOOL",
-                "PARK",
-                "SAFARI PARK",
-                "WATER PARK",
-                "FOREST",
-              ].map((amenity) => (
-                <span
-                  key={amenity}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    padding: "6px 12px",
-                    borderRadius: "6px",
-                    background: "rgba(178, 153, 106, 0.08)",
-                    border: "1px solid rgba(178, 153, 106, 0.22)",
-                    fontSize: "11px",
-                    fontWeight: 600,
-                    letterSpacing: "0.5px",
-                    color: "#0B1E2B",
-                  }}
-                >
-                  <CheckCircle size={12} color="#b2996a" />
-                  {amenity}
-                </span>
+          </div>
+        </section>
+
+        {/* Consolidated 4-Step Allotment Progress Bar (Ultra-Compact) */}
+        <section className="plan-process-strip">
+          <div className="process-strip-inner">
+            <span className="process-strip-title">4-STEP JOURNEY:</span>
+            <div className="process-strip-steps">
+              {compactSteps.map((s, idx) => (
+                <div key={s.num} className="process-strip-step">
+                  <span className="step-badge">{s.num}</span>
+                  <div className="step-text">
+                    <span className="step-name">{s.label}</span>
+                    <span className="step-sub">{s.detail}</span>
+                  </div>
+                  {idx < compactSteps.length - 1 && <span className="step-arrow">→</span>}
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Section 2: Terms & Conditions & Investment Journey */}
-        <section className="plan-section plan-section-terms" style={{ marginBottom: "70px" }}>
-          <div
-            className="plan-grid-2"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            {/* Terms & Conditions */}
-            <div
-              className="plan-card-box"
-              style={{
-                background: "#ffffff",
-                padding: "30px 26px",
-                borderRadius: "12px",
-                border: "1px solid #e5e7eb",
-                boxShadow: "0 4px 16px rgba(0, 0, 0, 0.04)",
-              }}
+        {/* Compact Collapsible Dual Accordions: Terms & FAQs (Takes minimal height when closed) */}
+        <section className="plan-accordions-row">
+          {/* Terms & Conditions Accordion */}
+          <div className="plan-accordion-box">
+            <button
+              className="plan-accordion-header"
+              onClick={() => setTermsExpanded(!termsExpanded)}
+              aria-expanded={termsExpanded}
             >
-              <h3
-                style={{
-                  fontSize: "18px",
-                  fontWeight: 700,
-                  color: "#0B1E2B",
-                  margin: "0 0 16px 0",
-                  fontFamily: "var(--serif)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
-                <FileText size={18} color="#b2996a" />
-                Terms & Conditions
-              </h3>
-              <ul style={{ margin: 0, paddingLeft: "18px", color: "#555", fontSize: "14px", lineHeight: 1.8 }}>
-                {termsAndConditions.map((term, i) => (
-                  <li key={i} style={{ marginBottom: "8px" }}>{term}</li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Investment Journey */}
-            <div
-              className="plan-card-box"
-              style={{
-                background: "#ffffff",
-                padding: "30px 26px",
-                borderRadius: "12px",
-                border: "1px solid #e5e7eb",
-                boxShadow: "0 4px 16px rgba(0, 0, 0, 0.04)",
-              }}
-            >
-              <h3
-                style={{
-                  fontSize: "18px",
-                  fontWeight: 700,
-                  color: "#0B1E2B",
-                  margin: "0 0 16px 0",
-                  fontFamily: "var(--serif)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
-                <CheckCircle size={18} color="#b2996a" />
-                Your Investment Journey
-              </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                {[
-                  { num: "01", label: "Booking", desc: "Initial down payment to reserve your plot" },
-                  { num: "02", label: "Confirmation", desc: "Confirmation payment dues payable after 45 days" },
-                  { num: "03", label: "48 Monthly Installments", desc: "48 convenient monthly installments & allocation" },
-                  { num: "04", label: "Possession", desc: "Project completion and physical plot possession" },
-                ].map((item) => (
-                  <div key={item.num} style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        width: "28px",
-                        height: "28px",
-                        borderRadius: "50%",
-                        background: "rgba(178, 153, 106, 0.15)",
-                        color: "#8c6e3b",
-                        fontSize: "11px",
-                        fontWeight: 700,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {item.num}
-                    </span>
-                    <div>
-                      <div style={{ fontSize: "14px", fontWeight: 700, color: "#0B1E2B" }}>{item.label}</div>
-                      <div style={{ fontSize: "12px", color: "#666" }}>{item.desc}</div>
-                    </div>
-                  </div>
-                ))}
+              <div className="header-left">
+                <FileText size={15} color="#b2996a" />
+                <span className="header-title">Official Terms & Allotment Conditions</span>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Booking Process & Guidelines */}
-        <section id="booking-process" className="plan-section" style={{ marginBottom: "80px" }}>
-          <div className="plan-section-header" style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto 48px auto" }}>
-            <span
-              style={{
-                fontSize: "11px",
-                letterSpacing: "2.5px",
-                textTransform: "uppercase",
-                color: "#b2996a",
-                fontWeight: 700,
-                display: "block",
-                marginBottom: "6px",
-              }}
-            >
-              Step-By-Step Guidance
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(26px, 3.5vw, 36px)",
-                fontFamily: "var(--serif)",
-                color: "#0B1E2B",
-                margin: "0 0 14px 0",
-                fontWeight: 600,
-              }}
-            >
-              Booking Process & Payment Guidelines
-            </h2>
-            <p style={{ color: "#666", fontSize: "15px", lineHeight: 1.6 }}>
-              Investing in Royal Swiss City is transparent and structured under standard corporate governance by HABIB RAFIQ CONSTRUCTION PVT LTD Follow these verified four steps.
-            </p>
-          </div>
-
-          <div
-            className="plan-steps-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            {bookingSteps.map((step) => (
-              <div
-                key={step.step}
-                className="plan-step-item"
+              <ChevronDown
+                size={15}
+                color="#b2996a"
                 style={{
-                  background: "#ffffff",
-                  padding: "32px 24px",
-                  borderRadius: "12px",
-                  border: "1px solid #e5e7eb",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.03)",
-                  position: "relative",
-                  display: "flex",
-                  flexDirection: "column",
-                  transition: "all 0.3s ease",
+                  transform: termsExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s ease",
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-4px)";
-                  e.currentTarget.style.borderColor = "#b2996a";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.borderColor = "#e5e7eb";
-                }}
-              >
-                <span
-                  className="plan-step-num"
-                  style={{
-                    fontSize: "36px",
-                    fontFamily: "var(--serif)",
-                    color: "rgba(178, 153, 106, 0.4)",
-                    fontWeight: 700,
-                    lineHeight: 1,
-                    marginBottom: "16px",
-                  }}
-                >
-                  {step.step}
-                </span>
-                <h3
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: 600,
-                    color: "#0B1E2B",
-                    margin: "0 0 10px 0",
-                    fontFamily: "var(--serif)",
-                  }}
-                >
-                  {step.title}
-                </h3>
-                <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.6, margin: 0 }}>
-                  {step.desc}
-                </p>
+              />
+            </button>
+
+            {termsExpanded && (
+              <div className="plan-accordion-body">
+                <ul className="terms-mini-list">
+                  {termsAndConditions.map((term, i) => (
+                    <li key={i}>{term}</li>
+                  ))}
+                </ul>
               </div>
-            ))}
+            )}
           </div>
 
-          {/* Legal / Payment Safety Callout */}
-          <div
-            className="plan-security-notice"
-            style={{
-              marginTop: "36px",
-              padding: "24px 28px",
-              background: "#F7F5F0",
-              borderRadius: "10px",
-              borderLeft: "4px solid #b2996a",
-              display: "flex",
-              alignItems: "flex-start",
-              gap: "16px",
-            }}
-          >
-            <ShieldCheck size={26} color="#b2996a" style={{ flexShrink: 0, marginTop: "2px" }} />
-            <div>
-              <h4 style={{ margin: "0 0 6px 0", fontSize: "15px", color: "#0B1E2B", fontWeight: 700 }}>
-                Important Security & Entity Verification Notice
-              </h4>
-              <p style={{ margin: 0, fontSize: "13px", color: "#555", lineHeight: 1.6 }}>
-                All payments, demand drafts, and pay orders must be issued exclusively to <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. 
-                Do not make cash payments to unaccredited representatives. Ensure you receive an official system-generated receipt containing HABIB RAFIQ CONSTRUCTION PVT LTD corporate seal and verification barcode.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 4: FAQs */}
-        <section id="faq-section" className="plan-section" style={{ marginBottom: "40px" }}>
-          <div className="plan-section-header" style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto 40px auto" }}>
-            <span
-              style={{
-                fontSize: "11px",
-                letterSpacing: "2.5px",
-                textTransform: "uppercase",
-                color: "#b2996a",
-                fontWeight: 700,
-                display: "block",
-                marginBottom: "6px",
-              }}
+          {/* FAQs Accordion */}
+          <div className="plan-accordion-box">
+            <button
+              className="plan-accordion-header"
+              onClick={() => setFaqExpanded(!faqExpanded)}
+              aria-expanded={faqExpanded}
             >
-              Clear Answers
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(26px, 3.5vw, 36px)",
-                fontFamily: "var(--serif)",
-                color: "#0B1E2B",
-                margin: "0 0 12px 0",
-                fontWeight: 600,
-              }}
-            >
-              Frequently Asked Questions About Installments
-            </h2>
-            <p style={{ color: "#666", fontSize: "15px" }}>
-              Everything you need to know about payment terms, 48 monthly installments, possession, and allotment procedures.
-            </p>
-          </div>
+              <div className="header-left">
+                <HelpCircle size={15} color="#b2996a" />
+                <span className="header-title">Frequently Asked Questions ({faqs.length})</span>
+              </div>
+              <ChevronDown
+                size={15}
+                color="#b2996a"
+                style={{
+                  transform: faqExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s ease",
+                }}
+              />
+            </button>
 
-          <div className="plan-faq-list" style={{ maxWidth: "880px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "14px" }}>
-            {faqs.map((faq, index) => {
-              const isOpen = activeFaq === index;
-              return (
-                <div
-                  key={faq.q}
-                  style={{
-                    background: "#ffffff",
-                    borderRadius: "10px",
-                    border: "1px solid #e5e7eb",
-                    overflow: "hidden",
-                    transition: "border-color 0.2s ease",
-                  }}
-                >
-                  <button
-                    className="plan-faq-btn"
-                    onClick={() => setActiveFaq(isOpen ? null : index)}
-                    style={{
-                      width: "100%",
-                      padding: "20px 24px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: "16px",
-                      background: "none",
-                      border: "none",
-                      textAlign: "left",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span style={{ fontSize: "16px", fontWeight: 600, color: "#0B1E2B" }}>{faq.q}</span>
-                    <ChevronDown
-                      size={18}
-                      color="#b2996a"
-                      style={{
-                        transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                        transition: "transform 0.3s ease",
-                        flexShrink: 0,
-                      }}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="plan-faq-answer" style={{ padding: "0 24px 20px 24px", color: "#555", fontSize: "14px", lineHeight: 1.7 }}>
-                      {faq.a}
+            {faqExpanded && (
+              <div className="plan-accordion-body">
+                <div className="faq-mini-stack">
+                  {faqs.map((faq, i) => (
+                    <div key={i} className="faq-mini-item">
+                      <strong className="faq-mini-q">{faq.q}</strong>
+                      <p className="faq-mini-a">{faq.a}</p>
                     </div>
-                  )}
+                  ))}
                 </div>
-              );
-            })}
+              </div>
+            )}
           </div>
         </section>
 
-        {/* Bottom CTA Banner */}
-        <div
-          className="plan-cta-banner"
-          style={{
-            background: "linear-gradient(135deg, #0B1E2B 0%, #152E40 100%)",
-            borderRadius: "16px",
-            padding: "50px 30px",
-            textAlign: "center",
-            color: "#ffffff",
-            position: "relative",
-            overflow: "hidden",
-            marginTop: "60px",
-          }}
-        >
-          <div style={{ position: "relative", zIndex: 2, maxWidth: "680px", margin: "0 auto" }}>
-            <h3
-              style={{
-                fontSize: "clamp(24px, 3.5vw, 34px)",
-                fontFamily: "var(--serif)",
-                fontWeight: 500,
-                margin: "0 0 14px 0",
-              }}
-            >
-              Need a Custom Payment Schedule or Site Visit?
-            </h3>
-            <p style={{ color: "rgba(255, 255, 255, 0.8)", fontSize: "15px", lineHeight: 1.6, margin: "0 0 28px 0" }}>
-              Our senior property advisors from HABIB RAFIQ CONSTRUCTION PVT LTD are available 7 days a week to review custom installment solutions, corner plot availability, and corporate bookings.
+        {/* Corporate Trust & Download Action Bar (Compact, Punchy, High Conversion) */}
+        <section className="plan-action-bar">
+          <div className="action-bar-left">
+            <ShieldCheck size={18} color="#b2996a" style={{ flexShrink: 0 }} />
+            <p className="safety-note">
+              <strong>Official Payment Security:</strong> All pay orders must be exclusively made to <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. Barcode-verified receipts issued.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", justifyContent: "center", alignItems: "center" }}>
-              <a
-                href="/OFFICIAL_RSC_PAYMENT_PLAN.pdf"
-                download="OFFICIAL_RSC_PAYMENT PLAN.pdf"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "14px 28px",
-                  backgroundColor: "#b2996a",
-                  color: "#0B1E2B",
-                  borderRadius: "999px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  letterSpacing: "1px",
-                  textTransform: "uppercase",
-                  textDecoration: "none",
-                  boxShadow: "0 8px 24px rgba(178, 153, 106, 0.35)",
-                  transition: "all 0.3s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-2px)";
-                  e.currentTarget.style.backgroundColor = "#c4b08a";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.backgroundColor = "#b2996a";
-                }}
-              >
-                <Download size={16} />
-                Download Official Payment Plan (PDF)
-              </a>
-              <a
-                href="/enquire"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: "13px 26px",
-                  background: "transparent",
-                  color: "#ffffff",
-                  border: "1px solid rgba(255, 255, 255, 0.3)",
-                  borderRadius: "999px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  letterSpacing: "1px",
-                  textTransform: "uppercase",
-                  textDecoration: "none",
-                  transition: "all 0.3s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.1)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "transparent";
-                }}
-              >
-                Book Guided Consultation
-              </a>
-            </div>
           </div>
-        </div>
+
+          <div className="action-bar-right">
+            <a
+              href="/OFFICIAL_RSC_PAYMENT_PLAN.pdf"
+              download="OFFICIAL_RSC_PAYMENT PLAN.pdf"
+              className="action-btn-download"
+            >
+              <Download size={15} />
+              <span>Download Official PDF</span>
+            </a>
+            <a href="/enquire" className="action-btn-enquire">
+              <span>Book Consultation</span>
+              <ArrowRight size={14} />
+            </a>
+          </div>
+        </section>
+
       </div>
+
+      {/* Slim Mobile Sticky Bottom Bar (Call, WhatsApp, Enquire) - <= 768px */}
+      <aside className="plan-mobile-sticky-bar" aria-label="Quick Contact Bar">
+        <a href="tel:+923000000000" className="sticky-action-btn" aria-label="Call Royal Swiss City">
+          <Phone size={15} />
+          <span>Call</span>
+        </a>
+        <a
+          href="https://wa.me/923000000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="sticky-action-btn whatsapp"
+          aria-label="WhatsApp Us"
+        >
+          <MessageSquare size={15} />
+          <span>WhatsApp</span>
+        </a>
+        <a href="/enquire" className="sticky-action-btn enquire" aria-label="Enquire Online">
+          <Send size={15} />
+          <span>Enquire</span>
+        </a>
+      </aside>
 
       <SiteFooter />
     </main>

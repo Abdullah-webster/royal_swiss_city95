@@ -1,17 +1,14 @@
 import { useState, useEffect } from "react";
-import { 
-  MapPin, 
-  Navigation, 
-  Clock, 
-  Car, 
-  Compass, 
-  Plane, 
-  Building2, 
-  ArrowRight, 
-  ShieldCheck, 
-  Maximize2,
+import {
+  MapPin,
+  Navigation,
+  Compass,
+  ShieldCheck,
   Calendar,
-  Layers,
+  ChevronDown,
+  HelpCircle,
+  Phone,
+  MessageSquare,
   CheckCircle2
 } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
@@ -21,93 +18,57 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Location() {
-  const [mapView, setMapView] = useState<"google" | "masterplan">("masterplan");
+  const [mapView, setMapView] = useState<"masterplan" | "google">("masterplan");
+  const [accessExpanded, setAccessExpanded] = useState(false);
+  const [faqExpanded, setFaqExpanded] = useState(false);
   const [siteTourModalOpen, setSiteTourModalOpen] = useState(false);
   const [tourSuccess, setTourSuccess] = useState(false);
-  const [tourForm, setTourForm] = useState({ name: "", phone: "", date: "", guests: "2 People" });
+  const [tourForm, setTourForm] = useState({ name: "", phone: "", date: "" });
   const [scrolled, setScrolled] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+
     let f = 0;
     const fn = () => {
       cancelAnimationFrame(f);
       f = requestAnimationFrame(() => {
-        setScrollY(window.scrollY);
         setScrolled(window.scrollY > 28);
       });
     };
     fn();
     window.addEventListener("scroll", fn, { passive: true });
+    window.addEventListener("resize", checkMobile);
     return () => {
       cancelAnimationFrame(f);
       window.removeEventListener("scroll", fn);
+      window.removeEventListener("resize", checkMobile);
     };
   }, []);
 
-  const connectivityCards = [
-    {
-      title: "Lahore Ring Road (SL-3 / Interchange)",
-      time: "5 - 7 Mins",
-      type: "Direct Interchange",
-      desc: "Direct interchange connectivity providing rapid signal-free transit across DHA Lahore, Gulberg, Lake City, and North Lahore arteries.",
-      icon: Navigation,
-      badge: "Express Access",
-    },
-    {
-      title: "M-2 Motorway (Islamabad-Lahore)",
-      time: "10 Mins",
-      type: "Signal-Free Transit",
-      desc: "Immediate signal-free gateway through Babu Sabu & Ravi interchange, unlocking seamless inter-city travel to Islamabad and motorways.",
-      icon: Car,
-      badge: "National Transit",
-    },
-    {
-      title: "Allama Iqbal International Airport",
-      time: "25 Mins",
-      type: "Highway Transit",
-      desc: "Effortless non-stop transit via the Lahore Ring Road network directly to international flight terminals without city congestion.",
-      icon: Plane,
-      badge: "Direct Corridor",
-    },
-    {
-      title: "Thokar Niaz Baig / Mall Road & Central Lahore",
-      time: "15 - 20 Mins",
-      type: "Artery Access",
-      desc: "Rapid multi-lane highway connectivity bridging you to Lahore's traditional cultural centers, commercial markets, and university zones.",
-      icon: Building2,
-      badge: "City Core Link",
-    },
+  const commuteDestinations = [
+    { landmark: "Lahore Ring Road (SL-3 Interchange)", distance: "3.5 km", time: "5 Mins", corridor: "Direct Signal-Free Interchange" },
+    { landmark: "Sharaqpur Sharif Interchange", distance: "6.0 km", time: "8 Mins", corridor: "Riverfront Main Boulevard" },
+    { landmark: "M-2 Motorway (Ravi / Babu Sabu)", distance: "8.0 km", time: "10 Mins", corridor: "National Motorway Link" },
+    { landmark: "Thokar Niaz Baig / Canal Bank", distance: "14.0 km", time: "15 Mins", corridor: "Canal Bank Arterial Corridor" },
+    { landmark: "Gulberg / Main Boulevard", distance: "21.0 km", time: "22 Mins", corridor: "Ring Road Express Route" },
+    { landmark: "Allama Iqbal Airport (LHE)", distance: "28.0 km", time: "25 Mins", corridor: "Non-Stop Ring Road Loop" },
+    { landmark: "DHA Lahore (Phase 5 / 6)", distance: "30.0 km", time: "28 Mins", corridor: "Direct Expressway Speedway" },
   ];
 
-  const commuteDistances = [
-    { landmark: "Lahore Ring Road Interchange", distance: "3.5 km", time: "5 Minutes", route: "Direct Expressway Connector" },
-    { landmark: "M-2 Motorway Babu Sabu", distance: "8.0 km", time: "10 Minutes", route: "Signal-Free Artery" },
-    { landmark: "Thokar Niaz Baig", distance: "14.0 km", time: "15 Minutes", route: "Canal Bank Corridor" },
-    { landmark: "Sharaqpur Sharif Interchange", distance: "6.0 km", time: "8 Minutes", route: "Riverfront Boulevard" },
-    { landmark: "Gulberg / Main Boulevard", distance: "21.0 km", time: "22 Minutes", route: "Ring Road Express" },
-    { landmark: "Allama Iqbal Airport (LHE)", distance: "28.0 km", time: "25 Minutes", route: "Ring Road North Loop" },
-    { landmark: "DHA Lahore Phase 5 / 6", distance: "30.0 km", time: "28 Minutes", route: "Direct Highway Speed-way" },
+  const accessDetails = [
+    { title: "Lahore Ring Road (SL-3)", desc: "Immediate interchange connectivity providing rapid transit across DHA Lahore, Lake City, and North Lahore arteries." },
+    { title: "M-2 Motorway Gateway", desc: "Non-stop signal-free access via the Ravi / Babu Sabu interchange, connecting residents directly to Islamabad." },
+    { title: "Airport Express Transit", desc: "Fast non-stop commute via the Ring Road Northern loop directly to international flight terminals without city traffic." },
   ];
 
-  const infrastructureFeatures = [
-    {
-      title: "120-Foot Main Entrance Boulevard",
-      desc: "Monumental dual-carriageway welcoming residents with dedicated tree-lined pedestrian tracks and smart LED illumination.",
-    },
-    {
-      title: "40-Foot Minimum Internal Roads",
-      desc: "Even interior residential streets boast a generous minimum 40-foot paved width, preventing curbside congestion.",
-    },
-    {
-      title: "Underground Electrification & Solar Grid",
-      desc: "A completely wire-free skyline with sustainable hybrid solar micro-grids and modern storm-water drainage.",
-    },
-    {
-      title: "Ravi Riverfront Green Embankments",
-      desc: "Naturally landscaped ecological promenades and flood-mitigation barriers engineered by HABIB RAFIQ CONSTRUCTION PVT LTD",
-    },
+  const locationFaqs = [
+    { q: "Where exactly is Royal Swiss City located?", a: "Situated on the prime Ravi Riverfront corridor in Lahore, accessible within 5–7 minutes from Lahore Ring Road SL-3." },
+    { q: "Can I book a guided site visit?", a: "Yes. HABIB RAFIQ CONSTRUCTION PVT LTD offers guided site tours with executive pickup from major Ring Road interchanges." },
+    { q: "What are the internal road widths?", a: "The master plan features a monumental 120-foot main boulevard and a minimum 40-foot width for all interior residential streets." },
   ];
 
   const handleTourSubmit = (e: React.FormEvent) => {
@@ -115,12 +76,9 @@ export default function Location() {
     setTourSuccess(true);
   };
 
-  const vh = typeof window !== "undefined" ? window.innerHeight : 800;
-  const heroProgress = Math.min(scrollY / Math.max(vh, 800), 1);
-
   return (
-    <main className="walkthrough-page location-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
-      {/* Self-referencing Canonical & Standardized Global Technical SEO */}
+    <main className="walkthrough-page location-page compact-layout">
+      {/* Standard SEO */}
       <SEOHead
         title={SEO_CONFIG.pages.location.title}
         description={SEO_CONFIG.pages.location.description}
@@ -135,295 +93,66 @@ export default function Location() {
       <Breadcrumb />
       <SiteHeader scrolled={scrolled} />
 
-      {/* Hero Section */}
-      <section
-        style={{
-          position: "relative",
-          minHeight: "440px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          padding: "140px 20px 70px 20px",
-          background: "linear-gradient(180deg, #0B1E2B 0%, #152E40 60%, #1a3a52 100%)",
-          color: "#ffffff",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: "url('/Map_thecity-mobile.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            opacity: 0.16,
-            filter: "brightness(0.9)",
-          }}
-        />
-
-        <div style={{ position: "relative", zIndex: 2, maxWidth: "960px", margin: "0 auto" }}>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "6px 16px",
-              borderRadius: "999px",
-              background: "rgba(178, 153, 106, 0.18)",
-              border: "1px solid rgba(178, 153, 106, 0.4)",
-              color: "#c4b08a",
-              fontSize: "11px",
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-              marginBottom: "18px",
-              fontWeight: 600,
-            }}
-          >
-            <Compass size={14} />
-            Strategic Prime Positioning
+      {/* Ultra-Compact Hero Header */}
+      <section className="location-ultra-hero">
+        <div className="location-ultra-hero-inner">
+          <div className="location-ultra-kicker">
+            <Compass size={12} color="#b2996a" />
+            <span>STRATEGIC PRIME LOCATION • RAVI RIVERFRONT</span>
           </div>
-
-          <h1
-            style={{
-              fontSize: "clamp(32px, 5vw, 54px)",
-              fontFamily: "var(--serif)",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              lineHeight: 1.15,
-              margin: "0 0 16px 0",
-              color: "#ffffff",
-            }}
-          >
-            Royal Swiss City Lahore Location & Access Routes
-          </h1>
-
-          <p
-            style={{
-              fontSize: "clamp(15px, 2vw, 18px)",
-              color: "rgba(255, 255, 255, 0.82)",
-              maxWidth: "760px",
-              margin: "0 auto 30px auto",
-              lineHeight: 1.6,
-              fontWeight: 300,
-            }}
-          >
-            Strategically positioned on Lahore's Ravi Riverfront development corridor. 
-            Enjoy effortless, signal-free access from Lahore Ring Road, M-2 Motorway, and Allama Iqbal International Airport.
+          <h1 className="location-ultra-title">Location & Connectivity</h1>
+          <p className="location-ultra-sub">
+            Prime riverfront setting engineered by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. Signal-free transit to Ring Road (5 mins), M-2 Motorway (10 mins), and Airport (25 mins).
           </p>
-
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "14px",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <button
-              onClick={() => setSiteTourModalOpen(true)}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "14px 30px",
-                backgroundColor: "#b2996a",
-                color: "#0B1E2B",
-                borderRadius: "999px",
-                fontSize: "12px",
-                letterSpacing: "1.5px",
-                textTransform: "uppercase",
-                fontWeight: 700,
-                border: "none",
-                cursor: "pointer",
-                boxShadow: "0 8px 24px rgba(178, 153, 106, 0.35)",
-                transition: "all 0.3s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.backgroundColor = "#c4b08a";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.backgroundColor = "#b2996a";
-              }}
-            >
-              <Calendar size={16} />
-              Book a Guided Site Tour
-            </button>
-
-            <a
-              href="https://maps.google.com/?q=Lahore+Ravi+Riverfront+Pakistan"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "14px 28px",
-                backgroundColor: "rgba(255, 255, 255, 0.12)",
-                color: "#ffffff",
-                borderRadius: "999px",
-                fontSize: "12px",
-                letterSpacing: "1.5px",
-                textTransform: "uppercase",
-                fontWeight: 600,
-                border: "1px solid rgba(255, 255, 255, 0.28)",
-                textDecoration: "none",
-                backdropFilter: "blur(10px)",
-                transition: "all 0.3s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.borderColor = "#c4b08a";
-                e.currentTarget.style.color = "#c4b08a";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.28)";
-                e.currentTarget.style.color = "#ffffff";
-              }}
-            >
-              <MapPin size={16} />
-              Open in Google Maps
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* Main Section Content */}
-      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "60px 20px" }}>
+      {/* Compact Main Container */}
+      <div className="location-compact-container">
 
-        {/* Section 1: Ravi Riverfront Prime Positioning */}
-        <section id="riverfront-positioning" style={{ marginBottom: "80px" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "32px", gap: "20px" }}>
-            <div>
-              <span
-                style={{
-                  fontSize: "11px",
-                  letterSpacing: "2.5px",
-                  textTransform: "uppercase",
-                  color: "#b2996a",
-                  fontWeight: 700,
-                  display: "block",
-                  marginBottom: "6px",
-                }}
-              >
-                The Future of Urban Growth
-              </span>
-              <h2
-                style={{
-                  fontSize: "clamp(26px, 3.5vw, 36px)",
-                  fontFamily: "var(--serif)",
-                  color: "#0B1E2B",
-                  margin: 0,
-                  lineHeight: 1.2,
-                  fontWeight: 600,
-                }}
-              >
-                Ravi Riverfront Prime Positioning
-              </h2>
+        {/* Section 1: The Interactive Map Card */}
+        <section id="map-view" className="location-map-card">
+          <div className="location-map-card-header">
+            <div className="location-map-title-group">
+              <span className="location-map-heading">Ravi Riverfront Strategic Access & Master Plan</span>
             </div>
 
-            {/* Map Mode Toggle */}
-            <div
-              style={{
-                display: "inline-flex",
-                background: "#ffffff",
-                padding: "4px",
-                borderRadius: "999px",
-                border: "1px solid #d1d5db",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-              }}
-            >
-              <button
-                onClick={() => setMapView("masterplan")}
-                style={{
-                  padding: "8px 18px",
-                  borderRadius: "999px",
-                  fontSize: "12px",
-                  fontWeight: 600,
-                  border: "none",
-                  cursor: "pointer",
-                  background: mapView === "masterplan" ? "#0B1E2B" : "transparent",
-                  color: mapView === "masterplan" ? "#ffffff" : "#666",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                Master Plan View
-              </button>
-              <button
-                onClick={() => setMapView("google")}
-                style={{
-                  padding: "8px 18px",
-                  borderRadius: "999px",
-                  fontSize: "12px",
-                  fontWeight: 600,
-                  border: "none",
-                  cursor: "pointer",
-                  background: mapView === "google" ? "#0B1E2B" : "transparent",
-                  color: mapView === "google" ? "#ffffff" : "#666",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                Satellite / Google Map
-              </button>
+            <div className="location-map-actions-group">
+              <div className="location-map-toggle" role="group" aria-label="Map Toggle">
+                <button
+                  type="button"
+                  onClick={() => setMapView("masterplan")}
+                  className={`location-toggle-btn ${mapView === "masterplan" ? "active" : ""}`}
+                >
+                  Master Plan
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMapView("google")}
+                  className={`location-toggle-btn ${mapView === "google" ? "active" : ""}`}
+                >
+                  Google Map
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Interactive Map Embed Container */}
-          <div
-            style={{
-              position: "relative",
-              borderRadius: "16px",
-              overflow: "hidden",
-              border: "1px solid #e5e7eb",
-              boxShadow: "0 14px 40px rgba(0, 0, 0, 0.08)",
-              minHeight: "480px",
-              background: "#0B1E2B",
-            }}
-          >
+          {/* Map Frame */}
+          <div className="location-map-viewport">
             {mapView === "masterplan" ? (
-              <div style={{ position: "relative", width: "100%", height: "520px", overflow: "hidden" }}>
+              <div className="masterplan-wrapper">
                 <img
-                  src="/Map_thecity.gif"
+                  src={isMobile ? "/Map_thecity-mobile.gif" : "/Map_thecity.gif"}
                   alt="Royal Swiss City Master Plan & Access Routes Animation"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "center",
-                  }}
+                  className="masterplan-img"
                   loading="lazy"
                 />
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: "20px",
-                    left: "20px",
-                    background: "rgba(11, 30, 43, 0.88)",
-                    backdropFilter: "blur(8px)",
-                    color: "#ffffff",
-                    padding: "12px 20px",
-                    borderRadius: "8px",
-                    border: "1px solid rgba(178, 153, 106, 0.4)",
-                    fontSize: "13px",
-                  }}
-                >
-                  <strong style={{ color: "#c4b08a" }}>Royal Swiss City Master Plan Corridor</strong>
-                  <span style={{ display: "block", fontSize: "11px", color: "rgba(255,255,255,0.75)", marginTop: "2px" }}>
-                    Ravi Riverfront Development Zone · Direct Highway Links
-                  </span>
-                </div>
               </div>
             ) : (
               <iframe
-                title="Royal Swiss City Location Map on Google Maps"
+                title="Royal Swiss City Location Map"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108846.5414272109!2d74.20456184999999!3d31.5796791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39191d09e37706d9%3A0x63351d382c7320c2!2sRavi%20Riverfront%2C%20Lahore%2C%20Punjab!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
-                width="100%"
-                height="520"
-                style={{ border: 0 }}
+                className="google-map-iframe"
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -432,370 +161,181 @@ export default function Location() {
           </div>
         </section>
 
-        {/* Section 2: Connectivity Grid Cards */}
-        <section id="connectivity-grid" style={{ marginBottom: "80px" }}>
-          <div style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto 40px auto" }}>
-            <span
-              style={{
-                fontSize: "11px",
-                letterSpacing: "2.5px",
-                textTransform: "uppercase",
-                color: "#b2996a",
-                fontWeight: 700,
-                display: "block",
-                marginBottom: "6px",
-              }}
-            >
-              Signal-Free Mobility
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(26px, 3.5vw, 36px)",
-                fontFamily: "var(--serif)",
-                color: "#0B1E2B",
-                margin: "0 0 12px 0",
-                fontWeight: 600,
-              }}
-            >
-              Proximity & Commute Distances from Major Landmarks
-            </h2>
-            <p style={{ color: "#666", fontSize: "15px", lineHeight: 1.6 }}>
-              Centrally connected to Lahore’s premier transport arteries, ensuring effortless daily commutes and superior capital appreciation.
+        {/* Section 2: Commute Distances Table & Road Specs Ribbon */}
+        <section id="transit-schedule" className="location-commute-section">
+          {/* Revised Heading: Strategic Riverfront Positioning */}
+          <div className="location-table-header-box">
+            <span className="location-table-kicker">PRIME ARTERIAL CONNECTIVITY</span>
+            <h2 className="location-table-title">Strategic Riverfront Positioning — Travel Times & Distances</h2>
+            <p className="location-table-sub">
+              Direct signal-free interchange access connecting Royal Swiss City to Lahore's key commercial nodes, motorways, and airport terminals.
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            {connectivityCards.map((card) => {
-              const IconComp = card.icon;
-              return (
-                <div
-                  key={card.title}
-                  style={{
-                    background: "#ffffff",
-                    borderRadius: "14px",
-                    padding: "32px 24px",
-                    border: "1px solid #e5e7eb",
-                    boxShadow: "0 4px 16px rgba(0,0,0,0.03)",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    transition: "all 0.3s ease",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = "translateY(-4px)";
-                    e.currentTarget.style.borderColor = "#b2996a";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = "translateY(0)";
-                    e.currentTarget.style.borderColor = "#e5e7eb";
-                  }}
-                >
-                  <div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
-                      <div
-                        style={{
-                          width: "44px",
-                          height: "44px",
-                          borderRadius: "10px",
-                          background: "rgba(178, 153, 106, 0.15)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#8c6e3b",
-                        }}
-                      >
-                        <IconComp size={22} />
-                      </div>
-                      <span
-                        style={{
-                          fontSize: "11px",
-                          fontWeight: 700,
-                          padding: "4px 10px",
-                          borderRadius: "999px",
-                          background: "#0B1E2B",
-                          color: "#c4b08a",
-                          letterSpacing: "0.5px",
-                        }}
-                      >
-                        {card.badge}
-                      </span>
-                    </div>
-
-                    <h3
-                      style={{
-                        fontSize: "18px",
-                        fontWeight: 600,
-                        color: "#0B1E2B",
-                        margin: "0 0 6px 0",
-                        fontFamily: "var(--serif)",
-                      }}
-                    >
-                      {card.title}
-                    </h3>
-
-                    <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#b2996a", fontWeight: 700, fontSize: "14px", marginBottom: "12px" }}>
-                      <Clock size={15} />
-                      <span>{card.time} Drive</span>
-                    </div>
-
-                    <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.6, margin: 0 }}>
-                      {card.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Commute Table */}
-          <div
-            style={{
-              marginTop: "40px",
-              background: "#ffffff",
-              borderRadius: "12px",
-              border: "1px solid #e5e7eb",
-              overflowX: "auto",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.03)",
-            }}
-          >
-            <table style={{ width: "100%", minWidth: "640px", borderCollapse: "collapse", textAlign: "left" }}>
+          {/* Consolidated Commute Table (Desktop & Mobile) */}
+          <div className="location-desktop-table-wrapper">
+            <table className="location-luxury-table">
               <thead>
-                <tr style={{ background: "#F7F5F0", borderBottom: "1px solid #e5e7eb" }}>
-                  <th style={{ padding: "14px 20px", fontSize: "12px", color: "#0B1E2B", textTransform: "uppercase", letterSpacing: "1px" }}>Key Destination</th>
-                  <th style={{ padding: "14px 20px", fontSize: "12px", color: "#0B1E2B", textTransform: "uppercase", letterSpacing: "1px" }}>Approx. Distance</th>
-                  <th style={{ padding: "14px 20px", fontSize: "12px", color: "#0B1E2B", textTransform: "uppercase", letterSpacing: "1px" }}>Est. Drive Time</th>
-                  <th style={{ padding: "14px 20px", fontSize: "12px", color: "#0B1E2B", textTransform: "uppercase", letterSpacing: "1px" }}>Access Route</th>
+                <tr>
+                  <th style={{ width: "42%" }}>Key Landmark / Destination</th>
+                  <th style={{ width: "20%" }}>Distance</th>
+                  <th style={{ width: "18%" }}>Est. Drive Time</th>
+                  <th className="th-corridor" style={{ width: "20%" }}>Access Corridor</th>
                 </tr>
               </thead>
               <tbody>
-                {commuteDistances.map((c, i) => (
-                  <tr key={c.landmark} style={{ borderBottom: "1px solid #f0f0f0", background: i % 2 === 0 ? "#ffffff" : "#FAFAFA" }}>
-                    <td style={{ padding: "14px 20px", fontWeight: 600, color: "#0B1E2B", fontSize: "14px" }}>{c.landmark}</td>
-                    <td style={{ padding: "14px 20px", color: "#555", fontSize: "14px" }}>{c.distance}</td>
-                    <td style={{ padding: "14px 20px", color: "#b2996a", fontWeight: 700, fontSize: "14px" }}>{c.time}</td>
-                    <td style={{ padding: "14px 20px", color: "#777", fontSize: "13px" }}>{c.route}</td>
+                {commuteDestinations.map((c, i) => (
+                  <tr key={c.landmark} className={i % 2 === 0 ? "row-even" : "row-odd"}>
+                    <td className="dest-name-cell">
+                      <MapPin size={13} color="#b2996a" style={{ flexShrink: 0 }} />
+                      <div className="dest-name-stack">
+                        <span className="dest-name">{c.landmark}</span>
+                        <span className="dest-corridor-mobile">{c.corridor}</span>
+                      </div>
+                    </td>
+                    <td className="dest-dist">{c.distance}</td>
+                    <td>
+                      <span className="dest-time-badge">{c.time}</span>
+                    </td>
+                    <td className="dest-route td-corridor">{c.corridor}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
-        </section>
 
-        {/* Section 3: Site Master Plan & Road Infrastructure */}
-        <section id="site-master-plan" style={{ marginBottom: "80px" }}>
-          <div style={{ marginBottom: "32px" }}>
-            <span
-              style={{
-                fontSize: "11px",
-                letterSpacing: "2.5px",
-                textTransform: "uppercase",
-                color: "#b2996a",
-                fontWeight: 700,
-                display: "block",
-                marginBottom: "6px",
-              }}
-            >
-              World-Class Engineering
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(26px, 3.5vw, 36px)",
-                fontFamily: "var(--serif)",
-                color: "#0B1E2B",
-                margin: 0,
-                lineHeight: 1.2,
-                fontWeight: 600,
-              }}
-            >
-              Site Master Plan & Road Infrastructure
-            </h2>
-            <p style={{ color: "#666", fontSize: "15px", marginTop: "8px", maxWidth: "800px" }}>
-              Developed by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>, Royal Swiss City incorporates six decades of premier civil and infrastructure engineering.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            {infrastructureFeatures.map((f, i) => (
-              <div
-                key={f.title}
-                style={{
-                  background: "#ffffff",
-                  padding: "28px 24px",
-                  borderRadius: "12px",
-                  border: "1px solid #e5e7eb",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.03)",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-                  <CheckCircle2 size={18} color="#b2996a" />
-                  <h3 style={{ margin: 0, fontSize: "16px", color: "#0B1E2B", fontWeight: 700 }}>
-                    {f.title}
-                  </h3>
-                </div>
-                <p style={{ margin: 0, fontSize: "14px", color: "#666", lineHeight: 1.6 }}>
-                  {f.desc}
-                </p>
+            {/* Integrated Infrastructure Specs Ribbon */}
+            <div className="location-specs-ribbon desktop">
+              <div className="spec-item">
+                <span className="spec-label">Main Boulevard:</span>
+                <span className="spec-val">120 Feet Paved</span>
               </div>
-            ))}
-          </div>
-
-          {/* Visual Showcase Graphic */}
-          <div
-            style={{
-              marginTop: "36px",
-              borderRadius: "14px",
-              overflow: "hidden",
-              border: "1px solid #e5e7eb",
-              position: "relative",
-            }}
-          >
-            <img
-              src="/40_feet_roads.webp"
-              alt="Royal Swiss City 40 Feet Wide Infrastructure Boulevards"
-              style={{ width: "100%", height: "360px", objectFit: "cover" }}
-              loading="lazy"
-            />
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                background: "linear-gradient(to top, rgba(11,30,43,0.85) 0%, rgba(11,30,43,0.1) 60%)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "flex-end",
-                padding: "30px",
-                color: "#ffffff",
-              }}
-            >
-              <h4 style={{ margin: "0 0 6px 0", fontSize: "20px", fontFamily: "var(--serif)" }}>
-                Engineered for Future Generations
-              </h4>
-              <p style={{ margin: 0, fontSize: "14px", color: "rgba(255,255,255,0.8)", maxWidth: "600px" }}>
-                Built strictly to international standards with reinforced culverts, smart street furniture, underground cabling, and landscaped median belts.
-              </p>
+              <div className="spec-sep" />
+              <div className="spec-item">
+                <span className="spec-label">Internal Streets:</span>
+                <span className="spec-val">40 Feet Minimum</span>
+              </div>
+              <div className="spec-sep" />
+              <div className="spec-item">
+                <span className="spec-label">Electrification:</span>
+                <span className="spec-val gold">100% Underground Solar</span>
+              </div>
+              <div className="spec-sep" />
+              <div className="spec-item">
+                <span className="spec-label">Setting:</span>
+                <span className="spec-val">Ravi Riverfront Green Belt</span>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* CTA Banner: Book a Guided Site Tour */}
-        <div
-          style={{
-            background: "linear-gradient(135deg, #0B1E2B 0%, #152E40 100%)",
-            borderRadius: "16px",
-            padding: "50px 30px",
-            textAlign: "center",
-            color: "#ffffff",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          <div style={{ position: "relative", zIndex: 2, maxWidth: "680px", margin: "0 auto" }}>
-            <span
-              style={{
-                display: "inline-block",
-                padding: "4px 12px",
-                borderRadius: "999px",
-                background: "rgba(178, 153, 106, 0.2)",
-                border: "1px solid rgba(178, 153, 106, 0.4)",
-                color: "#c4b08a",
-                fontSize: "11px",
-                letterSpacing: "2px",
-                textTransform: "uppercase",
-                marginBottom: "14px",
-                fontWeight: 600,
-              }}
+        {/* Section 3: Dual Compact Collapsed Accordions */}
+        <section className="location-accordions-row">
+          {/* Accordion 1: Access Corridor Highlights */}
+          <div className="location-accordion-box">
+            <button
+              type="button"
+              onClick={() => setAccessExpanded(!accessExpanded)}
+              className="location-accordion-header"
+              aria-expanded={accessExpanded}
             >
-              Complimentary Executive Transport
-            </span>
-            <h3
-              style={{
-                fontSize: "clamp(24px, 3.5vw, 36px)",
-                fontFamily: "var(--serif)",
-                fontWeight: 500,
-                margin: "0 0 14px 0",
-              }}
-            >
-              Book a Guided Site Tour
-            </h3>
-            <p style={{ color: "rgba(255, 255, 255, 0.8)", fontSize: "15px", lineHeight: 1.6, margin: "0 0 28px 0" }}>
-              Experience the breathtaking riverfront setting, wide 40-ft boulevards, and rapid on-ground development milestones firsthand with an official HABIB RAFIQ CONSTRUCTION PVT LTD property consultant.
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
-              <button
-                onClick={() => setSiteTourModalOpen(true)}
+              <div className="header-left">
+                <Navigation size={14} color="#b2996a" />
+                <span className="header-title">Signal-Free Highway Corridors</span>
+              </div>
+              <ChevronDown
+                size={16}
+                color="#b2996a"
                 style={{
-                  padding: "14px 32px",
-                  background: "#b2996a",
-                  color: "#0B1E2B",
-                  borderRadius: "999px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  letterSpacing: "1px",
-                  textTransform: "uppercase",
-                  border: "none",
-                  cursor: "pointer",
-                  boxShadow: "0 6px 20px rgba(178, 153, 106, 0.3)",
+                  transform: accessExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s ease",
                 }}
-              >
-                Schedule My Visit Now
-              </button>
-            </div>
+              />
+            </button>
+            {accessExpanded && (
+              <div className="location-accordion-body">
+                <ul className="access-mini-list">
+                  {accessDetails.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.desc}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-        </div>
+
+          {/* Accordion 2: Site Visit & Location FAQs */}
+          <div className="location-accordion-box">
+            <button
+              type="button"
+              onClick={() => setFaqExpanded(!faqExpanded)}
+              className="location-accordion-header"
+              aria-expanded={faqExpanded}
+            >
+              <div className="header-left">
+                <HelpCircle size={14} color="#b2996a" />
+                <span className="header-title">Location & Site Visit FAQs</span>
+              </div>
+              <ChevronDown
+                size={16}
+                color="#b2996a"
+                style={{
+                  transform: faqExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s ease",
+                }}
+              />
+            </button>
+            {faqExpanded && (
+              <div className="location-accordion-body">
+                <div className="faq-mini-stack">
+                  {locationFaqs.map((faq) => (
+                    <div key={faq.q} className="faq-mini-item">
+                      <strong className="faq-mini-q">{faq.q}</strong>
+                      <p className="faq-mini-a">{faq.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Section 4: Corporate Action Bar (Trust & Book Tour) */}
+        <section className="location-action-bar">
+          <div className="action-bar-left">
+            <ShieldCheck size={18} color="#b2996a" />
+            <p className="safety-note">
+              Engineered and developed strictly by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. 60+ years of national infrastructure excellence.
+            </p>
+          </div>
+
+          <div className="action-bar-right">
+            <button
+              type="button"
+              onClick={() => setSiteTourModalOpen(true)}
+              className="action-btn-tour"
+            >
+              <Calendar size={13} />
+              <span>Book Guided Site Tour</span>
+            </button>
+          </div>
+        </section>
+
       </div>
 
-      {/* Site Tour Booking Modal */}
+      {/* Guided Site Tour Booking Modal */}
       {siteTourModalOpen && (
         <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 100,
-            background: "rgba(0, 0, 0, 0.65)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px",
-            backdropFilter: "blur(6px)",
-          }}
+          className="location-modal-overlay"
           onClick={() => setSiteTourModalOpen(false)}
         >
           <div
-            style={{
-              background: "#ffffff",
-              borderRadius: "14px",
-              maxWidth: "480px",
-              width: "100%",
-              padding: "36px",
-              position: "relative",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
-            }}
+            className="location-modal-container"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSiteTourModalOpen(false)}
-              style={{
-                position: "absolute",
-                top: "16px",
-                right: "16px",
-                background: "none",
-                border: "none",
-                fontSize: "18px",
-                color: "#888",
-                cursor: "pointer",
-              }}
+              className="location-modal-close"
               aria-label="Close"
             >
               ✕
@@ -803,133 +343,71 @@ export default function Location() {
 
             {!tourSuccess ? (
               <form onSubmit={handleTourSubmit}>
-                <div style={{ textAlign: "center", marginBottom: "24px" }}>
-                  <div
-                    style={{
-                      width: "52px",
-                      height: "52px",
-                      borderRadius: "50%",
-                      background: "rgba(178, 153, 106, 0.15)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      margin: "0 auto 12px auto",
-                      color: "#b2996a",
-                    }}
-                  >
-                    <Calendar size={24} />
+                <div className="modal-header">
+                  <div className="modal-icon-badge">
+                    <Calendar size={20} />
                   </div>
-                  <h3 style={{ margin: "0 0 6px 0", fontSize: "20px", color: "#0B1E2B", fontFamily: "var(--serif)" }}>
-                    Schedule Guided Site Tour
-                  </h3>
-                  <p style={{ margin: 0, fontSize: "13px", color: "#666" }}>
-                    Select your preferred visit date. Executive transport pickup can be arranged from Lahore Ring Road interchanges.
+                  <h3 className="modal-title">Schedule Guided Site Tour</h3>
+                  <p className="modal-subtitle">
+                    Select your preferred visit date. Transport pickup can be arranged from Ring Road interchanges.
                   </p>
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#333", marginBottom: "4px" }}>
-                      Full Name *
-                    </label>
+                <div className="modal-form-fields">
+                  <div className="modal-field">
+                    <label className="modal-label">Full Name *</label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Salman Malik"
                       value={tourForm.name}
                       onChange={(e) => setTourForm({ ...tourForm, name: e.target.value })}
-                      style={{
-                        width: "100%",
-                        padding: "10px 14px",
-                        borderRadius: "8px",
-                        border: "1px solid #ccc",
-                        fontSize: "14px",
-                      }}
+                      className="modal-input"
                     />
                   </div>
 
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#333", marginBottom: "4px" }}>
-                      Mobile / Phone Number *
-                    </label>
+                  <div className="modal-field">
+                    <label className="modal-label">Mobile Number *</label>
                     <input
                       type="tel"
                       required
                       placeholder="+92 300 1234567"
                       value={tourForm.phone}
                       onChange={(e) => setTourForm({ ...tourForm, phone: e.target.value })}
-                      style={{
-                        width: "100%",
-                        padding: "10px 14px",
-                        borderRadius: "8px",
-                        border: "1px solid #ccc",
-                        fontSize: "14px",
-                      }}
+                      className="modal-input"
                     />
                   </div>
 
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#333", marginBottom: "4px" }}>
-                      Preferred Visit Date *
-                    </label>
+                  <div className="modal-field">
+                    <label className="modal-label">Preferred Date *</label>
                     <input
                       type="date"
                       required
                       value={tourForm.date}
                       onChange={(e) => setTourForm({ ...tourForm, date: e.target.value })}
-                      style={{
-                        width: "100%",
-                        padding: "10px 14px",
-                        borderRadius: "8px",
-                        border: "1px solid #ccc",
-                        fontSize: "14px",
-                      }}
+                      className="modal-input"
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    style={{
-                      marginTop: "10px",
-                      padding: "12px",
-                      borderRadius: "8px",
-                      background: "#b2996a",
-                      color: "#0B1E2B",
-                      fontWeight: 700,
-                      fontSize: "13px",
-                      letterSpacing: "1px",
-                      textTransform: "uppercase",
-                      border: "none",
-                      cursor: "pointer",
-                    }}
-                  >
+                  <button type="submit" className="modal-submit-btn">
                     Confirm Tour Reservation
                   </button>
                 </div>
               </form>
             ) : (
-              <div style={{ textAlign: "center", padding: "20px 0" }}>
-                <CheckCircle2 size={48} color="#10B981" style={{ margin: "0 auto 16px auto" }} />
-                <h4 style={{ margin: "0 0 8px 0", fontSize: "20px", color: "#0B1E2B" }}>
-                  Tour Scheduled!
-                </h4>
-                <p style={{ margin: "0 0 20px 0", fontSize: "14px", color: "#666", lineHeight: 1.6 }}>
-                  Thank you, <strong>{tourForm.name}</strong>. An HABIB RAFIQ CONSTRUCTION PVT LTD site concierge will contact you on <strong>{tourForm.phone}</strong> to confirm transport logistics and gate entry clearance.
+              <div className="modal-success-box">
+                <CheckCircle2 size={40} color="#10B981" style={{ margin: "0 auto 12px auto" }} />
+                <h4 className="success-title">Tour Scheduled!</h4>
+                <p className="success-desc">
+                  Thank you, <strong>{tourForm.name}</strong>. An HABIB RAFIQ CONSTRUCTION PVT LTD concierge will contact you on <strong>{tourForm.phone}</strong> to confirm your transport and gate clearance.
                 </p>
                 <button
+                  type="button"
                   onClick={() => {
                     setSiteTourModalOpen(false);
                     setTourSuccess(false);
                   }}
-                  style={{
-                    padding: "10px 24px",
-                    borderRadius: "999px",
-                    background: "#0B1E2B",
-                    color: "#ffffff",
-                    fontSize: "12px",
-                    border: "none",
-                    cursor: "pointer",
-                  }}
+                  className="modal-close-btn"
                 >
                   Close Window
                 </button>
@@ -938,6 +416,33 @@ export default function Location() {
           </div>
         </div>
       )}
+
+      {/* Slim Mobile Sticky Bottom Bar (Call, WhatsApp, Book Tour) - <= 768px */}
+      <aside className="location-mobile-sticky-bar" aria-label="Quick Contact Bar">
+        <a href="tel:+9242111777588" className="sticky-action-btn" aria-label="Call Royal Swiss City">
+          <Phone size={15} />
+          <span>Call</span>
+        </a>
+        <a
+          href="https://wa.me/923000000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="sticky-action-btn whatsapp"
+          aria-label="WhatsApp Us"
+        >
+          <MessageSquare size={15} />
+          <span>WhatsApp</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => setSiteTourModalOpen(true)}
+          className="sticky-action-btn tour"
+          aria-label="Book Site Tour"
+        >
+          <Calendar size={15} />
+          <span>Book Tour</span>
+        </button>
+      </aside>
 
       <SiteFooter />
     </main>

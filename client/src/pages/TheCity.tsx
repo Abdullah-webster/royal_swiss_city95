@@ -288,13 +288,13 @@ export default function TheCity() {
 
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                     {item}
-                    <ChevronDown size={14} />
+                    <ChevronDown size={11} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line" }}>
+                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>
                         {footerDescriptions[item as keyof typeof footerDescriptions]}
                       </p>
                       {learnMoreLink && (
@@ -302,13 +302,13 @@ export default function TheCity() {
                           href={learnMoreLink}
                           style={{
                             display: "inline-block",
-                            marginTop: "12px",
+                            marginTop: "4px",
                             color: "#b2996a",
-                            fontSize: "10px",
-                            letterSpacing: "2px",
+                            fontSize: "8px",
+                            letterSpacing: "1.2px",
                             textTransform: "uppercase",
                             textDecoration: "none",
-                            fontWeight: 500,
+                            fontWeight: 600,
                             transition: "all 0.3s ease"
                           }}
                           onMouseEnter={(e) => {
@@ -341,13 +341,13 @@ export default function TheCity() {
 
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                     {item}
-                    <ChevronDown size={14} />
+                    <ChevronDown size={11} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line" }}>
+                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>
                         {footerDescriptions[item as keyof typeof footerDescriptions]}
                       </p>
                       {learnMoreLink && (
@@ -355,13 +355,13 @@ export default function TheCity() {
                           href={learnMoreLink}
                           style={{
                             display: "inline-block",
-                            marginTop: "12px",
+                            marginTop: "4px",
                             color: "#b2996a",
-                            fontSize: "10px",
-                            letterSpacing: "2px",
+                            fontSize: "8px",
+                            letterSpacing: "1.2px",
                             textTransform: "uppercase",
                             textDecoration: "none",
-                            fontWeight: 500,
+                            fontWeight: 600,
                             transition: "all 0.3s ease"
                           }}
                           onMouseEnter={(e) => {
@@ -392,11 +392,6 @@ export default function TheCity() {
           </a>
           <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube">
             <Youtube size={24} />
-          </a>
-          <a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" />
-            </svg>
           </a>
         </div>
         <div className="footer-contact">

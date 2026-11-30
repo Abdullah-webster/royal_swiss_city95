@@ -648,7 +648,7 @@ export default function FAQ() {
                 fontSize: "12px", 
                 letterSpacing: "0.15em", 
                 textTransform: "uppercase", 
-                color: "#8B6F47", 
+                color: "#b2996a", 
                 fontWeight: 600, 
                 marginBottom: "16px", 
                 fontFamily: "var(--serif)" 
@@ -877,16 +877,15 @@ export default function FAQ() {
                         }}
                       >
                         {/* Executive Summary */}
-                        <div style={{ paddingTop: "18px", marginBottom: "16px" }}>
+                        <div style={{ paddingTop: "14px", marginBottom: "12px" }}>
                           <p 
                             style={{ 
-                              fontSize: "15px", 
-                              lineHeight: 1.7, 
+                              fontSize: "14px", 
+                              lineHeight: 1.6, 
                               color: "#1a3a52", 
-                              fontWeight: 600, 
-                              margin: "0 0 12px 0",
-                              fontFamily: "var(--serif)" 
-                            }}
+                              fontWeight: 500, 
+                              margin: "0 0 10px 0"
+                            }} 
                           >
                             {faq.summary}
                           </p>
@@ -897,17 +896,17 @@ export default function FAQ() {
                           <div 
                             style={{ 
                               background: "#ffffff", 
-                              padding: "16px 20px", 
+                              padding: "14px 18px", 
                               borderRadius: "8px", 
                               borderLeft: "3px solid #b2996a", 
-                              marginBottom: "16px",
+                              marginBottom: "14px",
                               boxShadow: "0 2px 8px rgba(0,0,0,0.03)" 
                             }}
                           >
-                            <p style={{ fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#8B6F47", fontWeight: 700, margin: "0 0 8px 0" }}>KEY SPECIFICATIONS & HIGHLIGHTS</p>
-                            <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                            <p style={{ fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, margin: "0 0 6px 0" }}>KEY SPECIFICATIONS & HIGHLIGHTS</p>
+                            <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
                               {faq.highlights.map((h, i) => (
-                                <li key={i} style={{ fontSize: "13.5px", color: "#4a5568", lineHeight: 1.55 }}>
+                                <li key={i} style={{ fontSize: "13px", color: "#4a5568", lineHeight: 1.5 }}>
                                   {h}
                                 </li>
                               ))}
@@ -916,7 +915,7 @@ export default function FAQ() {
                         )}
 
                         {/* Detailed Explanation */}
-                        <p style={{ fontSize: "14px", lineHeight: 1.8, color: "#4a5568", margin: 0 }}>
+                        <p style={{ fontSize: "13.5px", lineHeight: 1.65, color: "#4a5568", margin: 0 }}>
                           {faq.details}
                         </p>
 
@@ -1101,25 +1100,25 @@ export default function FAQ() {
 
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                     {item}
-                    <ChevronDown size={14} />
+                    <ChevronDown size={11} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                       {learnMoreLink && (
                         <a 
                           href={learnMoreLink} 
                           style={{ 
                             display: "inline-block", 
-                            marginTop: "12px", 
+                            marginTop: "4px", 
                             color: "#b2996a", 
-                            fontSize: "10px", 
-                            letterSpacing: "2px", 
+                            fontSize: "8px", 
+                            letterSpacing: "1.2px", 
                             textTransform: "uppercase", 
                             textDecoration: "none", 
-                            fontWeight: 500, 
+                            fontWeight: 600, 
                             transition: "all 0.3s ease" 
                           }} 
                           onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} 
@@ -1146,25 +1145,25 @@ export default function FAQ() {
 
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                     {item}
-                    <ChevronDown size={14} />
+                    <ChevronDown size={11} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                       {learnMoreLink && (
                         <a 
                           href={learnMoreLink} 
                           style={{ 
                             display: "inline-block", 
-                            marginTop: "12px", 
+                            marginTop: "4px", 
                             color: "#b2996a", 
-                            fontSize: "10px", 
-                            letterSpacing: "2px", 
+                            fontSize: "8px", 
+                            letterSpacing: "1.2px", 
                             textTransform: "uppercase", 
                             textDecoration: "none", 
-                            fontWeight: 500, 
+                            fontWeight: 600, 
                             transition: "all 0.3s ease" 
                           }} 
                           onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} 
@@ -1184,10 +1183,7 @@ export default function FAQ() {
         <div className="footer-socials">
           <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a>
           <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a>
-          
-          
           <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a>
-          <a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" /></svg></a>
         </div>
 
         <div className="footer-contact">

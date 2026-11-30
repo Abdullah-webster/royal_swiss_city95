@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown } from "lucide-react";
 import {
-  FleurDeLisOrnament,
   BetterLifeSwoosh,
   RudaVisionIcon,
   QantaraCommercialIcon,
@@ -282,13 +281,77 @@ export function HeroCapsuleAnimation() {
                 fontWeight: 400,
                 letterSpacing: "-0.06em",
                 lineHeight: 1.1,
-                marginBottom: "20px",
+                marginBottom: "16px",
                 textAlign: "center",
                 fontStyle: "normal",
               }}
             >
               ROYAL SWISS CITY
             </h1>
+            <div
+              className="hero-project-by"
+              aria-label="A project by Habib Rafiq Construction Pvt Ltd (HRL) and RKS"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                padding: "6px 14px",
+                borderRadius: "9999px",
+                background: "rgba(255, 255, 255, 0.92)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
+                border: "1px solid rgba(178, 153, 106, 0.45)",
+                boxShadow: "0 4px 20px rgba(0, 0, 0, 0.28)",
+                maxWidth: "92vw",
+              }}
+            >
+              <span
+                style={{
+                  fontSize: "clamp(8px, 1.1vw, 10px)",
+                  letterSpacing: "1.8px",
+                  textTransform: "uppercase",
+                  color: "#1a3a52",
+                  fontWeight: 700,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                A PROJECT BY
+              </span>
+              <img
+                src="/HRL LOGO.jpeg"
+                alt="Habib Rafiq Construction Pvt Ltd (HRL)"
+                style={{
+                  height: "clamp(16px, 2vw, 22px)",
+                  width: "auto",
+                  maxWidth: "70px",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+              <span
+                style={{
+                  color: "#b2996a",
+                  fontSize: "clamp(10px, 1.2vw, 12px)",
+                  fontWeight: 700,
+                  lineHeight: 1,
+                  padding: "0 1px",
+                }}
+              >
+                &
+              </span>
+              <img
+                src="/rks logo.png"
+                alt="RKS"
+                style={{
+                  height: "clamp(16px, 2vw, 22px)",
+                  width: "auto",
+                  maxWidth: "70px",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+            </div>
           </div>
           <div
             className="hero-scroll"
@@ -370,23 +433,6 @@ export function HeroCapsuleAnimation() {
                 width: "100%",
               }}
             >
-              {/* Top Golden Ornament */}
-              <FleurDeLisOrnament size={18} />
-
-              {/* Kicker */}
-              <div
-                style={{
-                  fontSize: "11px",
-                  letterSpacing: "4px",
-                  textTransform: "uppercase",
-                  color: "#dfba73",
-                  fontWeight: 700,
-                  marginBottom: "12px",
-                }}
-              >
-                ROYAL SWISS CITY
-              </div>
-
               {/* Main Headline */}
               <h2
                 className="hero-capsule-heading"
@@ -407,7 +453,7 @@ export function HeroCapsuleAnimation() {
                     position: "relative",
                     display: "inline-block",
                     fontStyle: "italic",
-                    color: "#e5a93c",
+                    color: "#b2996a",
                     fontFamily: '"Cormorant Garamond", "Playfair Display", Georgia, serif !important',
                     fontWeight: 400,
                   }}
@@ -431,7 +477,7 @@ export function HeroCapsuleAnimation() {
                 }}
               >
                 A premium, future-ready community in Lahore under the visionary{" "}
-                <strong style={{ color: "#e5a93c", fontWeight: 700 }}>RUDA</strong> master plan.
+                <strong style={{ color: "#b2996a", fontWeight: 700 }}>RUDA</strong> master plan.
               </p>
 
               {/* Subtitle 2: Qantara Commercial */}
@@ -447,7 +493,7 @@ export function HeroCapsuleAnimation() {
                 }}
               >
                 Strategically positioned to be part of{" "}
-                <strong style={{ color: "#e5a93c", fontWeight: 700 }}>Qantara Commercial</strong>, Royal Swiss City brings together modern living, business growth and long-term value — in one exceptional destination.
+                <strong style={{ color: "#b2996a", fontWeight: 700 }}>Qantara Commercial</strong>, Royal Swiss City brings together modern living, business growth and long-term value — in one exceptional destination.
               </p>
 
               {/* 5 Feature Pillars Row */}
@@ -582,23 +628,6 @@ export function HeroCapsuleAnimation() {
                 alignItems: "center",
               }}
             >
-              {/* Top Golden Ornament */}
-              <FleurDeLisOrnament size={15} />
-
-              {/* Kicker */}
-              <div
-                style={{
-                  fontSize: "9.5px",
-                  letterSpacing: "3px",
-                  textTransform: "uppercase",
-                  color: "#dfba73",
-                  fontWeight: 700,
-                  marginBottom: "8px",
-                }}
-              >
-                ROYAL SWISS CITY
-              </div>
-
               {/* Headline */}
               <h2
                 className="hero-capsule-heading"
@@ -618,7 +647,7 @@ export function HeroCapsuleAnimation() {
                     position: "relative",
                     display: "inline-block",
                     fontStyle: "italic",
-                    color: "#e5a93c",
+                    color: "#b2996a",
                     fontFamily: '"Cormorant Garamond", "Playfair Display", Georgia, serif !important',
                   }}
                 >
@@ -639,7 +668,7 @@ export function HeroCapsuleAnimation() {
                 }}
               >
                 A premium, future-ready community in Lahore under the visionary{" "}
-                <strong style={{ color: "#e5a93c", fontWeight: 700 }}>RUDA</strong> master plan.
+                <strong style={{ color: "#b2996a", fontWeight: 700 }}>RUDA</strong> master plan.
               </p>
               <p
                 style={{
@@ -652,7 +681,7 @@ export function HeroCapsuleAnimation() {
                 }}
               >
                 Strategically positioned to be part of{" "}
-                <strong style={{ color: "#e5a93c", fontWeight: 700 }}>Qantara Commercial</strong>, Royal Swiss City brings together modern living, business growth and long-term value — in one exceptional destination.
+                <strong style={{ color: "#b2996a", fontWeight: 700 }}>Qantara Commercial</strong>, Royal Swiss City brings together modern living, business growth and long-term value — in one exceptional destination.
               </p>
 
               {/* 5 Feature Pillars in 2-row clean flex */}

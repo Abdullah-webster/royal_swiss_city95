@@ -715,7 +715,7 @@ export default function Enquire() {
                   <Phone size={18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#8B6F47", fontWeight: 600, display: "block", marginBottom: "2px" }}>PHONE UAN</span>
+                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>PHONE UAN</span>
                   <a href="tel:+9242111777588" style={{ fontSize: "15px", fontWeight: 600, color: "#1a3a52", textDecoration: "none" }}>042 111 777 588</a>
                 </div>
               </div>
@@ -726,7 +726,7 @@ export default function Enquire() {
                   <Mail size={18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#8B6F47", fontWeight: 600, display: "block", marginBottom: "2px" }}>EMAIL INQUIRIES</span>
+                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>EMAIL INQUIRIES</span>
                   <a href="mailto:info@royalswisscity.com" style={{ fontSize: "15px", fontWeight: 500, color: "#1a3a52", textDecoration: "none" }}>info@royalswisscity.com</a>
                 </div>
               </div>
@@ -737,7 +737,7 @@ export default function Enquire() {
                   <MapPin size={18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#8B6F47", fontWeight: 600, display: "block", marginBottom: "2px" }}>CORPORATE OFFICE</span>
+                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>CORPORATE OFFICE</span>
                   <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, lineHeight: 1.5 }}>213-C Commercial Broadway, DHA Phase 5, Lahore, Pakistan</p>
                 </div>
               </div>
@@ -748,7 +748,7 @@ export default function Enquire() {
                   <Clock size={18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#8B6F47", fontWeight: 600, display: "block", marginBottom: "2px" }}>BUSINESS HOURS</span>
+                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>BUSINESS HOURS</span>
                   <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0 }}>Monday – Saturday: 9:00 AM – 6:00 PM (PKT)</p>
                 </div>
               </div>
@@ -774,25 +774,25 @@ export default function Enquire() {
               const link = getFooterLink(item);
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                     {item}
-                    <ChevronDown size={14} />
+                    <ChevronDown size={11} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                       {link && link !== "" && (
                         <a 
                           href={link} 
                           style={{
                             display: "inline-block",
-                            marginTop: "12px",
+                            marginTop: "4px",
                             color: "#b2996a",
-                            fontSize: "10px",
-                            letterSpacing: "2px",
+                            fontSize: "8px",
+                            letterSpacing: "1.2px",
                             textTransform: "uppercase",
                             textDecoration: "none",
-                            fontWeight: 500,
+                            fontWeight: 600,
                             transition: "all 0.3s ease"
                           }} 
                           onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} 
@@ -812,25 +812,25 @@ export default function Enquire() {
               const link = getFooterLink(item);
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                     {item}
-                    <ChevronDown size={14} />
+                    <ChevronDown size={11} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                       {link && link !== "" && (
                         <a 
                           href={link} 
                           style={{
                             display: "inline-block",
-                            marginTop: "12px",
+                            marginTop: "4px",
                             color: "#b2996a",
-                            fontSize: "10px",
-                            letterSpacing: "2px",
+                            fontSize: "8px",
+                            letterSpacing: "1.2px",
                             textTransform: "uppercase",
                             textDecoration: "none",
-                            fontWeight: 500,
+                            fontWeight: 600,
                             transition: "all 0.3s ease"
                           }} 
                           onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} 
@@ -851,7 +851,6 @@ export default function Enquire() {
           <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a>
           <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a>
           <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a>
-          <a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" /></svg></a>
         </div>
         
         <div className="footer-contact">

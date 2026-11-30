@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X, ChevronRight, Phone, MessageSquare } from "lucide-react";
 
 interface SiteHeaderProps {
@@ -10,17 +10,72 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
   const [menuOpen, setMenuOpen] = useState(false);
   const isScrolled = forceScrolled || scrolled;
 
+  // Mobile Swipe Gesture: Swipe left-to-right to open, swipe right-to-left to close
+  useEffect(() => {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (e.changedTouches.length !== 1) return;
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+      const deltaX = touchEndX - touchStartX;
+      const deltaY = touchEndY - touchStartY;
+      const duration = Date.now() - touchStartTime;
+
+      // Only trigger if horizontal swipe is dominant (prevents triggering during vertical scroll)
+      if (Math.abs(deltaX) > Math.abs(deltaY) * 1.25 && duration < 700) {
+        // Swipe Left-to-Right starting from left edge / left third: OPEN drawer
+        if (!menuOpen && deltaX > 50 && touchStartX < Math.max(100, window.innerWidth * 0.35)) {
+          setMenuOpen(true);
+        }
+        // Swipe Right-to-Left: CLOSE drawer
+        else if (menuOpen && deltaX < -45) {
+          setMenuOpen(false);
+        }
+      }
+    };
+
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, [menuOpen]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   const leftNav = [
     { label: "HOME", href: "/" },
+    { label: "DEVELOPER", href: "/developer" },
     { label: "THE CITY", href: "/the-city" },
-    { label: "PAYMENT PLAN", href: "/payment-plan" },
-    { label: "BUSINESS SALES PARTNER", href: "/#partner" },
+    { label: "LOCATION", href: "/location" },
   ];
 
   const rightNav = [
+    { label: "PAYMENT PLAN", href: "/payment-plan" },
+    { label: "THE PARTNERS", href: "/#partner" },
     { label: "GALLERY", href: "/#features" },
-    { label: "LOCATION", href: "/location" },
-    { label: "DEVELOPER", href: "/developer" },
     { label: "ENQUIRE", href: "/enquire" },
   ];
 
@@ -31,6 +86,12 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
       <header className={`walk-header luxury-ribbon-header ${isScrolled ? "is-scrolled" : ""}`}>
         {/* Desktop Luxury Top Bar (> 920px) - Attached to Top */}
         <div className="luxury-topbar-desktop">
+          {/* Continuous Metallic Gold Trim Line (Rendered behind logo) */}
+          <div className="luxury-bar-gold-line" />
+
+          {/* Continuous Deep Royal Navy Undercarriage (Rendered behind logo) */}
+          <div className="luxury-bar-navy-underlayer" />
+
           <div className="luxury-topbar-inner">
             {/* Left Nav Group */}
             <nav className="luxury-nav-group luxury-nav-left" aria-label="Primary Navigation Left">
@@ -44,7 +105,7 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
               ))}
             </nav>
 
-            {/* Center Anchor with Big Official Logo and Gentle Under-Tuck */}
+            {/* Center Anchor with Big Official Logo (In front of ribbon) */}
             <div className="luxury-center-anchor">
               {/* Big, clean, readable official logo with NO outer shell */}
               <a href="/" className="luxury-official-logo-link" aria-label="Royal Swiss City Home">
@@ -52,32 +113,11 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
                   src="/logo.webp?v=2"
                   alt="Royal Swiss City Official Logo"
                   className="luxury-official-logo-img"
-                  width={96}
-                  height={96}
+                  width={165}
+                  height={165}
                   loading="eager"
                 />
               </a>
-
-              {/* Blue Underlayer Cradle SVG tucking gently under the logo */}
-              <svg
-                className="luxury-cradle-svg"
-                viewBox="0 0 180 50"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                {/* Blue cradle body fill */}
-                <path
-                  d="M 0 0 L 22 0 C 48 0, 64 28, 90 28 C 116 28, 132 0, 158 0 L 180 0 L 180 16 L 158 16 C 132 16, 116 44, 90 44 C 64 44, 48 16, 22 16 L 0 16 Z"
-                  fill="url(#navyGradFull)"
-                />
-                {/* Gold trim stroke along the top cradle curve */}
-                <path
-                  d="M 0 0 L 22 0 C 48 0, 64 28, 90 28 C 116 28, 132 0, 158 0 L 180 0"
-                  stroke="url(#goldGradFull)"
-                  strokeWidth="2.5"
-                  fill="none"
-                />
-              </svg>
             </div>
 
             {/* Right Nav Group */}
@@ -92,14 +132,6 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
               ))}
             </nav>
           </div>
-
-          {/* Left and Right Metallic Gold Trim Lines */}
-          <div className="luxury-bar-gold-line luxury-bar-gold-left" />
-          <div className="luxury-bar-gold-line luxury-bar-gold-right" />
-
-          {/* Left and Right Deep Royal Navy Undercarriages (Clearly Visible 16px) */}
-          <div className="luxury-bar-navy-underlayer luxury-bar-navy-left" />
-          <div className="luxury-bar-navy-underlayer luxury-bar-navy-right" />
         </div>
 
         {/* Mobile Luxury Bar (<= 920px) - Attached to Top */}
@@ -117,8 +149,8 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
               src="/logo.webp?v=2"
               alt="Royal Swiss City Official Logo"
               className="luxury-mobile-clean-logo"
-              width={52}
-              height={52}
+              width={100}
+              height={100}
             />
           </a>
 
@@ -151,7 +183,7 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
         <div className="luxury-drawer-content">
           <div className="luxury-drawer-header">
             <div className="luxury-drawer-brand">
-              <img src="/logo.webp?v=2" alt="Royal Swiss City" width={48} height={48} />
+              <img src="/logo.webp?v=2" alt="Royal Swiss City" width={68} height={68} />
               <div>
                 <span className="luxury-drawer-title">ROYAL SWISS CITY</span>
                 <span className="luxury-drawer-sub">HABIB RAFIQ CONSTRUCTION PVT LTD</span>

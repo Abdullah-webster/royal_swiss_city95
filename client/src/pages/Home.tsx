@@ -193,7 +193,7 @@ export default function Home() {
         </div>
         {/* Hidden SEO content */}
         <div style={{ display: "none", fontSize: "0", overflow: "hidden" }}>
-          <p>Master Planned Community by HABIB RAFIQ CONSTRUCTION PVT LTD SIX DECADES OF ENGINEERING & INFRASTRUCTURE EXCELLENCE | Two Generations of Vision & Governance. Royal Swiss City represents the best society in lahore. Our gated community in lahore features world-class amenities. As the best place to live in lahore, Royal Swiss City offers luxury housing in lahore. This residential area in pakistan is developed by HABIB RAFIQ CONSTRUCTION PVT LTD, delivering premium residential plots in lahore (3.5 Marla & 5 Marla). The best gated community in lahore pakistan for investment properties in lahore.</p>
+          <p>Master Planned Community by HABIB RAFIQ CONSTRUCTION PVT LTD SIX DECADES OF ENGINEERING & INFRASTRUCTURE EXCELLENCE | Generations of Vision & Governance. Royal Swiss City represents the best society in lahore. Our gated community in lahore features world-class amenities. As the best place to live in lahore, Royal Swiss City offers luxury housing in lahore. This residential area in pakistan is developed by HABIB RAFIQ CONSTRUCTION PVT LTD, delivering premium residential plots in lahore (3.5 Marla & 5 Marla). The best gated community in lahore pakistan for investment properties in lahore.</p>
         </div>
       </div>
 
@@ -224,9 +224,6 @@ export default function Home() {
                 <p className="legacy-quote">Building on this legacy, we now bring the same expertise to modern housing.</p>
               </div>
               <a href="/developer#chairman-message" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
-              <div className="legacy-card__signature">
-                <p>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
-              </div>
               <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
             </div>
           </article>
@@ -255,9 +252,6 @@ export default function Home() {
                 <p className="legacy-quote">We are creating spaces where future generations can thrive.</p>
               </div>
               <a href="/developer#ceo-message" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
-              <div className="legacy-card__signature">
-                <p>CHIEF EXECUTIVE OFFICER, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
-              </div>
               <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
             </div>
           </article>
@@ -272,8 +266,8 @@ export default function Home() {
             <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
               <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
-            <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
-            <p style={{ fontSize: "10px", color: "#b2996a", margin: "0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHAIRMAN, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
+            <h4 style={{ fontSize: "14px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
+            <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
           </div>
 
           {/* CEO Card Mobile */}
@@ -281,8 +275,8 @@ export default function Home() {
             <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
               <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City, Leading Premium Development" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
-            <h4 style={{ fontSize: "13px", fontWeight: 400, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
-            <p style={{ fontSize: "10px", color: "#b2996a", margin: "0", textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--serif)", fontWeight: 300 }}>CHIEF EXECUTIVE OFFICER, HABIB RAFIQ CONSTRUCTION PVT LTD</p>
+            <h4 style={{ fontSize: "14px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
+            <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
           </div>
         </div>
       )}
@@ -484,15 +478,15 @@ export default function Home() {
 
             return (
               <div className={openFooter === item ? "open" : ""} key={item}>
-                <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                   {item}
-                  <ChevronDown size={14} />
+                  <ChevronDown size={11} />
                 </button>
                 {openFooter === item && (
                   <div>
-                    <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                    <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                     {learnMoreLink && (
-                      <a href={learnMoreLink} style={{ display: "inline-block", marginTop: "12px", color: "#b2996a", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}>
+                      <a href={learnMoreLink} style={{ display: "inline-block", marginTop: "4px", color: "#b2996a", fontSize: "8px", letterSpacing: "1.2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 600, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}>
                         LEARN MORE →
                       </a>
                     )}
@@ -514,15 +508,15 @@ export default function Home() {
 
             return (
               <div className={openFooter === item ? "open" : ""} key={item}>
-                <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
+                <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                   {item}
-                  <ChevronDown size={14} />
+                  <ChevronDown size={11} />
                 </button>
                 {openFooter === item && (
                   <div>
-                    <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                    <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                     {learnMoreLink && (
-                      <a href={learnMoreLink} style={{ display: "inline-block", marginTop: "12px", color: "#b2996a", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}>
+                      <a href={learnMoreLink} style={{ display: "inline-block", marginTop: "4px", color: "#b2996a", fontSize: "8px", letterSpacing: "1.2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 600, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}>
                         LEARN MORE →
                       </a>
                     )}
@@ -542,7 +536,7 @@ export default function Home() {
         <a href="/enquire" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Enquire</a>
         <a href="/faq" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>FAQ</a>
       </nav>
-      <div className="footer-socials"><a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a><a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a><a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a><a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" /></svg></a></div><div className="footer-contact"><b>Where life happens.</b><span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD</span></div></footer>
+      <div className="footer-socials"><a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a><a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a><a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a></div><div className="footer-contact"><b>Where life happens.</b><span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD</span></div></footer>
 
     <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
       <div className="mobile-menu__top">
@@ -581,10 +575,10 @@ export default function Home() {
               {selectedDealer.logo ? (
                 <img src={selectedDealer.logo} alt={selectedDealer.name} style={{ width: "100%", height: "100%", objectFit: "contain" }} loading="lazy" />
               ) : (
-                <span style={{ fontSize: "14px", color: "#8f6f32" }}>Logo</span>
+                <span style={{ fontSize: "14px", color: "#b2996a" }}>Logo</span>
               )}
             </div>
-            <h2 style={{ color: "#8f6f32", fontSize: "22px", fontWeight: 700, margin: "16px 0 8px 0", lineHeight: 1.3 }}>{selectedDealer.name}</h2>
+            <h2 style={{ color: "#b2996a", fontSize: "22px", fontWeight: 700, margin: "16px 0 8px 0", lineHeight: 1.3 }}>{selectedDealer.name}</h2>
             <p className="modal-type">{selectedDealer.type}</p>
             <p className="modal-location">{selectedDealer.location}</p>
             <p className="modal-description">{selectedDealer.description}</p>

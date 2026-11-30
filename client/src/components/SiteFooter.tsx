@@ -64,21 +64,22 @@ export function SiteFooter() {
                 type="button"
                 onClick={() => setOpenFooter(openFooter === item.title ? null : item.title)}
                 aria-expanded={openFooter === item.title}
+                style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}
               >
                 {item.title}
-                <ChevronDown size={14} />
+                <ChevronDown size={11} />
               </button>
               {openFooter === item.title && (
                 <div>
-                  <p style={{ whiteSpace: "pre-line", margin: "8px 0" }}>{item.desc}</p>
+                  <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{item.desc}</p>
                   <a
                     href={item.link}
                     style={{
                       display: "inline-block",
-                      marginTop: "12px",
+                      marginTop: "4px",
                       color: "#b2996a",
-                      fontSize: "10px",
-                      letterSpacing: "2px",
+                      fontSize: "8px",
+                      letterSpacing: "1.2px",
                       textTransform: "uppercase",
                       textDecoration: "none",
                       fontWeight: 600,
@@ -99,21 +100,22 @@ export function SiteFooter() {
                 type="button"
                 onClick={() => setOpenFooter(openFooter === item.title ? null : item.title)}
                 aria-expanded={openFooter === item.title}
+                style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}
               >
                 {item.title}
-                <ChevronDown size={14} />
+                <ChevronDown size={11} />
               </button>
               {openFooter === item.title && (
                 <div>
-                  <p style={{ whiteSpace: "pre-line", margin: "8px 0" }}>{item.desc}</p>
+                  <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{item.desc}</p>
                   <a
                     href={item.link}
                     style={{
                       display: "inline-block",
-                      marginTop: "12px",
+                      marginTop: "4px",
                       color: "#b2996a",
-                      fontSize: "10px",
-                      letterSpacing: "2px",
+                      fontSize: "8px",
+                      letterSpacing: "1.2px",
                       textTransform: "uppercase",
                       textDecoration: "none",
                       fontWeight: 600,
@@ -160,11 +162,6 @@ export function SiteFooter() {
         </a>
         <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
           <Youtube size={22} />
-        </a>
-        <a href="https://x.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="X" aria-label="X">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.637l-5.1-6.694-5.867 6.694h-3.306l7.733-8.835L2.25 2.25h6.814l4.882 6.45L18.244 2.25zM17.083 18.386h1.83L6.959 4.155H5.049l12.034 14.231z" />
-          </svg>
         </a>
       </div>
 
