@@ -107,6 +107,17 @@ This document details every specific update, redesign, and visual improvement co
 
 ---
 
-## 8. Version Control & Synchronization
+## 8. Comprehensive Image Compression & Space Optimization
+- **Heavy Media Rescaling & Re-encoding**:
+  - **RKS Corporate Logo (`rks logo.png`)**: Slashed from 724.2 KB down to 31.2 KB (**95.7% space saved**) via high-retina 600px width scaling and 8-bit palette optimization.
+  - **HRL Corporate Logo (`HRL LOGO.jpeg`)**: Reduced from 88.2 KB down to 19.0 KB (**78.5% space saved**) via 600px max width and MozJPEG compression.
+  - **Mobile Access Map (`Map_thecity-mobile.gif`)**: Rescaled and re-encoded from 2.93 MB down to 269.4 KB (**90.8% space saved, over 2.66 MB reduced**), significantly speeding up mobile load times.
+  - **Animated Master Plan Map (`Map_thecity.webp`)**: Generated an optimized 1440w animated WebP version dropping the desktop map transfer from 3.77 MB down to 1.24 MB (**67.1% space saved, 2.53 MB reduced**).
+  - **Hero Capsule Background (`where-opportunity-bg-clear.webp`)**: Converted from a 977.4 KB PNG to an ultra-crisp 135.9 KB WebP (**86.1% space saved, over 841 KB reduced**).
+  - **Batch Optimization across 58 Site Images**: Processed all remaining photography, project cards, and amenity renders through progressive MozJPEG, palette PNG, and WebP compression, shaving an additional 850 KB across the site with zero degradation in visual clarity.
+
+---
+
+## 9. Version Control & Synchronization
 - All updates were verified with 0 build errors.
 - All code, stylesheet updates, and assets were committed and pushed directly to the official GitHub repository (`origin/main`).

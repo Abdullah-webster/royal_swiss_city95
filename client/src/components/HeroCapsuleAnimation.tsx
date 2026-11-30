@@ -27,7 +27,7 @@ export function HeroCapsuleAnimation() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    preloadImage("/where-opportunity-bg-clear.png");
+    preloadImage("/where-opportunity-bg-clear.webp");
     
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
@@ -392,7 +392,7 @@ export function HeroCapsuleAnimation() {
             height: "18vh",
             borderRadius: "999px",
             boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
-            backgroundImage: "url(/where-opportunity-bg-clear.png)",
+            backgroundImage: "url(/where-opportunity-bg-clear.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center top",
           }}
@@ -588,7 +588,7 @@ export function HeroCapsuleAnimation() {
             height: "65vh",
             borderRadius: "200px 200px 0px 0px",
             boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
-            backgroundImage: "url(/where-opportunity-bg-clear.png)",
+            backgroundImage: "url(/where-opportunity-bg-clear.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
