@@ -1100,30 +1100,15 @@ export default function FAQ() {
 
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
                     {item}
-                    <ChevronDown size={11} />
+                    <ChevronDown size={14} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                       {learnMoreLink && (
-                        <a 
-                          href={learnMoreLink} 
-                          style={{ 
-                            display: "inline-block", 
-                            marginTop: "4px", 
-                            color: "#b2996a", 
-                            fontSize: "8px", 
-                            letterSpacing: "1.2px", 
-                            textTransform: "uppercase", 
-                            textDecoration: "none", 
-                            fontWeight: 600, 
-                            transition: "all 0.3s ease" 
-                          }} 
-                          onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} 
-                          onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}
-                        >
+                        <a href={learnMoreLink}>
                           LEARN MORE →
                         </a>
                       )}
@@ -1145,30 +1130,15 @@ export default function FAQ() {
 
               return (
                 <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)} style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
                     {item}
-                    <ChevronDown size={11} />
+                    <ChevronDown size={14} />
                   </button>
                   {openFooter === item && (
                     <div>
-                      <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
+                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
                       {learnMoreLink && (
-                        <a 
-                          href={learnMoreLink} 
-                          style={{ 
-                            display: "inline-block", 
-                            marginTop: "4px", 
-                            color: "#b2996a", 
-                            fontSize: "8px", 
-                            letterSpacing: "1.2px", 
-                            textTransform: "uppercase", 
-                            textDecoration: "none", 
-                            fontWeight: 600, 
-                            transition: "all 0.3s ease" 
-                          }} 
-                          onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; (e.target as HTMLElement).style.transform = "translateY(-2px)"; }} 
-                          onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; (e.target as HTMLElement).style.transform = "translateY(0)"; }}
-                        >
+                        <a href={learnMoreLink}>
                           LEARN MORE →
                         </a>
                       )}

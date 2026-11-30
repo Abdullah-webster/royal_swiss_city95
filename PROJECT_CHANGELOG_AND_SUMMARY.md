@@ -90,13 +90,12 @@ This document details every specific update, redesign, and visual improvement co
 
 ---
 
-## 7. Global Footer: Slashed FAQ & Accordion Sizing
-- **Over 50% Height Reduction Across All Pages**:
-  - Across every single page on the site (Home, The City, Location, Payment Plan, Developer, Enquire, FAQ), the expandable footer sections were previously taking up far too much vertical height.
-  - Reduced the button height and padding by more than half, turning the footer into an understated, compact luxury strip and centering it to an 820px max-width on desktop.
-- **Proportional Revealed Text Size**:
-  - When a user clicks to open any footer section (*The City*, *Payment Plan*, *Location*, *Developer*, *FAQ*, *Enquire*), the revealed descriptive text now matches the exact size and scale of the heading button above it.
-  - This ensures that expanding a section feels natural, balanced, and never disproportionately large.
+## 7. Global Footer: Mobile-Only FAQ & Accordion Size Reduction
+- **Maintained Full Normal Scale on Desktop**:
+  - Desktop footer accordions remain at their full, prominent standard size (11px heading, 15px vertical padding, 14px icons, and full-scale descriptions), ensuring high readability and a balanced presence on larger screens.
+- **Compact & Slashed Sizing on Mobile Only**:
+  - On mobile devices, where vertical space is constrained, the footer buttons were reduced by more than 50% (7px padding, 8.5px font size, and 10px icons), eliminating bulky blank space.
+  - The revealed description text on mobile matches the compact 8.5px scale of the mobile header button so that expanding an item stays clean and proportional.
 - **Dedicated FAQ Page (`/faq`)**:
   - Scaled down the answer summaries and bullet details so that opening a question card on the FAQ page maintains a balanced visual hierarchy with the question heading.
 

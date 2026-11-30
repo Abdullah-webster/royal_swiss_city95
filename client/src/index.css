@@ -998,13 +998,13 @@ p,
 }
 
 .footer-accordions {
-    max-width: 820px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
 .footer-accordions>div:not(.footer-accordion-col),
 .footer-accordion-col>div {
-    border-bottom: 1px solid rgba(26, 58, 82, 0.2);
+    border-bottom: 1px solid rgba(26, 58, 82, 0.25);
 }
 
 .footer-accordion-col {
@@ -1016,13 +1016,13 @@ p,
 .footer-accordions button {
     align-items: center;
     display: flex;
-    font-size: 9px;
+    font-size: 11px;
     justify-content: space-between;
-    letter-spacing: .12em;
-    padding: 7px 0;
+    letter-spacing: .16em;
+    padding: 15px 0;
     text-transform: uppercase;
     width: 100%;
-    transition: all 0.25s ease;
+    transition: all 0.3s ease;
     cursor: pointer;
     color: #1a3a52;
 }
@@ -1032,9 +1032,9 @@ p,
 }
 
 .footer-accordions button svg {
-    width: 11px;
-    height: 11px;
-    transition: transform 0.25s ease;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s ease;
 }
 
 .footer-accordions .open button svg {
@@ -1043,18 +1043,21 @@ p,
 
 .footer-accordions p {
     color: #1a3a52;
-    font-size: 8.5px;
-    line-height: 1.45;
-    margin: 3px 0 6px;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0 0 14px;
     animation: slideDown 0.3s ease;
 }
 
 .footer-accordions a {
     color: #b2996a;
-    font-size: 8px;
-    letter-spacing: 1.2px;
-    margin-top: 4px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 10px;
     display: inline-block;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 600;
     animation: slideDown 0.3s ease 0.15s backwards;
 }
 
@@ -1301,9 +1304,9 @@ p,
     .footer-accordions {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        column-gap: 36px;
+        column-gap: 40px;
         align-items: start;
-        max-width: 820px;
+        max-width: 1100px;
         margin: 0 auto;
     }
 
@@ -3013,25 +3016,26 @@ p,
     }
 
     .footer-accordions button {
-        padding: 6px 0;
-        font-size: 8.5px;
-        letter-spacing: .1em;
+        padding: 7px 0 !important;
+        font-size: 8.5px !important;
+        letter-spacing: .1em !important;
     }
 
     .footer-accordions button svg {
-        width: 10px;
-        height: 10px;
+        width: 10px !important;
+        height: 10px !important;
     }
 
     .footer-accordions p {
-        font-size: 8px;
-        line-height: 1.4;
-        margin: 2px 0 5px;
+        font-size: 8.5px !important;
+        line-height: 1.45 !important;
+        margin: 3px 0 6px !important;
     }
 
     .footer-accordions a {
-        font-size: 7.5px;
-        letter-spacing: 1px;
+        font-size: 8px !important;
+        letter-spacing: 1.2px !important;
+        margin-top: 4px !important;
     }
 
     .footer-contact b {
@@ -5554,8 +5558,8 @@ p,
 .enquire-form-section~.walk-footer .footer-accordions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    column-gap: 36px !important;
-    max-width: 820px !important;
+    column-gap: 40px !important;
+    max-width: 1100px !important;
     margin: 0 auto !important;
     text-align: left !important;
     opacity: 1 !important;
@@ -5563,33 +5567,33 @@ p,
 }
 
 .enquire-form-section~.walk-footer .footer-accordions>div {
-    border-bottom: 1px solid rgba(26, 58, 82, 0.2) !important;
+    border-bottom: 1px solid rgba(26, 58, 82, 0.25) !important;
     display: block !important;
 }
 
 .enquire-form-section~.walk-footer .footer-accordions button {
-    letter-spacing: .12em !important;
+    letter-spacing: .16em !important;
     text-transform: uppercase !important;
     justify-content: space-between !important;
     align-items: center !important;
     width: 100% !important;
-    padding: 7px 0 !important;
-    font-size: 9px !important;
+    padding: 15px 0 !important;
+    font-size: 11px !important;
     display: flex !important;
     cursor: pointer !important;
     color: #1a3a52 !important;
 }
 
 .enquire-form-section~.walk-footer .footer-accordions button svg {
-    width: 11px !important;
-    height: 11px !important;
+    width: 14px !important;
+    height: 14px !important;
 }
 
 .enquire-form-section~.walk-footer .footer-accordions p {
     color: #1a3a52 !important;
-    font-size: 8.5px !important;
-    margin: 3px 0 6px !important;
-    line-height: 1.45 !important;
+    font-size: 11px !important;
+    margin: 0 0 14px !important;
+    line-height: 1.6 !important;
     display: block !important;
     white-space: pre-line !important;
 }

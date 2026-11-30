@@ -64,27 +64,14 @@ export function SiteFooter() {
                 type="button"
                 onClick={() => setOpenFooter(openFooter === item.title ? null : item.title)}
                 aria-expanded={openFooter === item.title}
-                style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}
               >
                 {item.title}
-                <ChevronDown size={11} />
+                <ChevronDown size={14} />
               </button>
               {openFooter === item.title && (
                 <div>
-                  <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{item.desc}</p>
-                  <a
-                    href={item.link}
-                    style={{
-                      display: "inline-block",
-                      marginTop: "4px",
-                      color: "#b2996a",
-                      fontSize: "8px",
-                      letterSpacing: "1.2px",
-                      textTransform: "uppercase",
-                      textDecoration: "none",
-                      fontWeight: 600,
-                    }}
-                  >
+                  <p style={{ whiteSpace: "pre-line" }}>{item.desc}</p>
+                  <a href={item.link}>
                     {item.cta}
                   </a>
                 </div>
@@ -100,27 +87,14 @@ export function SiteFooter() {
                 type="button"
                 onClick={() => setOpenFooter(openFooter === item.title ? null : item.title)}
                 aria-expanded={openFooter === item.title}
-                style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}
               >
                 {item.title}
-                <ChevronDown size={11} />
+                <ChevronDown size={14} />
               </button>
               {openFooter === item.title && (
                 <div>
-                  <p style={{ whiteSpace: "pre-line", margin: "4px 0 6px 0", fontSize: "8.5px", lineHeight: 1.5, color: "#1a3a52" }}>{item.desc}</p>
-                  <a
-                    href={item.link}
-                    style={{
-                      display: "inline-block",
-                      marginTop: "4px",
-                      color: "#b2996a",
-                      fontSize: "8px",
-                      letterSpacing: "1.2px",
-                      textTransform: "uppercase",
-                      textDecoration: "none",
-                      fontWeight: 600,
-                    }}
-                  >
+                  <p style={{ whiteSpace: "pre-line" }}>{item.desc}</p>
+                  <a href={item.link}>
                     {item.cta}
                   </a>
                 </div>
