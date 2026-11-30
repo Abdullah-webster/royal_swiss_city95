@@ -147,7 +147,6 @@ export function SEOHead({
     const domains = [
       "https://fonts.googleapis.com",
       "https://fonts.gstatic.com",
-      "https://maps.googleapis.com",
     ];
 
     domains.forEach((domain) => {

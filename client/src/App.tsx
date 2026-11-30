@@ -1,13 +1,15 @@
 // Royal Swiss City luxury editorial experience
+import { lazy, Suspense } from "react";
 import { useLocation } from "wouter";
 import Home from "./pages/Home";
-import Developer from "./pages/Developer";
-import Enquire from "./pages/Enquire";
-import TheCity from "./pages/TheCity";
-import FAQ from "./pages/FAQ";
-import PaymentPlan from "./pages/PaymentPlan";
-import Location from "./pages/Location";
 import FloatingContacts from "./components/FloatingContacts";
+
+const Developer = lazy(() => import("./pages/Developer"));
+const Enquire = lazy(() => import("./pages/Enquire"));
+const TheCity = lazy(() => import("./pages/TheCity"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const PaymentPlan = lazy(() => import("./pages/PaymentPlan"));
+const Location = lazy(() => import("./pages/Location"));
 
 export default function App() {
   const [location] = useLocation();
@@ -18,19 +20,47 @@ export default function App() {
   let page;
 
   if (normalizedPath === "/developer") {
-    page = <Developer />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <Developer />
+      </Suspense>
+    );
   } else if (normalizedPath === "/payment-plan") {
-    page = <PaymentPlan />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <PaymentPlan />
+      </Suspense>
+    );
   } else if (normalizedPath === "/location") {
-    page = <Location />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <Location />
+      </Suspense>
+    );
   } else if (normalizedPath === "/the-city") {
-    page = <TheCity />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <TheCity />
+      </Suspense>
+    );
   } else if (normalizedPath === "/enquire") {
-    page = <Enquire />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <Enquire />
+      </Suspense>
+    );
   } else if (normalizedPath === "/faq") {
-    page = <FAQ />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <FAQ />
+      </Suspense>
+    );
   } else if (normalizedPath === "/projects") {
-    page = <Developer />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <Developer />
+      </Suspense>
+    );
   } else {
     page = <Home />;
   }

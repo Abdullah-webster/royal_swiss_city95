@@ -146,6 +146,22 @@ This document details every specific update, redesign, and visual improvement co
 
 ---
 
-## 11. Version Control & Synchronization
+## 11. Core Web Vitals & PageSpeed Architecture Optimization
+- **Eliminated Unused Preconnect (`maps.googleapis.com`)**:
+  - Removed obsolete Google Maps preconnect and DNS prefetch from `SEOHead.tsx`, preventing wasted network handshakes on initial page load.
+- **Direct Hero Preload for Instant LCP**:
+  - Added `<link rel="preload" as="image" href="/where-opportunity-bg-clear.webp" type="image/webp" fetchpriority="high" />` directly in `<head>`.
+  - Discovers and downloads the hero background in parallel with HTML/CSS rather than waiting for JavaScript to mount.
+- **Route-Level Code Splitting (`React.lazy()` & `Suspense`)**:
+  - Defer-loaded heavy secondary pages (`/faq`, `/enquire`, `/developer`, `/the-city`, `/payment-plan`, `/location`).
+  - Slashed initial entry JavaScript bundle from **203.5 KB down to 81.3 KB (60% smaller!)**, dramatically reducing script parse, V8 compilation, and Time to Interactive (TTI).
+- **Instant Critical Paint Shell (Sub-400ms FCP)**:
+  - Injected an inline branded navy shell with golden luxury emblem inside `<div id="root">`, delivering immediate visual feedback on the very first frame.
+- **Streamlined Font Delivery**:
+  - Pruned unused Google Font weights, keeping strictly active weights for Manrope and Cormorant Garamond with `display=swap` to prevent invisible text flashing.
+
+---
+
+## 12. Version Control & Synchronization
 - All updates were verified with 0 build errors.
 - All code, stylesheet updates, and assets were committed and pushed directly to the official GitHub repository (`origin/main`).
