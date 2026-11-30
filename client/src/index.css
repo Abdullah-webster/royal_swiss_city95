@@ -7447,10 +7447,10 @@ p,
     background: #dcd3c5;
 }
 
-/* Section 3: Dual Compact Collapsed Accordions (Like Payment Plan) */
+/* Section 3: Highway Corridors Accordion */
 .location-accordions-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 12px;
 }
 
@@ -7626,9 +7626,6 @@ p,
    Mobile Layout — Location Page (< 768px)
    ========================================================================== */
 @media (max-width: 768px) {
-    .location-page {
-        padding-bottom: 54px !important;
-    }
 
     .location-ultra-hero {
         padding: 16px 14px 12px 14px !important;

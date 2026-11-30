@@ -87,6 +87,12 @@ This document details every specific update, redesign, and visual improvement co
     6. **Mall Road & Civil Lines**: 28.0 km (approx. 25 minutes)
     7. **Allama Iqbal International Airport**: 30.0 km (approx. 28 minutes)
 - **Compact One-Pager**: Designed as a single, easily digestible page that provides instant answers without unnecessary scrolling.
+- **Removed Unwanted Interactive Elements & Overlapping Content**:
+  - **Removed Google Maps Button & View**: Stripped out the "Google Map" toggle button and embedded map iframe, keeping exclusively the animated master plan route graphic (`Map_thecity.gif`).
+  - **Removed Guided Site Tour Button & Modal**: Removed the "Book Guided Site Tour" button, pop-up booking modal, and form submission logic.
+  - **Removed Sticky Bottom Mobile Bar**: Completely removed the sticky 3-button bar (`Call`, `WhatsApp`, `Book Tour`) anchored at the bottom of the screen on mobile devices.
+  - **Removed Amenities Ribbon**: Completely stripped out the boulevard, street widths, and electrification specs from the Location page to eliminate clutter and keep the page strictly focused on transit times and access routes.
+  - **Removed Location & Site Visit FAQs**: Completely removed the FAQs section and accordion from the Location page.
 
 ---
 
