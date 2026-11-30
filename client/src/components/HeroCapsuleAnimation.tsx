@@ -319,7 +319,7 @@ export function HeroCapsuleAnimation() {
                 A PROJECT BY
               </span>
               <img
-                src="/HRL LOGO.jpeg"
+                src="/HRL LOGO.webp"
                 alt="Habib Rafiq Construction Pvt Ltd (HRL)"
                 style={{
                   height: "clamp(16px, 2vw, 22px)",
@@ -341,7 +341,7 @@ export function HeroCapsuleAnimation() {
                 &
               </span>
               <img
-                src="/rks logo.png"
+                src="/rks logo.webp"
                 alt="RKS"
                 style={{
                   height: "clamp(16px, 2vw, 22px)",

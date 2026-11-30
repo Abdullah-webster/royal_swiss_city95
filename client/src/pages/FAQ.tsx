@@ -29,7 +29,7 @@ import { animateFooter } from "@/utils/sectionAnimations";
 const img = { 
   logo: "/logo.webp?v=2", 
   hero: "/desktop_city_aerial.webp",
-  heroMobile: "/mobile_city_aerial.jpg"
+  heroMobile: "/mobile_city_aerial.webp"
 };
 
 const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
@@ -1081,7 +1081,7 @@ export default function FAQ() {
       <footer 
         className="walk-footer reveal-section" 
         style={{ 
-          backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.jpeg')" : "url('/footer_bg_mobile.jpeg')", 
+          backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.webp')" : "url('/footer_bg_mobile.webp')", 
           backgroundSize: "cover", 
           backgroundPosition: "center", 
           backgroundRepeat: "no-repeat" 

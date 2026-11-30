@@ -39,7 +39,7 @@ const projectsByCategory = {
     { name: "Multan International Airport", location: "Multan, Pakistan", description: "Complete MEP services including external and internal electrification systems, fire-alarm and fire-fighting systems, HVAC system, scanning and security systems, elevators and escalators, 2,000 kVA standby generator system, and passenger boarding and docking systems.", image: "/multan-international-airport-card.webp", category: "aviation" },
   ],
   industrial: [
-    { name: "Fatima Fertilizer Complex", location: "Sadiqabad, Pakistan", description: "Major industrial EPC project executing heavy civil foundations, chemical processing structures, sub-stations, and high-capacity industrial utility infrastructure.", image: "/infrastructure.jpg", category: "industrial" },
+    { name: "Fatima Fertilizer Complex", location: "Sadiqabad, Pakistan", description: "Major industrial EPC project executing heavy civil foundations, chemical processing structures, sub-stations, and high-capacity industrial utility infrastructure.", image: "/infrastructure.webp", category: "industrial" },
     { name: "Balloki 1223 MW Combined Cycle Power Plant", location: "Balloki, Punjab", description: "Turnkey EPC civil works and balance of plant for one of Pakistan's largest high-efficiency RLNG-based combined cycle gas turbine power generation plants.", image: "/green-energy.webp", category: "industrial" },
     { name: "Pak-Arab Refinery (PARCO) Pumping Stations", location: "Pakistan", description: "Industrial civil, electrical and mechanical installations across national strategic petrochemical pipeline networks.", image: "/convention-centre-islamabad.webp", category: "industrial" },
   ],
@@ -48,7 +48,7 @@ const projectsByCategory = {
 const sectors = [
   { name: "INFRASTRUCTURE", image: "/bahria-heights.webp", category: "infrastructure" },
   { name: "BUILDINGS", image: "/grand-jamia-mosque-bahria-town-lahore.webp", category: "buildings" },
-  { name: "INDUSTRIAL", image: "/infrastructure.jpg", category: "industrial" },
+  { name: "INDUSTRIAL", image: "/infrastructure.webp", category: "industrial" },
   { name: "AVIATION", image: "/multan-international-airport-card.webp", category: "aviation" },
   { name: "POWER & ENERGY", image: "/green-energy.webp", category: "industrial" },
   { name: "OIL & GAS", image: "/convention-centre-islamabad.webp", category: "industrial" },

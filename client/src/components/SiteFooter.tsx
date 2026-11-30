@@ -50,7 +50,7 @@ export function SiteFooter() {
     <footer
       className="walk-footer reveal-section"
       style={{
-        backgroundImage: "url('/footer_bg_desktop.jpeg')",
+        backgroundImage: "url('/footer_bg_desktop.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

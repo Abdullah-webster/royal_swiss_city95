@@ -4,8 +4,8 @@ import { ChevronRight } from "lucide-react";
 
 const projects = [
   { eyebrow: "INFRASTRUCTURE", title: "Lahore Ring Road", body: "Major infrastructure development project spanning multiple phases with integrated utilities and modern design.", image: "/lahore-ring-road-package-3-wide.webp" },
-  { eyebrow: "BUILDINGS", title: "High-Rise Development", body: "State-of-the-art commercial and residential towers with world-class amenities and sustainable design.", image: "/hrl-highrise.jpg" },
-  { eyebrow: "HOUSING", title: "Master Planned Community", body: "Comprehensive residential development with complete infrastructure, utilities, and community facilities.", image: "/infrastructure.jpg" },
+  { eyebrow: "BUILDINGS", title: "High-Rise Development", body: "State-of-the-art commercial and residential towers with world-class amenities and sustainable design.", image: "/hrl-highrise.webp" },
+  { eyebrow: "HOUSING", title: "Master Planned Community", body: "Comprehensive residential development with complete infrastructure, utilities, and community facilities.", image: "/infrastructure.webp" },
 ];
 
 export function ProjectsCarousel({ isMobileView }: { isMobileView: boolean }) {

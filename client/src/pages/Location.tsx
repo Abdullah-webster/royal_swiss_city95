@@ -100,7 +100,7 @@ export default function Location() {
           <div className="location-map-viewport">
             <div className="masterplan-wrapper">
               <img
-                src={isMobile ? "/Map_thecity-mobile.gif" : "/Map_thecity.webp"}
+                src={isMobile ? "/Map_thecity-mobile.webp" : "/Map_thecity.webp"}
                 alt="Royal Swiss City Master Plan & Access Routes Animation"
                 className="masterplan-img"
                 loading="lazy"

@@ -7,7 +7,7 @@ import { animateLegacySection, animateFooter } from "@/utils/sectionAnimations";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
 
-const img = { logo: "/logo.webp?v=2", hero: "/city-aerial.jpg", city: "/city-aerial.jpg", developer: "/hrl-highrise.webp", green: "/green-energy.webp", chairman: "/chairman.webp", ceo: "/ceo.webp", partnership: "/hand_shaking.jpg", residences: "/hrl-roads.jpg", aerial: "/city-aerial.jpg" };
+const img = { logo: "/logo.webp?v=2", hero: "/city-aerial.webp", city: "/city-aerial.webp", developer: "/hrl-highrise.webp", green: "/green-energy.webp", chairman: "/chairman.webp", ceo: "/ceo.webp", partnership: "/hand_shaking.webp", residences: "/hrl-roads.webp", aerial: "/city-aerial.webp" };
 
 // SEO Keywords for on-page content
 const SEO_KEYWORDS = {
@@ -83,7 +83,7 @@ const dealersData = [
     type: "Authorized Sales Partner",
     location: "Lahore, Pakistan",
     description: "Leading digital real estate network and authorized sales partner offering innovative marketing, transparent property advisory, and high-yield investment options at Royal Swiss City.",
-    logo: "/WALL.PK.jpg?v=5"
+    logo: "/WALL.PK.webp?v=6"
   },
   {
     name: "REHMAN PROPERTIES & MARKETING",
@@ -93,7 +93,7 @@ const dealersData = [
     type: "Authorized Sales Partner",
     location: "Lahore, Pakistan",
     description: "Trusted real estate and marketing experts delivering bespoke property guidance, reliable plot bookings, and strategic investor support across Royal Swiss City.",
-    logo: "/REHMAN PROPERTIES & MARKETING.jpg?v=5"
+    logo: "/REHMAN PROPERTIES & MARKETING.webp?v=6"
   },
   {
     name: "BURHAN REAL ESTATE",
@@ -103,7 +103,7 @@ const dealersData = [
     type: "Authorized Sales Partner",
     location: "Lahore, Pakistan",
     description: "Distinguished property consultants committed to excellence, assisting clients and investors with premier residential plots at Royal Swiss City.",
-    logo: "/BURHAN REAL ESTATE.jpg?v=5"
+    logo: "/BURHAN REAL ESTATE.webp?v=6"
   },
   {
     name: "NATIONAL MARKETING REAL ESTATE & BUILDERS",
@@ -113,7 +113,7 @@ const dealersData = [
     type: "Authorized Sales Partner",
     location: "Lahore, Pakistan",
     description: "Authorized sales and marketing partner for Royal Swiss City, providing specialized real estate consultation, investment portfolio management, and premier residential and commercial opportunities.",
-    logo: "/NATIONAL MARKETING REAL ESTATE & BUILDERS.jpg?v=5"
+    logo: "/NATIONAL MARKETING REAL ESTATE & BUILDERS.webp?v=6"
   },
   {
     name: "PROPT.COM",
@@ -123,7 +123,7 @@ const dealersData = [
     type: "Authorized Sales Partner",
     location: "Lahore, Pakistan",
     description: "Premier real estate portal and authorized marketing partner connecting visionary buyers and institutional investors with exclusive opportunities at Royal Swiss City.",
-    logo: "/propt-com.jpg?v=1"
+    logo: "/propt-com.webp?v=2"
   },
   {
     name: "AZAN MARKETING & BUILDERS",
@@ -133,7 +133,7 @@ const dealersData = [
     type: "Authorized Sales Partner",
     location: "Lahore, Pakistan",
     description: "Dynamic property consultancy and development advisory delivering trusted real estate brokerage, transparent plot reservations, and tailored client solutions for Royal Swiss City.",
-    logo: "/azan-marketing-builders.jpg?v=1"
+    logo: "/azan-marketing-builders.webp?v=2"
   }
 ];
 
@@ -464,7 +464,7 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <footer className="walk-footer reveal-section" style={{ backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.jpeg')" : "url('/footer_bg_mobile.jpeg')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
+    <footer className="walk-footer reveal-section" style={{ backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.webp')" : "url('/footer_bg_mobile.webp')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
       <div className="footer-accordions">
         <div className="footer-accordion-col">
           {footerLinks.filter((_, i) => i % 2 === 0).map(item => {

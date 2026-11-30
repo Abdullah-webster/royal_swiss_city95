@@ -130,6 +130,22 @@ This document details every specific update, redesign, and visual improvement co
 
 ---
 
-## 10. Version Control & Synchronization
+## 10. Complete WebP Migration & Deep Media Compression
+- **Universal WebP Conversion**:
+  - Converted **28** remaining JPG, JPEG, and PNG images across the site into modern `.webp` format.
+  - Slashed the animated Master Plan Map (`Map_thecity.webp`) further down to **694.3 KB** (re-encoded at 1280w, down from original 3.86 MB GIF, an **82% reduction**).
+  - Converted and compressed the Mobile Access Map (`Map_thecity-mobile.webp`) to **107.7 KB** (down from original 3.0 MB GIF, a **96.4% reduction**).
+  - Converted corporate logos: `HRL LOGO.webp` (**8.1 KB**) and `rks logo.webp` (**23.8 KB**).
+  - Converted footer background graphics: `footer_bg_desktop.webp` (**23.0 KB**) and `footer_bg_mobile.webp` (**27.4 KB**).
+  - Converted all authorized sales partner dealer logos (`WALL.PK.webp`, `BURHAN REAL ESTATE.webp`, `REHMAN PROPERTIES & MARKETING.webp`, `NATIONAL MARKETING REAL ESTATE & BUILDERS.webp`, `propt-com.webp`, `azan-marketing-builders.webp`) into lightweight WebP format.
+  - Converted all gallery, aerial, and infrastructure hero images (`city-aerial.webp`, `mobile_city_aerial.webp`, `infrastructure.webp`, `hand_shaking.webp`, `where-opportunity-meets-better-life.webp`).
+- **Deep Rescaling & Optimization Across 66 Existing WebP Images**:
+  - Rescaled oversized 1920w desktop assets to an optimized 1440w and mobile assets to 900w with effort 5-6 compression, saving an extra **1.08 MB** across portfolio cards and city showcases.
+- **Frontend Codebase Modernization**:
+  - Updated all component and page image references (`HeroCapsuleAnimation.tsx`, `ProjectsCarousel.tsx`, `SiteFooter.tsx`, `Developer.tsx`, `Enquire.tsx`, `FAQ.tsx`, `Home.tsx`, `Location.tsx`, `TheCity.tsx`) to directly load `.webp` assets.
+
+---
+
+## 11. Version Control & Synchronization
 - All updates were verified with 0 build errors.
 - All code, stylesheet updates, and assets were committed and pushed directly to the official GitHub repository (`origin/main`).

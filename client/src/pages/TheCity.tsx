@@ -194,7 +194,7 @@ export default function TheCity() {
       <section style={{ display: "flex", alignItems: "flex-end", justifyContent: "flex-end", overflow: "hidden", position: "relative", height: isMobile ? "80vh" : "70vh", width: "100vw", marginLeft: "calc(-50vw + 50%)" }}>
         {/* Right Side - GIF (Background) */}
         <div style={{ position: "absolute", inset: 0, width: "100%", height: "100%", zIndex: 1 }}>
-          <img src={isMobile ? "/Map_thecity-mobile.gif" : "/Map_thecity.webp"} alt="Royal Swiss City Location Map" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: isMobile ? "center top" : "left top" }} loading="lazy" />
+          <img src={isMobile ? "/Map_thecity-mobile.webp" : "/Map_thecity.webp"} alt="Royal Swiss City Location Map" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: isMobile ? "center top" : "left top" }} loading="lazy" />
         </div>
 
         {/* Left Side - Midnight Blue Background with Text */}
@@ -274,7 +274,7 @@ export default function TheCity() {
       </section>
 
       {/* FOOTER */}
-      <footer className="walk-footer reveal-section" style={{ backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.jpeg')" : "url('/footer_bg_mobile.jpeg')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
+      <footer className="walk-footer reveal-section" style={{ backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.webp')" : "url('/footer_bg_mobile.webp')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
         <div className="footer-accordions">
           <div className="footer-accordion-col">
             {footerLinks.filter((_, i) => i % 2 === 0).map(item => {
