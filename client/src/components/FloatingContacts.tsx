@@ -1,8 +1,60 @@
 import { Phone, Mail } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
 
 export default function FloatingContacts() {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isHidden, setIsHidden] = useState(true);
+  const [location] = useLocation();
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const checkVisibility = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const heroEl = document.querySelector(
+          '.hero-capsule-stage, .walk-hero, .location-ultra-hero, .plan-ultra-hero, [data-hero-section="true"]'
+        );
+        let isOnHero = false;
+        if (heroEl) {
+          const isSticky = window.getComputedStyle(heroEl).position === "sticky";
+          if (isSticky && heroEl.nextElementSibling) {
+            isOnHero = heroEl.nextElementSibling.getBoundingClientRect().top > window.innerHeight * 0.45;
+          } else {
+            isOnHero = heroEl.getBoundingClientRect().bottom > Math.max(window.innerHeight * 0.45, 300);
+          }
+        }
+
+        const bottomBar =
+          document.querySelector(".footer-bottom-bar") ||
+          document.querySelector(".walk-footer");
+        let isOverFooterBar = false;
+        if (bottomBar) {
+          const rect = bottomBar.getBoundingClientRect();
+          isOverFooterBar = rect.top < window.innerHeight - 12 && rect.bottom > 0;
+        }
+
+        const shouldHide = isOnHero || isOverFooterBar;
+        setIsHidden(shouldHide);
+        if (shouldHide) {
+          setIsExpanded(false);
+        }
+      });
+    };
+
+    checkVisibility();
+    const timer = window.setTimeout(checkVisibility, 300);
+    window.addEventListener("scroll", checkVisibility, { passive: true });
+    window.addEventListener("resize", checkVisibility, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", checkVisibility);
+      window.removeEventListener("resize", checkVisibility);
+    };
+  }, [location]);
 
   const contacts = [
     {
@@ -10,8 +62,7 @@ export default function FloatingContacts() {
       icon: Phone,
       label: "Call",
       href: "tel:+9242111777588",
-      bgColor: "bg-blue-600",
-      hoverColor: "hover:bg-blue-700",
+      bgColor: "#1d4ed8",
       external: false,
     },
     {
@@ -19,14 +70,21 @@ export default function FloatingContacts() {
       icon: Mail,
       label: "Email",
       href: "mailto:info@royalswisscity.com",
-      bgColor: "bg-red-600",
-      hoverColor: "hover:bg-red-700",
+      bgColor: "#dc2626",
       external: false,
     },
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <div
+      className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 transition-all duration-300"
+      style={{
+        opacity: isHidden ? 0 : 1,
+        pointerEvents: isHidden ? "none" : "auto",
+        transform: isHidden ? "translateY(12px) scale(0.9)" : "translateY(0) scale(1)",
+      }}
+      aria-hidden={isHidden}
+    >
       {/* Contact Buttons */}
       {isExpanded &&
         contacts.map((contact, index) => (
@@ -35,8 +93,9 @@ export default function FloatingContacts() {
             href={contact.href}
             target={contact.external ? "_blank" : undefined}
             rel={contact.external ? "noopener noreferrer" : undefined}
-            className={`flex items-center justify-center w-12 h-12 ${contact.bgColor} ${contact.hoverColor} text-white rounded-full shadow-xl transition-all duration-300 hover:scale-110`}
+            className="flex items-center justify-center w-12 h-12 text-white rounded-full shadow-xl transition-all duration-300 hover:scale-110"
             style={{
+              backgroundColor: contact.bgColor,
               animationDelay: `${index * 50}ms`,
             }}
             aria-label={contact.label}
@@ -48,11 +107,20 @@ export default function FloatingContacts() {
 
       {/* Main Toggle Button */}
       <button
+        type="button"
         onClick={() => setIsExpanded(!isExpanded)}
-        className={`flex items-center justify-center w-14 h-14 ${
-          isExpanded ? "bg-gray-700" : "bg-amber-600"
-        } hover:${isExpanded ? "bg-gray-800" : "bg-amber-700"} text-white rounded-full shadow-lg transition-all duration-300 hover:shadow-xl`}
+        className="flex items-center justify-center w-14 h-14 rounded-full transition-all duration-300 hover:scale-105"
+        style={{
+          backgroundColor: "transparent",
+          backdropFilter: "blur(8px)",
+          WebkitBackdropFilter: "blur(8px)",
+          color: "#b2996a",
+          border: "1.5px solid rgba(178, 153, 106, 0.65)",
+          boxShadow: "0 4px 16px rgba(0, 0, 0, 0.08)",
+        }}
         title="Contact Options"
+        aria-label="Contact Options"
+        tabIndex={isHidden ? -1 : 0}
       >
         <svg
           className={`w-6 h-6 transition-transform duration-300 ${

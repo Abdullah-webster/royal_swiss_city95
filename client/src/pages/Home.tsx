@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, ChevronRight, Menu, X, ArrowDown, Instagram, Facebook, Youtube, Leaf, Droplets, Recycle, Users } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X, ArrowDown, Leaf, Droplets, Recycle, Users } from "lucide-react";
 import { HeroCapsuleAnimation } from "@/components/HeroCapsuleAnimation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { animateLegacySection, animateFooter } from "@/utils/sectionAnimations";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
 
-const img = { logo: "/logo.webp?v=2", hero: "/city-aerial.webp", city: "/city-aerial.webp", developer: "/hrl-highrise.webp", green: "/green-energy.webp", chairman: "/chairman.webp", ceo: "/ceo.webp", partnership: "/hand_shaking.webp", residences: "/hrl-roads.webp", aerial: "/city-aerial.webp" };
+const img = { logo: "/logo.webp?v=2", hero: "/city-aerial.webp", city: "/city-aerial.webp", developer: "/hrl-highrise.webp", green: "/green-energy.webp", chairman: "/chairman.webp", ceo: "/ceo.webp", partnership: "/hand_shaking.webp", aerial: "/city-aerial.webp" };
 
 // SEO Keywords for on-page content
 const SEO_KEYWORDS = {
@@ -18,17 +19,8 @@ const SEO_KEYWORDS = {
   quinary: "luxury housing lahore",
   senary: "HABIB RAFIQ CONSTRUCTION PVT LTD royal swiss city"
 };
-const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-const footerLinks = ["Payment Plan", "Location", "The City", "Developer", "FAQ", "Enquire"];
-const footerDescriptions = {
-  "Payment Plan": "Official 2026 payment plans and 4-year monthly installment schedules for 3.5 Marla and 5 Marla residential plots.",
-  "Location": "Prime location on Lahore's Ravi Riverfront with direct connectivity to Lahore Ring Road, M-2 Motorway, and Allama Iqbal International Airport.",
-  "The City": "Discover sustainable riverfront urban living at Royal Swiss City featuring solar infrastructure and world-class amenities.",
-  "Developer": "Royal Swiss City is engineered and built by HABIB RAFIQ CONSTRUCTION PVT LTD with over 60 years of infrastructure leadership.",
-  "FAQ": "Frequently asked questions regarding booking process, possession schedules, legal approvals, and HABIB RAFIQ CONSTRUCTION PVT LTD development.",
-  "Enquire": "Connect directly with our sales team at our Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan."
-};
+const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
+const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
 const communityCards = [
   { eyebrow: "BUILDINGS", title: "Convention Center Islamabad", body: "An EPC contract completed in record 11 months with 2,000 seats capacity and 18,000 m² area featuring advanced audio-visual facilities.", image: "/convention-centre-islamabad.webp" },
   { eyebrow: "BUILDINGS", title: "Bahria Icon Tower", body: "A 60-storey mixed-use development in Karachi with 30 residential floors and titanium glass façade.", image: "/bahria-icon-tower-karachi.webp" },
@@ -80,9 +72,9 @@ const dealersData = [
     shortName: "Wall.pk",
     phone: "03041111096",
     displayPhone: "0304 1111096",
-    type: "Authorized Sales Partner",
+    type: "Business Sales Associate",
     location: "Lahore, Pakistan",
-    description: "Leading digital real estate network and authorized sales partner offering innovative marketing, transparent property advisory, and high-yield investment options at Royal Swiss City.",
+    description: "Leading digital real estate network and Business Sales Associate offering innovative marketing, transparent property advisory, and high-yield investment options at Royal Swiss City.",
     logo: "/WALL.PK.webp?v=6"
   },
   {
@@ -90,7 +82,7 @@ const dealersData = [
     shortName: "Rehman Properties",
     phone: "03209432689",
     displayPhone: "0320 9432689",
-    type: "Authorized Sales Partner",
+    type: "Business Sales Associate",
     location: "Lahore, Pakistan",
     description: "Trusted real estate and marketing experts delivering bespoke property guidance, reliable plot bookings, and strategic investor support across Royal Swiss City.",
     logo: "/REHMAN PROPERTIES & MARKETING.webp?v=6"
@@ -100,7 +92,7 @@ const dealersData = [
     shortName: "Burhan Estate",
     phone: "03218857005",
     displayPhone: "0321 8857005",
-    type: "Authorized Sales Partner",
+    type: "Business Sales Associate",
     location: "Lahore, Pakistan",
     description: "Distinguished property consultants committed to excellence, assisting clients and investors with premier residential plots at Royal Swiss City.",
     logo: "/BURHAN REAL ESTATE.webp?v=6"
@@ -110,9 +102,9 @@ const dealersData = [
     shortName: "National Marketing",
     phone: "03314006262",
     displayPhone: "0331 4006262",
-    type: "Authorized Sales Partner",
+    type: "Business Sales Associate",
     location: "Lahore, Pakistan",
-    description: "Authorized sales and marketing partner for Royal Swiss City, providing specialized real estate consultation, investment portfolio management, and premier residential and commercial opportunities.",
+    description: "Business Sales Associate for Royal Swiss City, providing specialized real estate consultation, investment portfolio management, and premier residential and commercial opportunities.",
     logo: "/NATIONAL MARKETING REAL ESTATE & BUILDERS.webp?v=6"
   },
   {
@@ -120,9 +112,9 @@ const dealersData = [
     shortName: "PropT.Com",
     phone: "03228777722",
     displayPhone: "0322 8777722",
-    type: "Authorized Sales Partner",
+    type: "Business Sales Associate",
     location: "Lahore, Pakistan",
-    description: "Premier real estate portal and authorized marketing partner connecting visionary buyers and institutional investors with exclusive opportunities at Royal Swiss City.",
+    description: "Premier real estate portal and Business Sales Associate connecting visionary buyers and institutional investors with exclusive opportunities at Royal Swiss City.",
     logo: "/propt-com.webp?v=2"
   },
   {
@@ -130,15 +122,25 @@ const dealersData = [
     shortName: "Azan Marketing & Builders",
     phone: "03219447122",
     displayPhone: "0321 9447122",
-    type: "Authorized Sales Partner",
+    type: "Business Sales Associate",
     location: "Lahore, Pakistan",
     description: "Dynamic property consultancy and development advisory delivering trusted real estate brokerage, transparent plot reservations, and tailored client solutions for Royal Swiss City.",
     logo: "/azan-marketing-builders.webp?v=2"
+  },
+  {
+    name: "AB ESTATE",
+    shortName: "AB Estate",
+    phone: "03008493290",
+    displayPhone: "0300 8493290",
+    type: "Business Sales Associate",
+    location: "Lahore, Pakistan",
+    description: "Trusted real estate consultancy and Business Sales Associate for Royal Swiss City, offering expert property advisory, plot bookings, and client-focused investment guidance.",
+    logo: "/ab estate.webp?v=1"
   }
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false); const [scrolled, setScrolled] = useState(false); const [scrollY, setScrollY] = useState(0); const [openFooter, setOpenFooter] = useState<string | null>(null); const [selectedDealer, setSelectedDealer] = useState<any>(null); const [isMobile, setIsMobile] = useState(typeof window !== "undefined" && window.innerWidth <= 768);
+  const [menuOpen, setMenuOpen] = useState(false); const [scrolled, setScrolled] = useState(false); const [scrollY, setScrollY] = useState(0); const [selectedDealer, setSelectedDealer] = useState<any>(null); const [isMobile, setIsMobile] = useState(typeof window !== "undefined" && window.innerWidth <= 768);
 
   // SEO Head - Home Page
   const homePageStructuredData = SEO_CONFIG.schema.home;
@@ -161,7 +163,7 @@ export default function Home() {
       description={SEO_CONFIG.pages.home.description}
       keywords={SEO_CONFIG.pages.home.keywords}
       canonical={SEO_CONFIG.pages.home.canonical}
-      ogImage="https://royalswisscity.com/images/og-share.jpg"
+      ogImage="https://royalswisscity.com/city-aerial.webp"
       ogDescription={SEO_CONFIG.pages.home.description}
       language="en"
       structuredData={homePageStructuredData}
@@ -267,7 +269,7 @@ export default function Home() {
               <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
             <h4 style={{ fontSize: "14px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
-            <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
+            <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
           </div>
 
           {/* CEO Card Mobile */}
@@ -276,7 +278,7 @@ export default function Home() {
               <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City, Leading Premium Development" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
             <h4 style={{ fontSize: "14px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
-            <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
+            <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
           </div>
         </div>
       )}
@@ -370,7 +372,7 @@ export default function Home() {
 
     <section id="partner" className="partner-section reveal-section">
       <div className="partner-container">
-        <h2 className="partner-section-title">Our Partners</h2>
+        <h2 className="partner-section-title">Our Business Sales Associates</h2>
 
         <div className="partner-carousel-wrapper">
           <div className="partner-carousel-fade partner-carousel-fade-left" aria-hidden="true" />
@@ -457,94 +459,14 @@ export default function Home() {
         </div>
 
         <div className="partner-cta-wrap">
-          <span>Interested in joining our partner network? </span>
+          <span>Interested in joining as a Business Sales Associate? </span>
           <a href="/enquire" className="partner-apply-link">
-            Apply for Partnership →
+            Apply as Business Sales Associate →
           </a>
         </div>
       </div>
     </section>
-    <footer className="walk-footer reveal-section" style={{ backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.webp')" : "url('/footer_bg_mobile.webp')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
-      <div className="footer-accordions">
-        <div className="footer-accordion-col">
-          {footerLinks.filter((_, i) => i % 2 === 0).map(item => {
-            let learnMoreLink = "";
-            if (item === "The City") learnMoreLink = "/the-city";
-            else if (item === "Payment Plan") learnMoreLink = "/payment-plan";
-            else if (item === "Location") learnMoreLink = "/location";
-            else if (item === "Developer") learnMoreLink = "/developer";
-            else if (item === "FAQ") learnMoreLink = "/faq";
-            else if (item === "Enquire") learnMoreLink = "/enquire";
-
-            return (
-              <div className={openFooter === item ? "open" : ""} key={item}>
-                <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                  {item}
-                  <ChevronDown size={14} />
-                </button>
-                {openFooter === item && (
-                  <div>
-                    <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
-                    {learnMoreLink && (
-                      <a href={learnMoreLink}>
-                        LEARN MORE →
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <div className="footer-accordion-col">
-          {footerLinks.filter((_, i) => i % 2 === 1).map(item => {
-            let learnMoreLink = "";
-            if (item === "The City") learnMoreLink = "/the-city";
-            else if (item === "Payment Plan") learnMoreLink = "/payment-plan";
-            else if (item === "Location") learnMoreLink = "/location";
-            else if (item === "Developer") learnMoreLink = "/developer";
-            else if (item === "FAQ") learnMoreLink = "/faq";
-            else if (item === "Enquire") learnMoreLink = "/enquire";
-
-            return (
-              <div className={openFooter === item ? "open" : ""} key={item}>
-                <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                  {item}
-                  <ChevronDown size={14} />
-                </button>
-                {openFooter === item && (
-                  <div>
-                    <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
-                    {learnMoreLink && (
-                      <a href={learnMoreLink}>
-                        LEARN MORE →
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-      <nav aria-label="Footer Quick Links" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px 24px", padding: "20px 20px 8px 20px", borderTop: "1px solid rgba(178, 153, 106, 0.25)", maxWidth: "1000px", margin: "16px auto 0 auto" }}>
-        <a href="/" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Home</a>
-        <a href="/the-city" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>The City</a>
-        <a href="/payment-plan" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Payment Plan</a>
-        <a href="/location" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Location</a>
-        <a href="/developer" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Developer</a>
-        <a href="/enquire" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Enquire</a>
-        <a href="/faq" style={{ color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>FAQ</a>
-      </nav>
-      <div className="footer-socials"><a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a><a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a><a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a></div>
-      <div className="footer-contact">
-        <b>Where life happens.</b>
-        <span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD</span>
-        <span style={{ display: "block", marginTop: "4px", fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
-          Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan
-        </span>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
       <div className="mobile-menu__top">
@@ -563,7 +485,7 @@ export default function Home() {
           else if (item === "PAYMENT PLAN") href = "/payment-plan";
           else if (item === "LOCATION") href = "/location";
           else if (item === "DEVELOPER") href = "/developer";
-          else if (item === "ENQUIRE") href = "/enquire";
+          else if (item === "CONTACT US" || item === "ENQUIRE") href = "/enquire";
           else if (item === "FAQ") href = "/faq";
           else if (item === "PARTNERS/DEALERS" || item === "PARTNER" || item === "DEALER") href = "/#partner";
           

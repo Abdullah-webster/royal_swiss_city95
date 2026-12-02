@@ -15,14 +15,12 @@ import {
   MapPin, 
   Wallet, 
   TreePine, 
-  Globe, 
-  Instagram, 
-  Facebook, 
-  Youtube 
+  Globe 
 } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter, CORPORATE_OFFICE_ADDRESS } from "@/components/SiteFooter";
 import { SEO_CONFIG } from "@/config/seo";
 import { animateFooter } from "@/utils/sectionAnimations";
 
@@ -32,17 +30,8 @@ const img = {
   heroMobile: "/mobile_city_aerial.webp"
 };
 
-const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-const footerLinks = ["Payment Plan", "Location", "The City", "Developer", "FAQ", "Enquire"];
-const footerDescriptions = {
-  "Payment Plan": "Official 4-year monthly installment schedule for residential plots engineered by HABIB RAFIQ CONSTRUCTION PVT LTD",
-  "Location": "Prime location on Ravi Riverfront, Lahore with direct connectivity to Lahore Ring Road, M-2 Motorway, and City Center.",
-  "The City": "Discover a considered way to experience the city at Royal Swiss City.",
-  "Developer": "Discover a considered way to experience developer at Royal Swiss City.",
-  "FAQ": "Discover a considered way to experience faq at Royal Swiss City.",
-  "Enquire": "Discover a considered way to experience enquire at Royal Swiss City."
-};
+const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
+const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
 
 function Logo() { 
   return <img className="brand-logo" src={img.logo} alt="Royal Swiss City - Luxury Gated Community" width={132} height={132} loading="eager" />;
@@ -238,7 +227,7 @@ const comprehensiveFAQs: FAQItem[] = [
       "Comprehensive planning, environmental, and infrastructure approvals in place.",
       "Backed by HABIB RAFIQ CONSTRUCTION PVT LTD's 60-year institutional compliance record with government regulatory bodies."
     ],
-    details: "All layout plans, zoning demarcations, and environmental impact assessments undergo rigorous multi-tier statutory vetting. Prospective buyers are welcome to review certified legal credentials at our corporate head office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan."
+    details: `All layout plans, zoning demarcations, and environmental impact assessments undergo rigorous multi-tier statutory vetting. Prospective buyers are welcome to review certified legal credentials at our corporate head office: ${CORPORATE_OFFICE_ADDRESS}.`
   },
   {
     id: "legal-2",
@@ -338,7 +327,6 @@ export default function FAQ() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openFooter, setOpenFooter] = useState<string | null>(null);
 
   // Scroll listener for hero progress & header transitions
   useEffect(() => {
@@ -410,7 +398,7 @@ export default function FAQ() {
         description={SEO_CONFIG.pages.faq.description}
         keywords={SEO_CONFIG.pages.faq.keywords}
         canonical="https://royalswisscity.com/faq"
-        ogImage="https://royalswisscity.com/images/og-share.jpg"
+        ogImage="https://royalswisscity.com/city-aerial.webp"
         structuredData={SEO_CONFIG.schema.faq}
       />
 
@@ -437,7 +425,7 @@ export default function FAQ() {
             else if (item === "PAYMENT PLAN") href = "/payment-plan";
             else if (item === "LOCATION") href = "/location";
             else if (item === "DEVELOPER") href = "/developer";
-            else if (item === "ENQUIRE") href = "/enquire";
+            else if (item === "CONTACT US" || item === "ENQUIRE") href = "/enquire";
             else if (item === "FAQ") href = "/faq";
             else if (item === "PARTNERS/DEALERS" || item === "PARTNER" || item === "DEALER") href = "/#partner";
 
@@ -448,6 +436,7 @@ export default function FAQ() {
 
       {/* HERO SECTION - MATCHING WEBSITE THEME */}
       <section 
+        data-hero-section="true"
         className="reveal-section"
         style={{
           position: "relative",
@@ -512,7 +501,8 @@ export default function FAQ() {
               maxWidth: "680px", 
               margin: "0 auto 36px", 
               fontFamily: "var(--serif)", 
-              fontWeight: 300 
+              fontWeight: 300,
+              textAlign: "center"
             }}
           >
             Everything you need to know about Royal Swiss City — from plot categories, flexible installment plans, and legal clearances to HABIB RAFIQ CONSTRUCTION PVT LTD’s 60-year development legacy.
@@ -606,32 +596,32 @@ export default function FAQ() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
             <Building2 size={22} color="#b2996a" />
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)" }}>60+ YEARS LEGACY</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</p>
+              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>60+ YEARS LEGACY</p>
+              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</p>
             </div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
             <ShieldCheck size={22} color="#b2996a" />
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)" }}>100% SECURE TITLE</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>Verified Legal Ownership</p>
+              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>100% SECURE TITLE</p>
+              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>Verified Legal Ownership</p>
             </div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
             <Wallet size={22} color="#b2996a" />
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)" }}>FLEXIBLE PLANS</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>3 to 5-Year Installments</p>
+              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>FLEXIBLE PLANS</p>
+              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>3 to 5-Year Installments</p>
             </div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
             <Globe size={22} color="#b2996a" />
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)" }}>OVERSEAS DESK</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>24/7 Remote Concierge</p>
+              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>OVERSEAS DESK</p>
+              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>24/7 Remote Concierge</p>
             </div>
           </div>
         </div>
@@ -754,7 +744,7 @@ export default function FAQ() {
             >
               <HelpCircle size={48} color="#b2996a" style={{ margin: "0 auto 16px" }} />
               <h3 style={{ fontFamily: "var(--serif)", fontSize: "22px", color: "#1a3a52", margin: "0 0 8px" }}>No Direct Matches Found</h3>
-              <p style={{ color: "#6c665e", fontSize: "14px", maxWidth: "460px", margin: "0 auto 24px" }}>
+              <p style={{ color: "#6c665e", fontSize: "14px", maxWidth: "460px", margin: "0 auto 24px", textAlign: "center" }}>
                 We couldn't find an answer matching your exact search term. Feel free to rephrase or reach out directly to our 24/7 property desk.
               </p>
               <a 
@@ -1078,89 +1068,7 @@ export default function FAQ() {
       </section>
 
       {/* FOOTER */}
-      <footer 
-        className="walk-footer reveal-section" 
-        style={{ 
-          backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.webp')" : "url('/footer_bg_mobile.webp')", 
-          backgroundSize: "cover", 
-          backgroundPosition: "center", 
-          backgroundRepeat: "no-repeat" 
-        }}
-      >
-        <div className="footer-accordions">
-          <div className="footer-accordion-col">
-            {footerLinks.filter((_, i) => i % 2 === 0).map((item) => {
-              let learnMoreLink = "";
-              if (item === "The City") learnMoreLink = "/the-city";
-              else if (item === "Payment Plan") learnMoreLink = "/payment-plan";
-              else if (item === "Location") learnMoreLink = "/location";
-              else if (item === "Developer") learnMoreLink = "/developer";
-              else if (item === "FAQ") learnMoreLink = "/faq";
-              else if (item === "Enquire") learnMoreLink = "/enquire";
-
-              return (
-                <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                    {item}
-                    <ChevronDown size={14} />
-                  </button>
-                  {openFooter === item && (
-                    <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
-                      {learnMoreLink && (
-                        <a href={learnMoreLink}>
-                          LEARN MORE →
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <div className="footer-accordion-col">
-            {footerLinks.filter((_, i) => i % 2 === 1).map((item) => {
-              let learnMoreLink = "";
-              if (item === "The City") learnMoreLink = "/the-city";
-              else if (item === "Payment Plan") learnMoreLink = "/payment-plan";
-              else if (item === "Location") learnMoreLink = "/location";
-              else if (item === "Developer") learnMoreLink = "/developer";
-              else if (item === "FAQ") learnMoreLink = "/faq";
-              else if (item === "Enquire") learnMoreLink = "/enquire";
-
-              return (
-                <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                    {item}
-                    <ChevronDown size={14} />
-                  </button>
-                  {openFooter === item && (
-                    <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
-                      {learnMoreLink && (
-                        <a href={learnMoreLink}>
-                          LEARN MORE →
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="footer-socials">
-          <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a>
-          <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a>
-          <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a>
-        </div>
-
-        <div className="footer-contact">
-          <b>Where life happens.</b>
-          <span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD · PRIVACY POLICY</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

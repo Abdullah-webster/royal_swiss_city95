@@ -121,12 +121,12 @@ This document details every specific update, redesign, and visual improvement co
 ## 9. Corporate Office Location Uniform Update
 - **Standardized Corporate Office Address**:
   - Replaced legacy Phase 5 references and unified the official Corporate Office address across the entire site:
-    **`C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan`**
+    **`C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Pakistan, 54800`**
   - **Enquire Page (`/enquire`)**: Updated the primary "Head Office & Advisory" corporate office card and the footer accordion description.
   - **Global Shared Footer (`SiteFooter.tsx`)**: Embedded the standardized office location in the "Enquire" accordion details and in the global copyright & address baseline across all site pages (`/the-city`, `/payment-plan`, `/location`, `/developer`, `/faq`).
   - **Homepage Footer (`Home.tsx`)**: Updated the "Enquire" accordion description and base footer contact information.
   - **FAQ Page (`/faq`)**: Updated verified legal review & head office inspection instructions.
-  - **SEO & Structured Data (`seo.ts`, `index.html`, `SEOHead.tsx`)**: Synchronized official Schema.org `PostalAddress` and OpenGraph business contact coordinates to DHA Phase-08 Commercial Broadway, Lahore (Postal Code: 54800 / 54940).
+  - **SEO & Structured Data (`seo.ts`, `index.html`, `SEOHead.tsx`)**: Synchronized official Schema.org `PostalAddress` and OpenGraph business contact coordinates to DHA Phase-08 Commercial Broadway, Lahore (Postal Code: 54800).
 
 ---
 

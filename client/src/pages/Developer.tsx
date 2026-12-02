@@ -97,7 +97,7 @@ export default function Developer() {
         description={SEO_CONFIG.pages.developer.description}
         keywords={SEO_CONFIG.pages.developer.keywords}
         canonical="https://royalswisscity.com/developer"
-        ogImage="https://royalswisscity.com/images/og-share.jpg"
+        ogImage="https://royalswisscity.com/city-aerial.webp"
         structuredData={SEO_CONFIG.schema.developer}
       />
 
@@ -126,7 +126,7 @@ export default function Developer() {
             <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
               Generations of Vision, Engineering & Trust
             </h2>
-            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0 }}>
+            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0, textAlign: "center" }}>
               Over six decades of civil infrastructure leadership steering Pakistan's premier national urban developments.
             </p>
           </div>
@@ -203,7 +203,7 @@ export default function Developer() {
                   <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
                 <h4 style={{ fontSize: "13.5px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
-                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
+                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
               </div>
 
               {/* CEO Card Mobile */}
@@ -212,7 +212,7 @@ export default function Developer() {
                   <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
                 <h4 style={{ fontSize: "13.5px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
-                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2 }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
+                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
               </div>
             </div>
           )}
@@ -231,7 +231,7 @@ export default function Developer() {
             <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
               Six Decades of National Engineering Milestones
             </h2>
-            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0 }}>
+            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0, textAlign: "center" }}>
               Chronicle of landmark achievements in motorways, international airports, commercial high-rises, and smart cities.
             </p>
           </div>
@@ -259,7 +259,7 @@ export default function Developer() {
             <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
               Landmarks That Shaped Pakistan
             </h2>
-            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0 }}>
+            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0, textAlign: "center" }}>
               Our multidisciplinary expertise enables us to deliver complex projects of national significance with engineering precision, durability, and sustainability.
             </p>
           </div>

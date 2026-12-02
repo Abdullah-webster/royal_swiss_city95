@@ -62,8 +62,8 @@ export default function Location() {
         description={SEO_CONFIG.pages.location.description}
         keywords={SEO_CONFIG.pages.location.keywords}
         canonical={SEO_CONFIG.pages.location.canonical}
-        ogImage="https://royalswisscity.com/images/og-share.jpg"
-        twitterImage="https://royalswisscity.com/images/og-share.jpg"
+        ogImage="https://royalswisscity.com/city-aerial.webp"
+        twitterImage="https://royalswisscity.com/city-aerial.webp"
         structuredData={SEO_CONFIG.schema.location}
         language="en"
       />

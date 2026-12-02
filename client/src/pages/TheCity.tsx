@@ -1,23 +1,16 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ChevronDown, Instagram, Facebook, Youtube } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { animateFooter } from "@/utils/sectionAnimations";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ProjectByBadge } from "@/components/ProjectByBadge";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
 
 const img = { logo: "/logo.webp?v=2" };
-const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-const footerLinks = ["Payment Plan", "Location", "The City", "Developer", "FAQ", "Enquire"];
-const footerDescriptions = {
-  "Payment Plan": "Official 4-year monthly installment schedule for residential plots engineered by HABIB RAFIQ CONSTRUCTION PVT LTD",
-  "Location": "Prime location on Ravi Riverfront, Lahore with direct connectivity to Lahore Ring Road, M-2 Motorway, and City Center.",
-  "The City": "Discover sustainable master-planned community living with solar power, green canals, and world-class amenities at Royal Swiss City.",
-  "Developer": "Built by HABIB RAFIQ CONSTRUCTION PVT LTD with over 60 years of national infrastructure leadership.",
-  "FAQ": "Frequently asked questions regarding plot bookings, balloting, installment plans, and project possession.",
-  "Enquire": "Contact our official sales and site visit advisory team at 042-111-777-588."
-};
+const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
+const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
 
 function Logo() { return <img className="brand-logo" src={img.logo} alt="Royal Swiss City" width={132} height={132} loading="lazy" /> }
 function Anchor({ item }: { item: string }) {
@@ -51,7 +44,6 @@ function Anchor({ item }: { item: string }) {
 export default function TheCity() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [openFooter, setOpenFooter] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(typeof window !== "undefined" && window.innerWidth <= 768);
   const [scrollY, setScrollY] = useState(0);
 
@@ -97,7 +89,7 @@ export default function TheCity() {
         description={SEO_CONFIG.pages.theCity.description}
         keywords={SEO_CONFIG.pages.theCity.keywords}
         canonical="https://royalswisscity.com/the-city"
-        ogImage="https://royalswisscity.com/images/og-share.jpg"
+        ogImage="https://royalswisscity.com/city-aerial.webp"
         structuredData={SEO_CONFIG.schema.theCity}
       />
 
@@ -108,14 +100,15 @@ export default function TheCity() {
       <SiteHeader scrolled={scrolled} />
 
       {/* CONTENT SECTIONS */}
-      <div style={{ width: "100vw", height: "100vh", marginLeft: "calc(-50vw + 50%)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative" }}>
+      <div data-hero-section="true" style={{ width: "100vw", height: "100vh", marginLeft: "calc(-50vw + 50%)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative" }}>
         <img src={isMobile ? "/the-city-1-mobile.webp" : "/the city 1.webp"} alt="The City: Lahore's Sustainable Riverfront Community" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 0))" }}></div>
-        <div style={{ position: "absolute", left: isMobile ? "50%" : "60px", transform: isMobile ? "translateX(-50%)" : "none", bottom: isMobile ? "40px" : "auto", top: isMobile ? "auto" : "36%", color: "white", zIndex: 10, textAlign: isMobile ? "center" : "left", width: isMobile ? "90%" : "auto" }}>
-          <span className="the-city-hero-kicker" style={{ fontSize: isMobile ? "1.05rem" : "1.25rem", fontWeight: isMobile ? 500 : 600, margin: "0 0 16px 0", letterSpacing: "0.14em", color: "#b2996a", display: "block", textTransform: "uppercase" }}>ROYAL SWISS CITY LAHORE</span>
-          <h1 className="the-city-hero-title" style={{ fontSize: isMobile ? "clamp(2.4rem, 6.5vw, 3.2rem)" : "clamp(3.6rem, 5vw, 4.8rem)", fontWeight: 700, margin: "0", letterSpacing: "-0.03em", lineHeight: 1.1 }}>
+        <div style={{ position: "absolute", inset: 0, background: isMobile ? "linear-gradient(to top, rgba(13, 27, 42, 0.88) 0%, rgba(13, 27, 42, 0.45) 55%, rgba(13, 27, 42, 0.15) 100%)" : "linear-gradient(to right, rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 0))" }}></div>
+        <div style={{ position: "absolute", left: isMobile ? "50%" : "60px", transform: isMobile ? "translateX(-50%)" : "none", bottom: isMobile ? "32px" : "auto", top: isMobile ? "auto" : "38%", color: "white", zIndex: 10, textAlign: isMobile ? "center" : "left", width: isMobile ? "92%" : "auto", maxWidth: isMobile ? "92vw" : "680px" }}>
+          <span className="the-city-hero-kicker" style={{ fontSize: isMobile ? "11px" : "13px", fontWeight: 600, margin: "0 0 10px 0", letterSpacing: "0.14em", color: "#b2996a", display: "block", textTransform: "uppercase" }}>ROYAL SWISS CITY LAHORE</span>
+          <h1 className="the-city-hero-title" style={{ fontSize: isMobile ? "clamp(22px, 5.6vw, 27px)" : "clamp(32px, 3vw, 44px)", fontWeight: 700, margin: "0", letterSpacing: "-0.03em", lineHeight: 1.15 }}>
             The City: Lahore's Sustainable<br /><span style={{ color: "#b2996a" }}>Riverfront Community</span>
           </h1>
+          <ProjectByBadge style={{ marginTop: isMobile ? "14px" : "18px" }} />
         </div>
         <div style={{ position: "absolute", right: "60px", top: "45%", transform: "translateY(-50%)", color: "white", zIndex: 10, textAlign: "right" }}>
         </div>
@@ -137,10 +130,10 @@ export default function TheCity() {
           <img src={isMobile ? "/the city 3_mobile.webp" : "/the city 3.webp"} alt="The City 3" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.95) 100%)" }}></div>
           <div style={{ position: "absolute", left: "40px", top: "40px", color: "white", zIndex: 10 }}>
-            <p style={{ fontSize: "2rem", fontWeight: 300, margin: "0", fontFamily: "var(--serif)", letterSpacing: "0.08em" }}>FOR A HEALTHIER<br />TOMORROW</p>
+            <p style={{ fontSize: "2rem", fontWeight: 300, margin: "0", fontFamily: "var(--serif)", letterSpacing: "0.08em", textAlign: "left" }}>FOR A HEALTHIER<br />TOMORROW</p>
           </div>
           <div style={{ position: "absolute", left: "40px", bottom: "40px", color: "white", zIndex: 10 }}>
-            <p style={{ fontSize: "1.2rem", fontWeight: 300, margin: "0", fontFamily: "var(--serif)", letterSpacing: "0.08em" }}>BREATHE<br /><span style={{ color: "#b2996a" }}>EXPLORE</span><br />BELONG</p>
+            <p style={{ fontSize: "1.2rem", fontWeight: 300, margin: "0", fontFamily: "var(--serif)", letterSpacing: "0.08em", textAlign: "left" }}>BREATHE<br /><span style={{ color: "#b2996a" }}>EXPLORE</span><br />BELONG</p>
           </div>
         </div>
       </div>
@@ -274,89 +267,7 @@ export default function TheCity() {
       </section>
 
       {/* FOOTER */}
-      <footer className="walk-footer reveal-section" style={{ backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.webp')" : "url('/footer_bg_mobile.webp')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
-        <div className="footer-accordions">
-          <div className="footer-accordion-col">
-            {footerLinks.filter((_, i) => i % 2 === 0).map(item => {
-              let learnMoreLink = "";
-              if (item === "The City") learnMoreLink = "/the-city";
-              else if (item === "Payment Plan") learnMoreLink = "/payment-plan";
-              else if (item === "Location") learnMoreLink = "/location";
-              else if (item === "Developer") learnMoreLink = "/developer";
-              else if (item === "FAQ") learnMoreLink = "/faq";
-              else if (item === "Enquire") learnMoreLink = "/enquire";
-
-              return (
-                <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                    {item}
-                    <ChevronDown size={14} />
-                  </button>
-                  {openFooter === item && (
-                    <div>
-                      <p style={{ whiteSpace: "pre-line" }}>
-                        {footerDescriptions[item as keyof typeof footerDescriptions]}
-                      </p>
-                      {learnMoreLink && (
-                        <a href={learnMoreLink}>
-                          LEARN MORE →
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <div className="footer-accordion-col">
-            {footerLinks.filter((_, i) => i % 2 === 1).map(item => {
-              let learnMoreLink = "";
-              if (item === "The City") learnMoreLink = "/the-city";
-              else if (item === "Payment Plan") learnMoreLink = "/payment-plan";
-              else if (item === "Location") learnMoreLink = "/location";
-              else if (item === "Developer") learnMoreLink = "/developer";
-              else if (item === "FAQ") learnMoreLink = "/faq";
-              else if (item === "Enquire") learnMoreLink = "/enquire";
-
-              return (
-                <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                    {item}
-                    <ChevronDown size={14} />
-                  </button>
-                  {openFooter === item && (
-                    <div>
-                      <p style={{ whiteSpace: "pre-line" }}>
-                        {footerDescriptions[item as keyof typeof footerDescriptions]}
-                      </p>
-                      {learnMoreLink && (
-                        <a href={learnMoreLink}>
-                          LEARN MORE →
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div className="footer-socials">
-          <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram">
-            <Instagram size={24} />
-          </a>
-          <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook">
-            <Facebook size={24} />
-          </a>
-          <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube">
-            <Youtube size={24} />
-          </a>
-        </div>
-        <div className="footer-contact">
-          <b>Where life happens.</b>
-          <span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD · PRIVACY POLICY</span>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* MOBILE MENU */}
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
@@ -376,7 +287,7 @@ export default function TheCity() {
             else if (item === "PAYMENT PLAN") href = "/payment-plan";
             else if (item === "LOCATION") href = "/location";
             else if (item === "DEVELOPER") href = "/developer";
-            else if (item === "ENQUIRE") href = "/enquire";
+            else if (item === "CONTACT US" || item === "ENQUIRE") href = "/enquire";
             else if (item === "FAQ") href = "/faq";
             else if (item === "PARTNERS/DEALERS" || item === "PARTNER" || item === "DEALER") href = "/#partner";
             

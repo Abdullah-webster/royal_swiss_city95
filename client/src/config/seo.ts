@@ -373,7 +373,7 @@ export const SEO_CONFIG = {
     facebook: {
       appId: "YOUR_FACEBOOK_APP_ID",
       pageUrl: "https://www.facebook.com/royalswisscitylhr",
-      image: "https://royalswisscity.com/og-image.jpg",
+      image: "https://royalswisscity.com/city-aerial.webp",
     },
     instagram: {
       handle: "@royalswisscity",
@@ -392,10 +392,10 @@ export const SEO_CONFIG = {
   // Open Graph Tags (for social sharing)
   openGraph: {
     type: "website",
-    image: "https://royalswisscity.com/og-image.jpg",
+    image: "https://royalswisscity.com/city-aerial.webp",
     imageWidth: 1200,
     imageHeight: 630,
-    imageType: "image/jpeg",
+    imageType: "image/webp",
   },
 
   // Twitter Card Tags
@@ -403,7 +403,7 @@ export const SEO_CONFIG = {
     card: "summary_large_image",
     site: "@royalswisscity",
     creator: "@habibrafiq",
-    image: "https://royalswisscity.com/twitter-image.jpg",
+    image: "https://royalswisscity.com/city-aerial.webp",
   },
 
   // Analytics & Verification

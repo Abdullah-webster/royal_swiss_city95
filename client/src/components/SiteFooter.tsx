@@ -1,152 +1,196 @@
-import { useState } from "react";
-import { ChevronDown, Instagram, Facebook, Youtube } from "lucide-react";
+import { Instagram, Facebook, Youtube, MapPin, Mail, Phone, Clock } from "lucide-react";
+
+export const CORPORATE_OFFICE_ADDRESS_LINES = [
+  "C, 213-C, Commercial Broadway,",
+  "Phase-08, DHA, Lahore, Pakistan, 54800",
+] as const;
+
+export const CORPORATE_OFFICE_ADDRESS = CORPORATE_OFFICE_ADDRESS_LINES.join(" ");
+
+function ExploreCityIcon() {
+  return (
+    <svg className="footer-explore-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3L15 6.5V18H9V6.5L12 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M4.5 18V10.5L9 8.5V18" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M15 10.5L19.5 12V18" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M2.5 20.5C6.5 18.8 11.5 19.2 15.5 20.3C17.8 20.9 20 20.6 21.5 19.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M12 8.5V13.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ExplorePaymentIcon() {
+  return (
+    <svg className="footer-explore-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3 9.5H21" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 14.5H11.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="16.5" cy="14.5" r="1.75" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+function ExploreLocationIcon() {
+  return (
+    <svg className="footer-explore-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 3.5V6M12 18V20.5M3.5 12H6M18 12H20.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M14.8 9.2L13.1 13.1L9.2 14.8L10.9 10.9L14.8 9.2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ExploreDeveloperIcon() {
+  return (
+    <svg className="footer-explore-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 19.5H20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M6.5 19.5V5.5L12 3.5L17.5 5.5V19.5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M12 3.5V19.5" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M6.5 9.5H17.5M6.5 14H17.5" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+const EXPLORE_LINKS = [
+  { label: "Developer", href: "/developer", Icon: ExploreDeveloperIcon },
+  { label: "The City", href: "/the-city", Icon: ExploreCityIcon },
+  { label: "Location", href: "/location", Icon: ExploreLocationIcon },
+  { label: "Payment Plan", href: "/payment-plan", Icon: ExplorePaymentIcon },
+] as const;
+
+const SOCIAL_LINKS = [
+  {
+    name: "Instagram",
+    href: "https://instagram.com/royalswisscity",
+    Icon: Instagram,
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/royalswisscitylhr",
+    Icon: Facebook,
+  },
+  {
+    name: "YouTube",
+    href: "https://youtube.com/@royalswisscity",
+    Icon: Youtube,
+  },
+] as const;
+
+export function FooterAddress() {
+  return (
+    <p className="footer-address">
+      <strong>Corporate Office:</strong> {CORPORATE_OFFICE_ADDRESS}
+    </p>
+  );
+}
+
+export function FooterSocials({ iconSize = 14 }: { iconSize?: number }) {
+  return (
+    <div className="footer-socials">
+      {SOCIAL_LINKS.map(({ name, href, Icon }) => (
+        <a
+          key={name}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={name}
+          aria-label={name}
+        >
+          <span className="footer-social-circle">
+            <Icon size={iconSize} />
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export function SiteFooter() {
-  const [openFooter, setOpenFooter] = useState<string | null>(null);
-
-  const footerAccordions = [
-    {
-      title: "The City",
-      desc: "Discover sustainable riverfront urban living at Royal Swiss City Lahore featuring solar infrastructure, 40-ft minimum roads, aquatic parks, and complete civic zoning.",
-      link: "/the-city",
-      cta: "EXPLORE THE CITY →",
-    },
-    {
-      title: "Payment Plan",
-      desc: "Official Royal Swiss City 4-year monthly installment schedules for 2026. Convenient booking from PKR 250,000 and monthly installments from PKR 25,000.",
-      link: "/payment-plan",
-      cta: "CHECK INSTALLMENT SCHEDULE →",
-    },
-    {
-      title: "Location",
-      desc: "Prime positioning on Lahore's Ravi Riverfront with direct interchange access to Lahore Ring Road, M-2 Motorway, and Allama Iqbal International Airport.",
-      link: "/location",
-      cta: "VIEW ACCESS MAP →",
-    },
-    {
-      title: "Developer",
-      desc: "Royal Swiss City is engineered and built by HABIB RAFIQ CONSTRUCTION PVT LTD, bringing over 60 years of national mega-project EPC leadership.",
-      link: "/developer",
-      cta: "DISCOVER HABIB RAFIQ CONSTRUCTION PVT LTD LEGACY →",
-    },
-    {
-      title: "FAQ",
-      desc: "Browse verified answers to buyer questions regarding NOC status, plot allotment processes, possession timelines, and HABIB RAFIQ CONSTRUCTION PVT LTD construction milestones.",
-      link: "/faq",
-      cta: "READ BUYER FAQ →",
-    },
-    {
-      title: "Enquire",
-      desc: "Connect directly with the official HABIB RAFIQ CONSTRUCTION PVT LTD sales desk for customized quotations, plot availability, site tour bookings, and dealership authorizations. Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan.",
-      link: "/enquire",
-      cta: "SUBMIT INQUIRY →",
-    },
-  ];
-
-  const col1 = footerAccordions.filter((_, i) => i % 2 === 0);
-  const col2 = footerAccordions.filter((_, i) => i % 2 === 1);
-
   return (
-    <footer
-      className="walk-footer reveal-section"
-      style={{
-        backgroundImage: "url('/footer_bg_desktop.webp')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
-      <div className="footer-accordions">
-        <div className="footer-accordion-col">
-          {col1.map((item) => (
-            <div className={openFooter === item.title ? "open" : ""} key={item.title}>
-              <button
-                type="button"
-                onClick={() => setOpenFooter(openFooter === item.title ? null : item.title)}
-                aria-expanded={openFooter === item.title}
-              >
-                {item.title}
-                <ChevronDown size={14} />
-              </button>
-              {openFooter === item.title && (
-                <div>
-                  <p style={{ whiteSpace: "pre-line" }}>{item.desc}</p>
-                  <a href={item.link}>
-                    {item.cta}
-                  </a>
-                </div>
-              )}
-            </div>
-          ))}
+    <footer className="walk-footer luxury-grid-footer reveal-section">
+      <div className="footer-grid">
+        {/* Column 1: Brand Overview */}
+        <div className="footer-col footer-col--brand">
+          <h3 className="footer-col-heading footer-col-heading--brand footer-col-heading--lined">
+            ROYAL SWISS CITY
+            <span className="footer-heading-dash" aria-hidden="true" />
+          </h3>
+          <p className="footer-brand-desc">
+            Pakistan&apos;s premier master-planned gated residential and commercial community on Lahore&apos;s Ravi Riverfront corridor, engineered by{" "}
+            <span className="nowrap-brand">HABIB RAFIQ CONSTRUCTION PVT LTD.</span>
+          </p>
+          <b className="footer-brand-tagline">Where life happens.</b>
         </div>
 
-        <div className="footer-accordion-col">
-          {col2.map((item) => (
-            <div className={openFooter === item.title ? "open" : ""} key={item.title}>
-              <button
-                type="button"
-                onClick={() => setOpenFooter(openFooter === item.title ? null : item.title)}
-                aria-expanded={openFooter === item.title}
-              >
-                {item.title}
-                <ChevronDown size={14} />
-              </button>
-              {openFooter === item.title && (
-                <div>
-                  <p style={{ whiteSpace: "pre-line" }}>{item.desc}</p>
-                  <a href={item.link}>
-                    {item.cta}
-                  </a>
-                </div>
-              )}
-            </div>
-          ))}
+        {/* Column 2: Explore */}
+        <div className="footer-col footer-col--explore">
+          <h3 className="footer-col-heading footer-col-heading--lined">
+            EXPLORE
+            <span className="footer-heading-dash" aria-hidden="true" />
+          </h3>
+          <ul className="footer-col-links">
+            {EXPLORE_LINKS.map(({ label, href, Icon }) => (
+              <li key={href}>
+                <a href={href}>
+                  <Icon />
+                  <span>{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Column 3: Contact */}
+        <div className="footer-col footer-col--contact">
+          <h3 className="footer-col-heading footer-col-heading--lined">
+            CONTACT
+            <span className="footer-heading-dash" aria-hidden="true" />
+          </h3>
+          <ul className="footer-contact-list">
+            <li>
+              <MapPin size={13} className="footer-contact-icon" />
+              <span>
+                {CORPORATE_OFFICE_ADDRESS_LINES[0]}
+                <br />
+                {CORPORATE_OFFICE_ADDRESS_LINES[1]}
+              </span>
+            </li>
+            <li>
+              <Mail size={13} className="footer-contact-icon" />
+              <a href="mailto:info@royalswisscity.com">info@royalswisscity.com</a>
+            </li>
+            <li>
+              <Phone size={13} className="footer-contact-icon" />
+              <a href="tel:+9242111777588">042 111 777 588</a>
+            </li>
+            <li>
+              <Clock size={13} className="footer-contact-icon" />
+              <span>Mon – Sat: 10:00 AM – 7:00 PM</span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      {/* Direct Site Links Row */}
-      <nav
-        aria-label="Footer Quick Links"
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          gap: "18px 28px",
-          padding: "24px 20px 10px 20px",
-          borderTop: "1px solid rgba(178, 153, 106, 0.25)",
-          maxWidth: "1100px",
-          margin: "0 auto",
-        }}
-      >
-        <a href="/" style={{ color: "#b2996a", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Home</a>
-        <a href="/the-city" style={{ color: "#b2996a", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>The City</a>
-        <a href="/payment-plan" style={{ color: "#b2996a", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Payment Plan</a>
-        <a href="/location" style={{ color: "#b2996a", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Location</a>
-        <a href="/developer" style={{ color: "#b2996a", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Developer</a>
-        <a href="/enquire" style={{ color: "#b2996a", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>Enquire</a>
-        <a href="/faq" style={{ color: "#b2996a", fontSize: "12px", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, textDecoration: "none" }}>FAQ</a>
-      </nav>
-
-      <div className="footer-socials">
-        <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
-          <Instagram size={22} />
-        </a>
-        <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
-          <Facebook size={22} />
-        </a>
-        <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
-          <Youtube size={22} />
-        </a>
-      </div>
-
-      <div className="footer-contact">
-        <b>Where life happens.</b>
-        <span>
-          © 2026 ROYAL SWISS CITY LAHORE · DEVELOPED BY HABIB RAFIQ CONSTRUCTION PVT LTD · ALL RIGHTS RESERVED
+      {/* Bottom Bar: Copyright, Small Logo & Socials on the Same Level */}
+      <div className="footer-bottom-bar">
+        <span className="footer-copyright">
+          © 2026 Copyright: <strong>Royal Swiss City</strong> ·{" "}
+          <span className="nowrap-brand">HABIB RAFIQ CONSTRUCTION PVT LTD</span>
         </span>
-        <span style={{ display: "block", marginTop: "4px", fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
-          Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan
-        </span>
+
+        <div className="footer-bottom-logo">
+          <a href="/" aria-label="Royal Swiss City Home">
+            <img
+              src="/logo.webp?v=2"
+              alt="Royal Swiss City Logo"
+              width={38}
+              height={38}
+              loading="lazy"
+            />
+          </a>
+        </div>
+
+        <FooterSocials iconSize={14} />
       </div>
     </footer>
   );

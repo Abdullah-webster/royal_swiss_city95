@@ -3,9 +3,6 @@ import {
   Menu, 
   X, 
   ChevronDown, 
-  Instagram, 
-  Facebook, 
-  Youtube,
   Phone,
   Mail,
   MapPin,
@@ -19,6 +16,7 @@ import {
 } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter, CORPORATE_OFFICE_ADDRESS_LINES } from "@/components/SiteFooter";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
 import { animateFooter } from "@/utils/sectionAnimations";
@@ -49,7 +47,6 @@ export default function Enquire() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollY, setScrollY] = useState(0);
-  const [openFooter, setOpenFooter] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
@@ -67,30 +64,8 @@ export default function Enquire() {
     website_url_trap: "",
   });
 
-  const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-  const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "ENQUIRE"];
-  const footerLinks = ["Payment Plan", "Location", "The City", "Developer", "FAQ", "Enquire"];
-  
-  const footerDescriptions = {
-    "Payment Plan": "Official 4-year monthly installment schedule for residential plots engineered by HABIB RAFIQ CONSTRUCTION PVT LTD",
-    "Location": "Prime location on Ravi Riverfront, Lahore with direct connectivity to Lahore Ring Road, M-2 Motorway, and City Center.",
-    "The City": "Discover a considered way to experience the city at Royal Swiss City.",
-    "Developer": "Discover a considered way to experience developer at Royal Swiss City.",
-    "FAQ": "Discover a considered way to experience faq at Royal Swiss City.",
-    "Enquire": "Connect directly with our sales advisory desk. Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan."
-  };
-
-  const getFooterLink = (item: string): string => {
-    switch (item) {
-      case "The City": return "/the-city";
-      case "Payment Plan": return "/payment-plan";
-      case "Location": return "/location";
-      case "Developer": return "/developer";
-      case "FAQ": return "/faq";
-      case "Enquire": return "/enquire";
-      default: return "";
-    }
-  };
+  const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
+  const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -197,7 +172,7 @@ export default function Enquire() {
         description={SEO_CONFIG.pages.enquire.description}
         keywords={SEO_CONFIG.pages.enquire.keywords}
         canonical="https://royalswisscity.com/enquire"
-        ogImage="https://royalswisscity.com/images/og-share.jpg"
+        ogImage="https://royalswisscity.com/city-aerial.webp"
         structuredData={SEO_CONFIG.schema.organization}
       />
       
@@ -209,6 +184,7 @@ export default function Enquire() {
 
       {/* HERO SECTION - MATCHING WEBSITE THEME */}
       <section 
+        data-hero-section="true"
         style={{
           position: "relative",
           minHeight: isMobile ? "400px" : "480px",
@@ -270,10 +246,11 @@ export default function Enquire() {
               maxWidth: "680px", 
               margin: "0 auto", 
               fontFamily: "var(--serif)", 
-              fontWeight: 300 
+              fontWeight: 300,
+              textAlign: "center"
             }}
           >
-            Whether you are exploring residential plots, prime commercial boulevards, or dealer partnerships, we offer confidential guidance and verified details.
+            Whether you are exploring residential plots, prime commercial boulevards, or Business Sales Associate opportunities, we offer confidential guidance and verified details.
           </p>
         </div>
       </section>
@@ -299,16 +276,16 @@ export default function Enquire() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: isMobile ? "flex-start" : "center", gap: "10px" }}>
             <Building2 size={22} color="#b2996a" style={{ flexShrink: 0 }} />
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)" }}>60+ YEARS LEGACY</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</p>
+              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>60+ YEARS LEGACY</p>
+              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</p>
             </div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: isMobile ? "flex-start" : "center", gap: "10px" }}>
             <Clock size={22} color="#b2996a" style={{ flexShrink: 0 }} />
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)" }}>24-HOUR RESPONSE</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e" }}>Dedicated Property Advisor</p>
+              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>24-HOUR RESPONSE</p>
+              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>Dedicated Property Advisor</p>
             </div>
           </div>
         </div>
@@ -534,7 +511,7 @@ export default function Enquire() {
                     <option value="">Select Enquiry Category</option>
                     <option value="residential">Residential Plots (3.5M & 5M)</option>
                     <option value="overseas">Overseas Pakistani Reservation</option>
-                    <option value="dealer">Authorized Dealer / Partner Application</option>
+                    <option value="dealer">Business Sales Associate Application</option>
                     <option value="other">General Inquiries / Site Visit</option>
                   </select>
                 </div>
@@ -738,7 +715,11 @@ export default function Enquire() {
                 </div>
                 <div>
                   <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>CORPORATE OFFICE</span>
-                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, lineHeight: 1.5 }}>C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan</p>
+                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, lineHeight: 1.5, textAlign: "left" }}>
+                    {CORPORATE_OFFICE_ADDRESS_LINES[0]}
+                    <br />
+                    {CORPORATE_OFFICE_ADDRESS_LINES[1]}
+                  </p>
                 </div>
               </div>
 
@@ -749,7 +730,7 @@ export default function Enquire() {
                 </div>
                 <div>
                   <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>BUSINESS HOURS</span>
-                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0 }}>Monday – Saturday: 9:00 AM – 6:00 PM (PKT)</p>
+                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, textAlign: "left" }}>Monday – Saturday: 10:00 AM – 7:00 PM (PKT)</p>
                 </div>
               </div>
             </div>
@@ -759,78 +740,7 @@ export default function Enquire() {
       </section>
 
       {/* FOOTER */}
-      <footer 
-        className="walk-footer reveal-section" 
-        style={{ 
-          backgroundImage: window.innerWidth > 768 ? "url('/footer_bg_desktop.webp')" : "url('/footer_bg_mobile.webp')", 
-          backgroundSize: "cover", 
-          backgroundPosition: "center", 
-          backgroundRepeat: "no-repeat" 
-        }}
-      >
-        <div className="footer-accordions">
-          <div className="footer-accordion-col">
-            {footerLinks.filter((_, i) => i % 2 === 0).map(item => {
-              const link = getFooterLink(item);
-              return (
-                <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                    {item}
-                    <ChevronDown size={14} />
-                  </button>
-                  {openFooter === item && (
-                    <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
-                      {link && link !== "" && (
-                        <a href={link}>
-                          LEARN MORE →
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <div className="footer-accordion-col">
-            {footerLinks.filter((_, i) => i % 2 === 1).map(item => {
-              const link = getFooterLink(item);
-              return (
-                <div className={openFooter === item ? "open" : ""} key={item}>
-                  <button onClick={() => setOpenFooter(openFooter === item ? null : item)}>
-                    {item}
-                    <ChevronDown size={14} />
-                  </button>
-                  {openFooter === item && (
-                    <div>
-                      <p style={{ whiteSpace: "pre-line" }}>{footerDescriptions[item as keyof typeof footerDescriptions]}</p>
-                      {link && link !== "" && (
-                        <a href={link}>
-                          LEARN MORE →
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="footer-socials">
-          <a href="https://instagram.com/royalswisscity" target="_blank" rel="noopener noreferrer" title="Instagram"><Instagram size={24} /></a>
-          <a href="https://www.facebook.com/royalswisscitylhr" target="_blank" rel="noopener noreferrer" title="Facebook"><Facebook size={24} /></a>
-          <a href="https://youtube.com/@royalswisscity" target="_blank" rel="noopener noreferrer" title="YouTube"><Youtube size={24} /></a>
-        </div>
-        
-        <div className="footer-contact">
-          <b>Where life happens.</b>
-          <span>© 2026 ROYAL SWISS CITY · HABIB RAFIQ CONSTRUCTION PVT LTD · PRIVACY POLICY</span>
-          <span style={{ display: "block", marginTop: "4px", fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
-            Corporate Office: C, 213-C, Commercial Broadway, Phase-08, DHA, Lahore, Lahore, Pakistan, 54800, DHA Commercial Broadway, Lahore, 54940, Pakistan
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* MOBILE MENU */}
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
@@ -846,7 +756,7 @@ export default function Enquire() {
             else if (item === "PAYMENT PLAN") href = "/payment-plan";
             else if (item === "LOCATION") href = "/location";
             else if (item === "DEVELOPER") href = "/developer";
-            else if (item === "ENQUIRE") href = "/enquire";
+            else if (item === "CONTACT US" || item === "ENQUIRE") href = "/enquire";
             else if (item === "FAQ") href = "/faq";
             else if (item === "PARTNERS/DEALERS" || item === "PARTNER" || item === "DEALER") href = "/#partner";
 

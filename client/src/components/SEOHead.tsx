@@ -28,7 +28,7 @@ export function SEOHead({
   description = "Official website of Royal Swiss City Lahore by HABIB RAFIQ CONSTRUCTION PVT LTD Explore luxury residential plots (3.5 & 5 Marla) on Ravi Riverfront with an official 4-year installment plan.",
   keywords = "Royal Swiss City Lahore, payment plan, installment schedule, location map, HABIB RAFIQ CONSTRUCTION PVT LTD, HABIB RAFIQ CONSTRUCTION PVT LTD, Ravi Riverfront",
   canonical = "https://royalswisscity.com/",
-  ogImage = "https://royalswisscity.com/images/og-share.jpg",
+  ogImage = "https://royalswisscity.com/city-aerial.webp",
   ogType = "website",
   ogTitle,
   ogDescription,
@@ -62,7 +62,7 @@ export function SEOHead({
       element.setAttribute("content", content);
     };
 
-    const resolvedOgImage = ogImage || "https://royalswisscity.com/images/og-share.jpg";
+    const resolvedOgImage = ogImage || "https://royalswisscity.com/city-aerial.webp";
     const resolvedTwitterImage = twitterImage || resolvedOgImage;
 
     // Core Meta Tags

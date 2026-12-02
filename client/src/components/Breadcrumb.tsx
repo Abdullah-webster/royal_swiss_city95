@@ -22,11 +22,11 @@ export function Breadcrumb() {
     "/payment-plan": "Payment Plan",
     "/location": "Location",
     "/developer": "Developer",
-    "/enquire": "Enquire",
+    "/enquire": "Contact Us",
     "/faq": "FAQ",
-    "/partners": "Partners",
-    "/dealers": "Dealers",
-    "/partnerships": "Partnerships",
+    "/partners": "Business Sales Associates",
+    "/dealers": "Business Sales Associates",
+    "/partnerships": "Business Sales Associates",
   };
 
   // Generate breadcrumb structure based on current location

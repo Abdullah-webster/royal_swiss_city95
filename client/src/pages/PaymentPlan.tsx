@@ -113,8 +113,8 @@ export default function PaymentPlan() {
         description={SEO_CONFIG.pages.paymentPlan.description}
         keywords={SEO_CONFIG.pages.paymentPlan.keywords}
         canonical={SEO_CONFIG.pages.paymentPlan.canonical}
-        ogImage="https://royalswisscity.com/images/og-share.jpg"
-        twitterImage="https://royalswisscity.com/images/og-share.jpg"
+        ogImage="https://royalswisscity.com/city-aerial.webp"
+        twitterImage="https://royalswisscity.com/city-aerial.webp"
         structuredData={SEO_CONFIG.schema.paymentPlan}
         language="en"
       />
@@ -404,9 +404,9 @@ export default function PaymentPlan() {
           <MessageSquare size={15} />
           <span>WhatsApp</span>
         </a>
-        <a href="/enquire" className="sticky-action-btn enquire" aria-label="Enquire Online">
+        <a href="/enquire" className="sticky-action-btn enquire" aria-label="Contact Us">
           <Send size={15} />
-          <span>Enquire</span>
+          <span>Contact Us</span>
         </a>
       </aside>
 

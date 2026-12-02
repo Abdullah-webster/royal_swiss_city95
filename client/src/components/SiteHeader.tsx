@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import { Menu, X, ChevronRight, Phone, MessageSquare } from "lucide-react";
 
 interface SiteHeaderProps {
@@ -8,6 +9,8 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [location] = useLocation();
+  const normalizedPath = (location.replace(/\/+$/, "") || "/").toLowerCase();
   const isScrolled = forceScrolled || scrolled;
 
   // Mobile Swipe Gesture: Swipe left-to-right to open, swipe right-to-left to close
@@ -74,9 +77,9 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
 
   const rightNav = [
     { label: "PAYMENT PLAN", href: "/payment-plan" },
-    { label: "THE PARTNERS", href: "/#partner" },
+    { label: "BUSINESS SALES ASSOCIATES", href: "/#partner" },
     { label: "GALLERY", href: "/#features" },
-    { label: "ENQUIRE", href: "/enquire" },
+    { label: "CONTACT US", href: "/enquire" },
   ];
 
   const allNavLinks = [...leftNav, ...rightNav];
@@ -93,43 +96,43 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
           <div className="luxury-bar-navy-underlayer" />
 
           <div className="luxury-topbar-inner">
-            {/* Left Nav Group */}
-            <nav className="luxury-nav-group luxury-nav-left" aria-label="Primary Navigation Left">
-              {leftNav.map((item, idx) => (
-                <div key={item.label} className="luxury-nav-item-wrapper">
-                  <a href={item.href} className="luxury-nav-link">
-                    {item.label}
-                  </a>
-                  {idx < leftNav.length - 1 && <span className="luxury-nav-divider" />}
-                </div>
-              ))}
-            </nav>
-
-            {/* Center Anchor with Big Official Logo (In front of ribbon) */}
+            {/* Desktop Left Corner Official Logo (In front of ribbon) */}
             <div className="luxury-center-anchor">
-              {/* Big, clean, readable official logo with NO outer shell */}
+              {/* Compact official medallion crest in the left corner */}
               <a href="/" className="luxury-official-logo-link" aria-label="Royal Swiss City Home">
                 <img
                   src="/logo.webp?v=2"
                   alt="Royal Swiss City Official Logo"
                   className="luxury-official-logo-img"
-                  width={165}
-                  height={165}
+                  width={98}
+                  height={98}
                   loading="eager"
                 />
               </a>
             </div>
 
-            {/* Right Nav Group */}
-            <nav className="luxury-nav-group luxury-nav-right" aria-label="Primary Navigation Right">
-              {rightNav.map((item, idx) => (
-                <div key={item.label} className="luxury-nav-item-wrapper">
-                  <a href={item.href} className="luxury-nav-link">
-                    {item.label}
-                  </a>
-                  {idx < rightNav.length - 1 && <span className="luxury-nav-divider" />}
-                </div>
-              ))}
+            <span className="luxury-brand-nav-sep" aria-hidden="true" />
+
+            {/* Navigation anchored beside the left-corner logo */}
+            <nav className="luxury-nav-group luxury-nav-right" aria-label="Primary Navigation">
+              {allNavLinks.map((item, idx) => {
+                const isActive =
+                  item.href === "/"
+                    ? normalizedPath === "/"
+                    : !item.href.startsWith("/#") && normalizedPath === item.href;
+
+                return (
+                  <div key={item.label} className="luxury-nav-item-wrapper">
+                    <a
+                      href={item.href}
+                      className={`luxury-nav-link ${isActive ? "is-active" : ""}`}
+                    >
+                      {item.label}
+                    </a>
+                    {idx < allNavLinks.length - 1 && <span className="luxury-nav-divider" />}
+                  </div>
+                );
+              })}
             </nav>
           </div>
         </div>
@@ -155,7 +158,7 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
           </a>
 
           <a href="/enquire" className="luxury-mobile-enquire-btn">
-            ENQUIRE
+            CONTACT US
           </a>
         </div>
 
