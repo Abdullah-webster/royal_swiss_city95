@@ -215,12 +215,12 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
           </nav>
 
           <div className="luxury-drawer-footer">
-            <a href="tel:+923000000000" className="luxury-drawer-action-btn">
+            <a href="tel:+9242111777588" className="luxury-drawer-action-btn">
               <Phone size={15} />
               <span>Call Us</span>
             </a>
             <a
-              href="https://wa.me/923000000000"
+              href="https://wa.me/923111777558"
               target="_blank"
               rel="noopener noreferrer"
               className="luxury-drawer-action-btn gold"
