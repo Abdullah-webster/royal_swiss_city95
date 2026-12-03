@@ -15,8 +15,6 @@ import { ProjectByBadge } from "./ProjectByBadge";
 // Register GSAP plugin
 gsap.registerPlugin(ScrollTrigger);
 
-const img = { hero: "/city-aerial.webp" };
-
 // Preload image
 const preloadImage = (src: string) => {
   const image = new Image();
@@ -25,7 +23,10 @@ const preloadImage = (src: string) => {
 
 export function HeroCapsuleAnimation() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 768 : false
+  );
 
   useEffect(() => {
     preloadImage("/where-opportunity-bg-clear.webp");
@@ -38,6 +39,21 @@ export function HeroCapsuleAnimation() {
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    const tryPlay = () => {
+      video.play().catch(() => {});
+    };
+
+    tryPlay();
+    video.addEventListener("canplay", tryPlay);
+    return () => video.removeEventListener("canplay", tryPlay);
+  }, [isMobile]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -215,15 +231,17 @@ export function HeroCapsuleAnimation() {
               width: "100%",
               height: "100%",
               overflow: "hidden",
+              backgroundColor: "#0B1E2B",
             }}
           >
             <video
+              ref={videoRef}
+              src={isMobile ? "/hero-mobile-bg.mp4" : "/home_desktop_bg.mp4"}
               autoPlay
               muted
               loop
               playsInline
               preload="auto"
-              poster="/city-aerial.webp"
               style={{
                 position: "absolute",
                 top: 0,
@@ -233,10 +251,7 @@ export function HeroCapsuleAnimation() {
                 objectFit: "cover",
                 objectPosition: "center",
               }}
-            >
-              <source src={typeof window !== "undefined" && window.innerWidth <= 768 ? "/hero-mobile-bg.mp4" : "/home_desktop_bg.mp4"} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+            />
           </div>
           <div
             className="hero-shade"
