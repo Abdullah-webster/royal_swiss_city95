@@ -6,10 +6,7 @@ import {
   ChevronDown,
   ShieldCheck,
   ArrowRight,
-  Phone,
-  MessageSquare,
-  Sparkles,
-  Send
+  Sparkles
 } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
@@ -387,28 +384,6 @@ export default function PaymentPlan() {
         </section>
 
       </div>
-
-      {/* Slim Mobile Sticky Bottom Bar (Call, WhatsApp, Enquire) - <= 768px */}
-      <aside className="plan-mobile-sticky-bar" aria-label="Quick Contact Bar">
-        <a href="tel:+923000000000" className="sticky-action-btn" aria-label="Call Royal Swiss City">
-          <Phone size={15} />
-          <span>Call</span>
-        </a>
-        <a
-          href="https://wa.me/923000000000"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="sticky-action-btn whatsapp"
-          aria-label="WhatsApp Us"
-        >
-          <MessageSquare size={15} />
-          <span>WhatsApp</span>
-        </a>
-        <a href="/enquire" className="sticky-action-btn enquire" aria-label="Contact Us">
-          <Send size={15} />
-          <span>Contact Us</span>
-        </a>
-      </aside>
 
       <SiteFooter />
     </main>

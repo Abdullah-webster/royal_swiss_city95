@@ -30,11 +30,11 @@ export function HeroCapsuleAnimation() {
 
   useEffect(() => {
     preloadImage("/where-opportunity-bg-clear.webp");
-    
+
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };
-    
+
     checkMobile();
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
@@ -47,7 +47,7 @@ export function HeroCapsuleAnimation() {
     video.defaultMuted = true;
     video.muted = true;
     const tryPlay = () => {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     };
 
     tryPlay();
@@ -201,7 +201,7 @@ export function HeroCapsuleAnimation() {
         }
       `}</style>
       {/* PRELOAD IMAGE - Render immediately but hide off-screen */}
-      
+
 
       <div
         className="hero-capsule-pin"
@@ -585,11 +585,11 @@ export function HeroCapsuleAnimation() {
               <h2
                 className="hero-capsule-heading"
                 style={{
-                  fontSize: "clamp(20px, 5.5vw, 30px)",
-                  marginBottom: "12px",
+                  fontSize: "clamp(20px, 5.2vw, 26px)",
+                  marginBottom: "10px",
                   color: "#ffffff",
                   lineHeight: 1.2,
-                  letterSpacing: "-0.03em",
+                  letterSpacing: "-0.02em",
                   fontFamily: '"Cormorant Garamond", Georgia, serif !important',
                   fontWeight: 400,
                 }}
@@ -611,26 +611,31 @@ export function HeroCapsuleAnimation() {
 
               {/* Subtitles */}
               <p
+                className="hero-capsule-sub"
                 style={{
-                  fontSize: "12.5px",
-                  lineHeight: 1.5,
+                  fontSize: "12px",
+                  lineHeight: 1.48,
                   color: "#ffffff",
                   marginTop: "6px",
                   marginBottom: "6px",
                   fontWeight: 400,
+                  maxWidth: "92%",
+                  textAlign: "center",
                 }}
               >
                 A premium, future-ready community in Lahore under the visionary{" "}
                 <strong style={{ color: "#b2996a", fontWeight: 700 }}>RUDA</strong> master plan.
               </p>
               <p
+                className="hero-capsule-sub hero-capsule-sub--secondary"
                 style={{
-                  fontSize: "11px",
-                  lineHeight: 1.5,
+                  fontSize: "10.5px",
+                  lineHeight: 1.48,
                   color: "rgba(255, 255, 255, 0.85)",
-                  marginBottom: "18px",
+                  marginBottom: "16px",
                   fontWeight: 300,
                   maxWidth: "92%",
+                  textAlign: "center",
                 }}
               >
                 Strategically positioned to be part of{" "}
@@ -643,9 +648,9 @@ export function HeroCapsuleAnimation() {
                   display: "flex",
                   flexWrap: "wrap",
                   justifyContent: "center",
-                  gap: "12px 8px",
+                  gap: "12px 10px",
                   width: "100%",
-                  maxWidth: "360px",
+                  maxWidth: "330px",
                 }}
               >
                 {[
@@ -663,16 +668,16 @@ export function HeroCapsuleAnimation() {
                       alignItems: "center",
                       textAlign: "center",
                       width: "30%",
-                      minWidth: "90px",
+                      minWidth: "88px",
                     }}
                   >
                     <div style={{ marginBottom: "4px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <pillar.IconComponent size={26} />
+                      <pillar.IconComponent size={22} />
                     </div>
                     <span
                       style={{
-                        fontSize: "8.5px",
-                        letterSpacing: "0.8px",
+                        fontSize: "7.5px",
+                        letterSpacing: "0.7px",
                         color: "rgba(255, 255, 255, 0.72)",
                         textTransform: "uppercase",
                         fontWeight: 600,
@@ -683,13 +688,13 @@ export function HeroCapsuleAnimation() {
                     </span>
                     <span
                       style={{
-                        fontSize: "9px",
-                        letterSpacing: "0.8px",
+                        fontSize: "8px",
+                        letterSpacing: "0.7px",
                         color: "#ffffff",
                         textTransform: "uppercase",
                         fontWeight: 700,
                         lineHeight: 1.2,
-                        marginTop: "1px",
+                        marginTop: "2px",
                       }}
                     >
                       {pillar.line2}

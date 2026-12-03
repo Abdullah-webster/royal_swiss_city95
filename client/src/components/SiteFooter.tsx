@@ -2,7 +2,8 @@ import { Instagram, Facebook, Youtube, MapPin, Mail, Phone, Clock } from "lucide
 
 export const CORPORATE_OFFICE_ADDRESS_LINES = [
   "C, 213-C, Commercial Broadway,",
-  "Phase-08, DHA, Lahore, Pakistan, 54800",
+  "Phase-08, DHA, Lahore, Pakistan,",
+  "54800",
 ] as const;
 
 export const CORPORATE_OFFICE_ADDRESS = CORPORATE_OFFICE_ADDRESS_LINES.join(" ");
@@ -153,6 +154,8 @@ export function SiteFooter() {
                 {CORPORATE_OFFICE_ADDRESS_LINES[0]}
                 <br />
                 {CORPORATE_OFFICE_ADDRESS_LINES[1]}
+                <br />
+                {CORPORATE_OFFICE_ADDRESS_LINES[2]}
               </span>
             </li>
             <li>

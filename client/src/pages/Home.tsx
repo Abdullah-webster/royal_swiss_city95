@@ -498,29 +498,29 @@ export default function Home() {
       <div className="dealer-modal-overlay" onClick={() => setSelectedDealer(null)}>
         <div className="dealer-modal" onClick={(e) => e.stopPropagation()}>
           <button className="modal-close" onClick={() => setSelectedDealer(null)} aria-label="Close modal">
-            <X size={20} />
+            <X size={15} />
           </button>
           <div className="modal-content">
-            <div style={{ width: "110px", height: "110px", background: "#fff", borderRadius: "12px", margin: "0 auto 20px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: "10px", border: "1px solid rgba(143, 111, 50, 0.25)", boxShadow: "0 4px 16px rgba(0,0,0,0.06)" }}>
+            <div style={{ width: "68px", height: "68px", background: "#fff", borderRadius: "10px", margin: "0 auto 12px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: "6px", border: "1px solid rgba(143, 111, 50, 0.25)", boxShadow: "0 3px 12px rgba(0,0,0,0.06)" }}>
               {selectedDealer.logo ? (
                 <img src={selectedDealer.logo} alt={selectedDealer.name} style={{ width: "100%", height: "100%", objectFit: "contain" }} loading="lazy" />
               ) : (
-                <span style={{ fontSize: "14px", color: "#b2996a" }}>Logo</span>
+                <span style={{ fontSize: "11px", color: "#b2996a" }}>Logo</span>
               )}
             </div>
-            <h2 style={{ color: "#b2996a", fontSize: "22px", fontWeight: 700, margin: "16px 0 8px 0", lineHeight: 1.3 }}>{selectedDealer.name}</h2>
+            <h2 style={{ color: "#b2996a", fontSize: "18px", fontWeight: 700, margin: "0 0 4px 0", lineHeight: 1.25 }}>{selectedDealer.name}</h2>
             <p className="modal-type">{selectedDealer.type}</p>
             <p className="modal-location">{selectedDealer.location}</p>
             <p className="modal-description">{selectedDealer.description}</p>
-            <div style={{ marginTop: "24px", display: "flex", justifyContent: "center", width: "100%" }}>
+            <div style={{ marginTop: "16px", display: "flex", justifyContent: "center", width: "100%" }}>
               {selectedDealer.phone && (
                 <a 
                   href={`tel:${selectedDealer.phone.startsWith("+92") ? selectedDealer.phone : "+92" + selectedDealer.phone.replace(/^0/, "")}`} 
-                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", color: "#ffffff", background: "#b2996a", padding: "12px 28px", borderRadius: "999px", fontSize: "14px", textDecoration: "none", fontWeight: 700, letterSpacing: "0.5px", transition: "all 0.3s ease", width: "100%", maxWidth: "260px", boxShadow: "0 4px 12px rgba(178, 153, 106, 0.25)" }} 
+                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px", color: "#ffffff", background: "#b2996a", padding: "9px 20px", borderRadius: "999px", fontSize: "12px", textDecoration: "none", fontWeight: 700, letterSpacing: "0.4px", transition: "all 0.3s ease", width: "100%", maxWidth: "210px", boxShadow: "0 3px 10px rgba(178, 153, 106, 0.25)" }} 
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.88"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }} 
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; }}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
                   Call {selectedDealer.displayPhone || selectedDealer.phone}
                 </a>
               )}

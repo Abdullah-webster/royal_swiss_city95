@@ -719,6 +719,8 @@ export default function Enquire() {
                     {CORPORATE_OFFICE_ADDRESS_LINES[0]}
                     <br />
                     {CORPORATE_OFFICE_ADDRESS_LINES[1]}
+                    <br />
+                    {CORPORATE_OFFICE_ADDRESS_LINES[2]}
                   </p>
                 </div>
               </div>
