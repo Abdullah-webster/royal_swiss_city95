@@ -115,6 +115,10 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # 0. Block Direct Origin Bypass (Require Cloudflare Origin Verify Header)
+  RewriteCond %{HTTP:X-Origin-Verify} !^rsc_84f9c2e17b3a90d6$
+  RewriteRule ^ - [F,L]
+
   # 1. Block Malicious Exploitation Scanners & Attack Tools
   RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|havij|acunetix|wpscan|masscan|zgrab|nmap|dirbuster|gobuster|fuzz|jbrofuzz) [NC]
   RewriteRule .* - [F,L]
