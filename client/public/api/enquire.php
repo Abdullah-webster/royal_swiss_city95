@@ -130,34 +130,39 @@ $admin_email = "info@royalswisscity.com";
 $db_saved = false;
 
 try {
-    $dsn = "mysql:host={$db_host};dbname={$db_name};charset=utf8mb4";
-    $pdo = new PDO($dsn, $db_user, $db_pass, [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES   => false,
-        PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4"
-    ]);
+    if (class_exists('PDO')) {
+        $dsn = "mysql:host={$db_host};dbname={$db_name};charset=utf8mb4";
+        $pdo_options = [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ];
+        if (defined('PDO::MYSQL_ATTR_INIT_COMMAND')) {
+            $pdo_options[PDO::MYSQL_ATTR_INIT_COMMAND] = "SET NAMES utf8mb4";
+        }
+        $pdo = new PDO($dsn, $db_user, $db_pass, $pdo_options);
 
-    $stmt = $pdo->prepare("
-        INSERT INTO enquiries 
-        (full_name, company_name, email, phone, city, enquiry_type, plot_size, message, status) 
-        VALUES 
-        (:full_name, :company_name, :email, :phone, :city, :enquiry_type, :plot_size, :message, 'New')
-    ");
+        $stmt = $pdo->prepare("
+            INSERT INTO enquiries 
+            (full_name, company_name, email, phone, city, enquiry_type, plot_size, message, status) 
+            VALUES 
+            (:full_name, :company_name, :email, :phone, :city, :enquiry_type, :plot_size, :message, 'New')
+        ");
 
-    $stmt->execute([
-        ':full_name'    => $full_name,
-        ':company_name' => $company_name,
-        ':email'        => $email,
-        ':phone'        => $phone,
-        ':city'         => $city,
-        ':enquiry_type' => $enquiry_type,
-        ':plot_size'    => $plot_size,
-        ':message'      => $message,
-    ]);
+        $stmt->execute([
+            ':full_name'    => $full_name,
+            ':company_name' => $company_name,
+            ':email'        => $email,
+            ':phone'        => $phone,
+            ':city'         => $city,
+            ':enquiry_type' => $enquiry_type,
+            ':plot_size'    => $plot_size,
+            ':message'      => $message,
+        ]);
 
-    $db_saved = true;
-} catch (PDOException $e) {
+        $db_saved = true;
+    }
+} catch (\Throwable $e) {
     error_log("RSC Enquiry DB Error: " . $e->getMessage());
 }
 
@@ -181,7 +186,7 @@ $headers = "From: Royal Swiss City <info@royalswisscity.com>\r\n"
          . "Reply-To: " . $email . "\r\n"
          . "Content-Type: text/plain; charset=UTF-8\r\n";
 
-$mail_sent = @mail($admin_email, $subject, $email_body, $headers);
+$mail_sent = function_exists('mail') ? @mail($admin_email, $subject, $email_body, $headers) : false;
 
 if (!$db_saved && !$mail_sent) {
     http_response_code(500);
