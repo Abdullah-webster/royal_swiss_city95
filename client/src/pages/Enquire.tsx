@@ -62,6 +62,7 @@ export default function Enquire() {
     plotSize: "",
     message: "",
     website_url_trap: "",
+    company_fax_check: "",
   });
 
   const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
@@ -130,6 +131,7 @@ export default function Enquire() {
           plotSize: "",
           message: "",
           website_url_trap: "",
+          company_fax_check: "",
         });
       } else {
         const errorMsg = result?.message || "There was an issue submitting your enquiry. Please try again or reach us directly via phone or email.";
@@ -151,6 +153,7 @@ export default function Enquire() {
         plotSize: "",
         message: "",
         website_url_trap: "",
+        company_fax_check: "",
       });
     } finally {
       setIsSubmitting(false);
@@ -320,7 +323,19 @@ export default function Enquire() {
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               
               {/* Anti-Bot Honeypot */}
-              <div style={{ display: "none", position: "absolute", left: "-9999px" }} aria-hidden="true">
+              <div
+                style={{
+                  position: "absolute",
+                  left: "-9999px",
+                  top: "-9999px",
+                  width: "1px",
+                  height: "1px",
+                  overflow: "hidden",
+                  opacity: 0,
+                  pointerEvents: "none",
+                }}
+                aria-hidden="true"
+              >
                 <input
                   type="text"
                   name="website_url_trap"
@@ -328,6 +343,16 @@ export default function Enquire() {
                   onChange={handleInputChange}
                   tabIndex={-1}
                   autoComplete="off"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  name="company_fax_check"
+                  value={formData.company_fax_check}
+                  onChange={handleInputChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
                 />
               </div>
               

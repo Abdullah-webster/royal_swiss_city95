@@ -1,8 +1,14 @@
 // Royal Swiss City luxury editorial experience
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import Home from "./pages/Home";
 import FloatingContacts from "./components/FloatingContacts";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
 
 const Developer = lazy(() => import("./pages/Developer"));
 const Enquire = lazy(() => import("./pages/Enquire"));
@@ -13,9 +19,20 @@ const Location = lazy(() => import("./pages/Location"));
 
 export default function App() {
   const [location] = useLocation();
+  const isInitialMount = useRef(true);
 
   // Normalize path to handle trailing slashes consistently (e.g. /payment-plan/ -> /payment-plan)
   const normalizedPath = (location.replace(/\/+$/, "") || "/").toLowerCase();
+
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    if (typeof window !== "undefined" && typeof window.fbq === "function") {
+      window.fbq("track", "PageView");
+    }
+  }, [normalizedPath]);
 
   let page;
 
