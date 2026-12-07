@@ -131,7 +131,7 @@ export function SiteFooter() {
             <span className="footer-heading-dash" aria-hidden="true" />
           </h3>
           <p className="footer-brand-desc">
-            Pakistan&apos;s premier master-planned gated residential and commercial community on Lahore&apos;s Ravi Riverfront corridor, engineered by{" "}
+            Pakistan&apos;s premier master-planned gated residential and commercial community on Lahore&apos;s Ravi Riverfront corridor, by{" "}
             <span className="nowrap-brand">HABIB RAFIQ CONSTRUCTION PVT LTD.</span>
           </p>
           <b className="footer-brand-tagline">Where life happens.</b>

@@ -820,9 +820,10 @@ export default function FAQ() {
                           </span>
                         </div>
                         <h3 
+                          className="faq-question-heading"
                           style={{ 
                             fontFamily: "var(--serif)", 
-                            fontSize: "clamp(16px, 1.4vw, 19px)", 
+                            fontSize: "clamp(15px, 1.3vw, 18px)", 
                             fontWeight: isExpanded ? 600 : 500, 
                             color: isExpanded ? "#1a3a52" : "#1a3a52", 
                             margin: 0, 
@@ -869,8 +870,9 @@ export default function FAQ() {
                         {/* Executive Summary */}
                         <div style={{ paddingTop: "14px", marginBottom: "12px" }}>
                           <p 
+                            className="faq-answer-text"
                             style={{ 
-                              fontSize: "14px", 
+                              fontSize: "clamp(15px, 1.3vw, 18px)", 
                               lineHeight: 1.6, 
                               color: "#1a3a52", 
                               fontWeight: 500, 
@@ -896,7 +898,7 @@ export default function FAQ() {
                             <p style={{ fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, margin: "0 0 6px 0" }}>KEY SPECIFICATIONS & HIGHLIGHTS</p>
                             <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
                               {faq.highlights.map((h, i) => (
-                                <li key={i} style={{ fontSize: "13px", color: "#4a5568", lineHeight: 1.5 }}>
+                                <li key={i} className="faq-answer-text" style={{ fontSize: "clamp(15px, 1.3vw, 18px)", color: "#4a5568", lineHeight: 1.55 }}>
                                   {h}
                                 </li>
                               ))}
@@ -905,7 +907,7 @@ export default function FAQ() {
                         )}
 
                         {/* Detailed Explanation */}
-                        <p style={{ fontSize: "13.5px", lineHeight: 1.65, color: "#4a5568", margin: 0 }}>
+                        <p className="faq-answer-text" style={{ fontSize: "clamp(15px, 1.3vw, 18px)", lineHeight: 1.65, color: "#4a5568", margin: 0 }}>
                           {faq.details}
                         </p>
 

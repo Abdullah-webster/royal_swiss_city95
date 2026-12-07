@@ -59,7 +59,16 @@ export default function Developer() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [activeModal, setActiveModal] = useState<string | null>(null);
-  const isMobileView = typeof window !== "undefined" ? window.innerWidth <= 760 : false;
+  const [isMobileView, setIsMobileView] = useState(
+    typeof window !== "undefined" ? window.innerWidth <= 768 : false
+  );
+
+  useEffect(() => {
+    const handleResize = () => setIsMobileView(window.innerWidth <= 768);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     let f = 0;
@@ -202,8 +211,8 @@ export default function Developer() {
                 <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
                   <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
-                <h4 style={{ fontSize: "13.5px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
-                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
+                <h4 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
+                <p className="developer-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
               </div>
 
               {/* CEO Card Mobile */}
@@ -211,8 +220,8 @@ export default function Developer() {
                 <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
                   <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
-                <h4 style={{ fontSize: "13.5px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
-                <p style={{ fontSize: "3.5px", color: "rgba(178, 153, 106, 0.9)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.2, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
+                <h4 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
+                <p className="developer-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
               </div>
             </div>
           )}
@@ -252,16 +261,19 @@ export default function Developer() {
       <section className="sectors-expertise-section reveal-section" style={{ padding: "44px 20px 48px", background: "#FAF8F5" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
 
-          <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 30px" }}>
+          <div style={{ textAlign: "center", maxWidth: "800px", margin: isMobileView ? "0 auto 20px" : "0 auto 30px" }}>
             <span style={{ fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, display: "block", marginBottom: "6px" }}>
               KEY INFRASTRUCTURE PORTFOLIO
             </span>
-            <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
+            <h2 className="developer-section-title" style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
               Landmarks That Shaped Pakistan
             </h2>
-            <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0, textAlign: "center" }}>
+            <p className="developer-section-sub" style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0, textAlign: "center" }}>
               Our multidisciplinary expertise enables us to deliver complex projects of national significance with engineering precision, durability, and sustainability.
             </p>
+            <span style={{ display: "inline-block", marginTop: "10px", fontSize: isMobileView ? "10.5px" : "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#b2996a" }}>
+              {isMobileView ? "Tap any category below to view projects" : "Select any category below to view projects"}
+            </span>
           </div>
 
           {/* Desktop Portfolio Grid (7 Sectors) */}
@@ -285,10 +297,16 @@ export default function Developer() {
                   onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; }}
                 >
                   <img src={sector.image} alt={`${sector.name} - HABIB RAFIQ CONSTRUCTION PVT LTD`} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,30,43,0.88) 0%, rgba(11,30,43,0.15) 60%)" }} />
-                  <div style={{ position: "absolute", bottom: "14px", left: "10px", right: "10px", textAlign: "center", color: "#ffffff" }}>
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,30,43,0.9) 0%, rgba(11,30,43,0.18) 60%)" }} />
+                  <div style={{ position: "absolute", top: "10px", right: "10px", width: "24px", height: "24px", borderRadius: "50%", background: "rgba(11,30,43,0.55)", border: "1px solid rgba(178,153,106,0.5)", display: "flex", alignItems: "center", justifyContent: "center", color: "#b2996a" }}>
+                    <ArrowUpRight size={12} />
+                  </div>
+                  <div style={{ position: "absolute", bottom: "12px", left: "10px", right: "10px", textAlign: "center", color: "#ffffff" }}>
                     <span style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "1px", textTransform: "uppercase", display: "block", color: "#b2996a" }}>
                       {sector.name}
+                    </span>
+                    <span style={{ fontSize: "9px", color: "rgba(255,255,255,0.82)", letterSpacing: "0.06em", display: "block", marginTop: "3px" }}>
+                      Click to view projects
                     </span>
                   </div>
                 </div>
@@ -314,10 +332,16 @@ export default function Developer() {
                   }}
                 >
                   <img src={sector.image} alt={`${sector.name} - HABIB RAFIQ CONSTRUCTION PVT LTD`} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,30,43,0.88) 0%, rgba(11,30,43,0.2) 60%)" }} />
-                  <div style={{ position: "absolute", bottom: "10px", left: "8px", right: "8px", textAlign: "center", color: "#ffffff" }}>
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,30,43,0.9) 0%, rgba(11,30,43,0.22) 60%)" }} />
+                  <div style={{ position: "absolute", top: "8px", right: "8px", width: "22px", height: "22px", borderRadius: "50%", background: "rgba(11,30,43,0.55)", border: "1px solid rgba(178,153,106,0.5)", display: "flex", alignItems: "center", justifyContent: "center", color: "#b2996a" }}>
+                    <ArrowUpRight size={11} />
+                  </div>
+                  <div style={{ position: "absolute", bottom: "9px", left: "8px", right: "8px", textAlign: "center", color: "#ffffff" }}>
                     <span style={{ fontSize: "9.5px", fontWeight: 700, letterSpacing: "0.5px", textTransform: "uppercase", display: "block", color: "#b2996a" }}>
                       {sector.name}
+                    </span>
+                    <span style={{ fontSize: "8.5px", color: "#ffffff", letterSpacing: "0.05em", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "3px", marginTop: "4px", padding: "2px 8px", borderRadius: "999px", background: "rgba(11,30,43,0.75)", border: "1px solid rgba(178,153,106,0.55)" }}>
+                      Tap to view
                     </span>
                   </div>
                 </div>
@@ -405,7 +429,7 @@ export default function Developer() {
               width: "100%",
               maxHeight: "85vh",
               overflow: "auto",
-              padding: isMobileView ? "24px 18px" : "32px 30px",
+              padding: isMobileView ? "18px 14px" : "32px 30px",
               position: "relative",
               boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
               border: "1px solid #dcd5ca",
@@ -416,8 +440,8 @@ export default function Developer() {
               onClick={() => setActiveModal(null)}
               style={{
                 position: "absolute",
-                top: "16px",
-                right: "16px",
+                top: "14px",
+                right: "14px",
                 background: "none",
                 border: "none",
                 fontSize: "20px",
@@ -429,18 +453,18 @@ export default function Developer() {
               ✕
             </button>
 
-            <h2 style={{ fontFamily: "var(--serif)", fontSize: isMobileView ? "22px" : "28px", fontWeight: 600, margin: "0 0 16px 0", color: "#1a3a52", textTransform: "capitalize" }}>
+            <h2 className="developer-modal-title" style={{ fontFamily: "var(--serif)", fontSize: isMobileView ? "18px" : "28px", fontWeight: 600, margin: isMobileView ? "0 0 12px 0" : "0 0 16px 0", paddingRight: "28px", color: "#1a3a52", textTransform: "capitalize" }}>
               {activeModal} Projects Portfolio
             </h2>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: isMobileView ? "12px" : "16px" }}>
               {(projectsByCategory[activeModal as keyof typeof projectsByCategory] || []).map((project) => (
-                <div key={project.name} style={{ display: "flex", flexDirection: isMobileView ? "column" : "row", gap: "16px", border: "1px solid #eee8df", borderRadius: "10px", padding: "14px", background: "#FAF8F5" }}>
-                  <img src={project.image} alt={project.name} style={{ width: isMobileView ? "100%" : "180px", height: isMobileView ? "140px" : "120px", objectFit: "cover", borderRadius: "6px" }} loading="lazy" />
+                <div key={project.name} style={{ display: "flex", flexDirection: isMobileView ? "column" : "row", gap: isMobileView ? "10px" : "16px", border: "1px solid #eee8df", borderRadius: "10px", padding: isMobileView ? "10px" : "14px", background: "#FAF8F5" }}>
+                  <img src={project.image} alt={project.name} style={{ width: isMobileView ? "100%" : "180px", height: isMobileView ? "130px" : "120px", objectFit: "cover", borderRadius: "6px" }} loading="lazy" />
                   <div style={{ flex: 1 }}>
-                    <h3 style={{ margin: "0 0 4px 0", fontSize: "16px", color: "#1a3a52", fontWeight: 700 }}>{project.name}</h3>
-                    <span style={{ fontSize: "11px", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "8px" }}>{project.location}</span>
-                    <p style={{ margin: 0, fontSize: "12px", color: "#555", lineHeight: 1.5 }}>{project.description}</p>
+                    <h3 className="developer-modal-card-title" style={{ margin: "0 0 4px 0", fontSize: isMobileView ? "14px" : "16px", color: "#1a3a52", fontWeight: 700 }}>{project.name}</h3>
+                    <span style={{ fontSize: isMobileView ? "10px" : "11px", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: isMobileView ? "4px" : "8px" }}>{project.location}</span>
+                    <p className="developer-modal-card-desc" style={{ margin: 0, fontSize: isMobileView ? "11.5px" : "12px", color: "#555", lineHeight: 1.5, textAlign: "left" }}>{project.description}</p>
                   </div>
                 </div>
               ))}

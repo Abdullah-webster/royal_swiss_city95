@@ -315,7 +315,7 @@ export const SEO_CONFIG = {
       "name": "Royal Swiss City Lahore",
       "url": "https://royalswisscity.com",
       "logo": "https://royalswisscity.com/logo.webp",
-      "description": "Premium gated community on Ravi Riverfront, Lahore engineered by HABIB RAFIQ CONSTRUCTION PVT LTD",
+      "description": "Premium gated community on Ravi Riverfront, Lahore by HABIB RAFIQ CONSTRUCTION PVT LTD",
       "sameAs": [
         "https://www.facebook.com/royalswisscitylhr",
         "https://www.instagram.com/royalswisscity",

@@ -163,6 +163,42 @@ export default function Enquire() {
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
   const heroProgress = Math.min(scrollY / Math.max(vh, 800), 1);
 
+  const labelStyle: React.CSSProperties = {
+    display: "block",
+    fontSize: isMobile ? "10px" : "11px",
+    letterSpacing: isMobile ? "0.8px" : "1px",
+    textTransform: "uppercase",
+    color: "#1a3a52",
+    fontWeight: 600,
+    marginBottom: isMobile ? "4px" : "6px",
+  };
+
+  const fieldStyle: React.CSSProperties = {
+    width: "100%",
+    padding: isMobile ? "10px 12px" : "13px 16px",
+    borderRadius: "8px",
+    border: "1px solid rgba(26, 58, 82, 0.2)",
+    background: "#faf9f6",
+    fontSize: isMobile ? "13px" : "14px",
+    fontFamily: "var(--sans)",
+    color: "#1a3a52",
+    outline: "none",
+    boxSizing: "border-box",
+    transition: "all 0.25s ease",
+  };
+
+  const handleFieldFocus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    e.target.style.borderColor = "#b2996a";
+    e.target.style.background = "#ffffff";
+    e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)";
+  };
+
+  const handleFieldBlur = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    e.target.style.borderColor = "rgba(26, 58, 82, 0.2)";
+    e.target.style.background = "#faf9f6";
+    e.target.style.boxShadow = "none";
+  };
+
   return (
     <main className="walkthrough-page enquire-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
       {/* Main H1 - Primary page topic for SEO */}
@@ -190,12 +226,12 @@ export default function Enquire() {
         data-hero-section="true"
         style={{
           position: "relative",
-          minHeight: isMobile ? "400px" : "480px",
+          minHeight: isMobile ? "auto" : "480px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           textAlign: "center",
-          padding: isMobile ? "110px 20px 50px" : "130px 40px 60px",
+          padding: isMobile ? "88px 20px 32px" : "130px 40px 60px",
           backgroundImage: `url('${isMobile ? img.heroMobile : img.hero}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
@@ -213,39 +249,27 @@ export default function Enquire() {
         />
 
         <div style={{ position: "relative", zIndex: 2, maxWidth: "860px", margin: "0 auto" }}>
-          <span 
-            style={{ 
-              fontSize: "12px", 
-              letterSpacing: "0.23em", 
-              textTransform: "uppercase", 
-              color: "#b2996a", 
-              fontWeight: 600, 
-              display: "block", 
-              marginBottom: "16px" 
-            }}
-          >
-            DIRECT SALES & ADVISORY
-          </span>
-          
           <h2 
+            className="enquire-hero-title"
             style={{ 
               fontFamily: "var(--serif)", 
-              fontSize: "clamp(32px, 4.5vw, 56px)", 
+              fontSize: isMobile ? "22px" : "clamp(32px, 4.5vw, 56px)", 
               fontWeight: 300, 
               letterSpacing: "0.04em", 
-              lineHeight: 1.15, 
+              lineHeight: 1.2, 
               color: "#ffffff", 
-              margin: "0 0 20px" 
+              margin: isMobile ? "0 0 10px" : "0 0 20px" 
             }}
           >
             Connect With Our <span style={{ color: "#b2996a" }}>Team</span>
           </h2>
           
           <p 
+            className="enquire-hero-sub"
             style={{ 
               color: "rgba(255, 255, 255, 0.85)", 
-              fontSize: "clamp(14px, 1.2vw, 16px)", 
-              lineHeight: 1.8, 
+              fontSize: isMobile ? "12.5px" : "clamp(14px, 1.2vw, 16px)", 
+              lineHeight: isMobile ? 1.55 : 1.8, 
               maxWidth: "680px", 
               margin: "0 auto", 
               fontFamily: "var(--serif)", 
@@ -263,64 +287,55 @@ export default function Enquire() {
         style={{ 
           background: "#F7F7F7", 
           borderBottom: "1px solid rgba(178,153,106,0.2)", 
-          padding: "24px 20px" 
+          padding: isMobile ? "14px 16px" : "24px 20px" 
         }}
       >
         <div 
           style={{ 
             maxWidth: "880px", 
             margin: "0 auto", 
-            display: "grid", 
-            gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", 
-            gap: "20px", 
-            textAlign: "center" 
+            display: "flex", 
+            justifyContent: isMobile ? "flex-start" : "center",
+            alignItems: "center"
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: isMobile ? "flex-start" : "center", gap: "10px" }}>
-            <Building2 size={22} color="#b2996a" style={{ flexShrink: 0 }} />
+            <Building2 size={isMobile ? 18 : 22} color="#b2996a" style={{ flexShrink: 0 }} />
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>60+ YEARS LEGACY</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</p>
-            </div>
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", justifyContent: isMobile ? "flex-start" : "center", gap: "10px" }}>
-            <Clock size={22} color="#b2996a" style={{ flexShrink: 0 }} />
-            <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>24-HOUR RESPONSE</p>
-              <p style={{ margin: 0, fontSize: "11px", color: "#6c665e", textAlign: "left" }}>Dedicated Property Advisor</p>
+              <p className="enquire-trust-title" style={{ margin: 0, fontSize: isMobile ? "11px" : "12px", fontWeight: 700, color: "#1a3a52", fontFamily: "var(--serif)", textAlign: "left" }}>60+ YEARS LEGACY</p>
+              <p className="enquire-trust-sub" style={{ margin: 0, fontSize: isMobile ? "10.5px" : "11px", color: "#6c665e", textAlign: "left" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* MAIN FORM & CONTACT DETAILS SECTION */}
-      <section style={{ backgroundColor: "#F7F7F7", padding: isMobile ? "40px 16px 80px" : "70px 30px 100px", minHeight: "700px" }}>
-        <div style={{ maxWidth: "880px", margin: "0 auto", display: "flex", flexDirection: "column", gap: isMobile ? "32px" : "44px" }}>
+      <section style={{ backgroundColor: "#F7F7F7", padding: isMobile ? "22px 14px 44px" : "70px 30px 100px", minHeight: isMobile ? "auto" : "700px" }}>
+        <div style={{ maxWidth: "880px", margin: "0 auto", display: "flex", flexDirection: "column", gap: isMobile ? "18px" : "44px" }}>
           
           {/* SEND US A MESSAGE - LUXURY ENQUIRY FORM */}
           <div 
             style={{
               background: "#ffffff",
-              borderRadius: "16px",
-              padding: isMobile ? "28px 20px" : "44px 48px",
+              borderRadius: isMobile ? "12px" : "16px",
+              padding: isMobile ? "20px 16px" : "44px 48px",
               border: "1px solid rgba(178, 153, 106, 0.28)",
               boxShadow: "0 16px 40px rgba(13, 27, 42, 0.07)"
             }}
           >
-            <div style={{ marginBottom: "28px" }}>
-              <span style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "8px" }}>
+            <div style={{ marginBottom: isMobile ? "18px" : "28px" }}>
+              <span style={{ fontSize: isMobile ? "9.5px" : "11px", letterSpacing: isMobile ? "1.5px" : "2px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: isMobile ? "4px" : "8px" }}>
                 RESERVATION & INQUIRY FORM
               </span>
-              <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 300, color: "#1a3a52", margin: "0 0 10px", lineHeight: 1.2 }}>
+              <h2 className="enquire-card-title" style={{ fontFamily: "var(--serif)", fontSize: isMobile ? "20px" : "clamp(26px, 3vw, 36px)", fontWeight: 300, color: "#1a3a52", margin: isMobile ? "0 0 6px" : "0 0 10px", lineHeight: 1.2 }}>
                 Send Us a Message
               </h2>
-              <p style={{ fontSize: "14px", color: "#6c665e", margin: 0, fontFamily: "var(--serif)" }}>
+              <p className="enquire-card-sub" style={{ fontSize: isMobile ? "12.5px" : "14px", lineHeight: isMobile ? 1.5 : 1.6, color: "#6c665e", margin: 0, fontFamily: "var(--serif)" }}>
                 Fill in your requirements below. Our advisory desk will provide verified plot options and current payment plans within 24 hours.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: isMobile ? "12px" : "20px" }}>
               
               {/* Anti-Bot Honeypot */}
               <div
@@ -357,9 +372,9 @@ export default function Enquire() {
               </div>
               
               {/* Row 1: Full Name & Company Name */}
-              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "16px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "12px" : "16px" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                  <label style={labelStyle}>
                     Full Name *
                   </label>
                   <input
@@ -369,26 +384,14 @@ export default function Enquire() {
                     value={formData.fullName}
                     onChange={handleInputChange}
                     required
-                    style={{
-                      width: "100%",
-                      padding: "13px 16px",
-                      borderRadius: "8px",
-                      border: "1px solid rgba(26, 58, 82, 0.2)",
-                      background: "#faf9f6",
-                      fontSize: "14px",
-                      fontFamily: "var(--sans)",
-                      color: "#1a3a52",
-                      outline: "none",
-                      boxSizing: "border-box",
-                      transition: "all 0.25s ease"
-                    }}
-                    onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                    onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                    style={fieldStyle}
+                    onFocus={handleFieldFocus}
+                    onBlur={handleFieldBlur}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                  <label style={labelStyle}>
                     Company Name (Optional)
                   </label>
                   <input
@@ -397,29 +400,17 @@ export default function Enquire() {
                     placeholder="e.g. Apex Holdings"
                     value={formData.companyName}
                     onChange={handleInputChange}
-                    style={{
-                      width: "100%",
-                      padding: "13px 16px",
-                      borderRadius: "8px",
-                      border: "1px solid rgba(26, 58, 82, 0.2)",
-                      background: "#faf9f6",
-                      fontSize: "14px",
-                      fontFamily: "var(--sans)",
-                      color: "#1a3a52",
-                      outline: "none",
-                      boxSizing: "border-box",
-                      transition: "all 0.25s ease"
-                    }}
-                    onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                    onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                    style={fieldStyle}
+                    onFocus={handleFieldFocus}
+                    onBlur={handleFieldBlur}
                   />
                 </div>
               </div>
 
               {/* Row 2: Email & Phone */}
-              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "16px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "12px" : "16px" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                  <label style={labelStyle}>
                     Email Address *
                   </label>
                   <input
@@ -429,26 +420,14 @@ export default function Enquire() {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    style={{
-                      width: "100%",
-                      padding: "13px 16px",
-                      borderRadius: "8px",
-                      border: "1px solid rgba(26, 58, 82, 0.2)",
-                      background: "#faf9f6",
-                      fontSize: "14px",
-                      fontFamily: "var(--sans)",
-                      color: "#1a3a52",
-                      outline: "none",
-                      boxSizing: "border-box",
-                      transition: "all 0.25s ease"
-                    }}
-                    onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                    onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                    style={fieldStyle}
+                    onFocus={handleFieldFocus}
+                    onBlur={handleFieldBlur}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                  <label style={labelStyle}>
                     Phone Number *
                   </label>
                   <input
@@ -458,29 +437,17 @@ export default function Enquire() {
                     value={formData.phone}
                     onChange={handleInputChange}
                     required
-                    style={{
-                      width: "100%",
-                      padding: "13px 16px",
-                      borderRadius: "8px",
-                      border: "1px solid rgba(26, 58, 82, 0.2)",
-                      background: "#faf9f6",
-                      fontSize: "14px",
-                      fontFamily: "var(--sans)",
-                      color: "#1a3a52",
-                      outline: "none",
-                      boxSizing: "border-box",
-                      transition: "all 0.25s ease"
-                    }}
-                    onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                    onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                    style={fieldStyle}
+                    onFocus={handleFieldFocus}
+                    onBlur={handleFieldBlur}
                   />
                 </div>
               </div>
 
               {/* Row 3: City & Enquiry Type */}
-              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "16px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "12px" : "16px" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                  <label style={labelStyle}>
                     City / Country of Residence
                   </label>
                   <input
@@ -489,26 +456,14 @@ export default function Enquire() {
                     placeholder="e.g. Lahore / London, UK"
                     value={formData.city}
                     onChange={handleInputChange}
-                    style={{
-                      width: "100%",
-                      padding: "13px 16px",
-                      borderRadius: "8px",
-                      border: "1px solid rgba(26, 58, 82, 0.2)",
-                      background: "#faf9f6",
-                      fontSize: "14px",
-                      fontFamily: "var(--sans)",
-                      color: "#1a3a52",
-                      outline: "none",
-                      boxSizing: "border-box",
-                      transition: "all 0.25s ease"
-                    }}
-                    onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                    onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                    style={fieldStyle}
+                    onFocus={handleFieldFocus}
+                    onBlur={handleFieldBlur}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                  <label style={labelStyle}>
                     Enquiry Type *
                   </label>
                   <select
@@ -516,22 +471,9 @@ export default function Enquire() {
                     value={formData.enquiryType}
                     onChange={handleInputChange}
                     required
-                    style={{
-                      width: "100%",
-                      padding: "13px 16px",
-                      borderRadius: "8px",
-                      border: "1px solid rgba(26, 58, 82, 0.2)",
-                      background: "#faf9f6",
-                      fontSize: "14px",
-                      fontFamily: "var(--sans)",
-                      color: "#1a3a52",
-                      outline: "none",
-                      boxSizing: "border-box",
-                      cursor: "pointer",
-                      transition: "all 0.25s ease"
-                    }}
-                    onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                    onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                    style={{ ...fieldStyle, cursor: "pointer" }}
+                    onFocus={handleFieldFocus}
+                    onBlur={handleFieldBlur}
                   >
                     <option value="">Select Enquiry Category</option>
                     <option value="residential">Residential Plots (3.5M & 5M)</option>
@@ -544,29 +486,16 @@ export default function Enquire() {
 
               {/* Row 4: Plot Size of Interest */}
               <div>
-                <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                <label style={labelStyle}>
                   Plot Size of Interest (if applicable)
                 </label>
                 <select
                   name="plotSize"
                   value={formData.plotSize}
                   onChange={handleInputChange}
-                  style={{
-                    width: "100%",
-                    padding: "13px 16px",
-                    borderRadius: "8px",
-                    border: "1px solid rgba(26, 58, 82, 0.2)",
-                    background: "#faf9f6",
-                    fontSize: "14px",
-                    fontFamily: "var(--sans)",
-                    color: "#1a3a52",
-                    outline: "none",
-                    boxSizing: "border-box",
-                    cursor: "pointer",
-                    transition: "all 0.25s ease"
-                  }}
-                  onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                  onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                  style={{ ...fieldStyle, cursor: "pointer" }}
+                  onFocus={handleFieldFocus}
+                  onBlur={handleFieldBlur}
                 >
                   <option value="">Select Size / Category</option>
                   <option value="3.5 Marla">3.5 Marla Residential - PKR 1,850,000 (~787 sq ft)</option>
@@ -576,7 +505,7 @@ export default function Enquire() {
 
               {/* Row 5: Message */}
               <div>
-                <label style={{ display: "block", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#1a3a52", fontWeight: 600, marginBottom: "6px" }}>
+                <label style={labelStyle}>
                   Specific Questions or Requirements
                 </label>
                 <textarea
@@ -584,30 +513,17 @@ export default function Enquire() {
                   placeholder="Please specify any specific preferences, installment timelines, or questions regarding booking..."
                   value={formData.message}
                   onChange={handleInputChange}
-                  rows={4}
-                  style={{
-                    width: "100%",
-                    padding: "14px 16px",
-                    borderRadius: "8px",
-                    border: "1px solid rgba(26, 58, 82, 0.2)",
-                    background: "#faf9f6",
-                    fontSize: "14px",
-                    fontFamily: "var(--sans)",
-                    color: "#1a3a52",
-                    outline: "none",
-                    resize: "vertical",
-                    boxSizing: "border-box",
-                    transition: "all 0.25s ease"
-                  }}
-                  onFocus={(e) => { e.target.style.borderColor = "#b2996a"; e.target.style.background = "#ffffff"; e.target.style.boxShadow = "0 0 0 3px rgba(178,153,106,0.15)"; }}
-                  onBlur={(e) => { e.target.style.borderColor = "rgba(26, 58, 82, 0.2)"; e.target.style.background = "#faf9f6"; e.target.style.boxShadow = "none"; }}
+                  rows={isMobile ? 3 : 4}
+                  style={{ ...fieldStyle, resize: "vertical" }}
+                  onFocus={handleFieldFocus}
+                  onBlur={handleFieldBlur}
                 />
               </div>
 
               {/* Feedback Alerts */}
               {submitStatus === "success" && (
                 <div style={{
-                  padding: "16px 20px",
+                  padding: isMobile ? "12px 14px" : "16px 20px",
                   borderRadius: "10px",
                   background: "rgba(178, 153, 106, 0.12)",
                   border: "1px solid #b2996a",
@@ -615,17 +531,17 @@ export default function Enquire() {
                   alignItems: "flex-start",
                   gap: "12px"
                 }}>
-                  <CheckCircle2 size={20} color="#b2996a" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle2 size={18} color="#b2996a" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <p style={{ margin: 0, fontWeight: 700, color: "#1a3a52", fontSize: "15px" }}>Enquiry Submitted Successfully</p>
-                    <p style={{ margin: "4px 0 0 0", color: "#6c665e", fontSize: "13px", lineHeight: 1.5 }}>{statusMessage}</p>
+                    <p className="enquire-alert-title" style={{ margin: 0, fontWeight: 700, color: "#1a3a52", fontSize: isMobile ? "13.5px" : "15px" }}>Enquiry Submitted Successfully</p>
+                    <p className="enquire-alert-text" style={{ margin: "4px 0 0 0", color: "#6c665e", fontSize: isMobile ? "12px" : "13px", lineHeight: 1.5 }}>{statusMessage}</p>
                   </div>
                 </div>
               )}
 
               {submitStatus === "error" && (
                 <div style={{
-                  padding: "16px 20px",
+                  padding: isMobile ? "12px 14px" : "16px 20px",
                   borderRadius: "10px",
                   background: "rgba(239, 68, 68, 0.1)",
                   border: "1px solid #ef4444",
@@ -633,10 +549,10 @@ export default function Enquire() {
                   alignItems: "flex-start",
                   gap: "12px"
                 }}>
-                  <AlertCircle size={20} color="#ef4444" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <AlertCircle size={18} color="#ef4444" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <p style={{ margin: 0, fontWeight: 700, color: "#991b1b", fontSize: "14px" }}>Submission Error</p>
-                    <p style={{ margin: "4px 0 0 0", color: "#b91c1c", fontSize: "13px", lineHeight: 1.5 }}>{statusMessage}</p>
+                    <p className="enquire-alert-title" style={{ margin: 0, fontWeight: 700, color: "#991b1b", fontSize: isMobile ? "13px" : "14px" }}>Submission Error</p>
+                    <p className="enquire-alert-text" style={{ margin: "4px 0 0 0", color: "#b91c1c", fontSize: isMobile ? "12px" : "13px", lineHeight: 1.5 }}>{statusMessage}</p>
                   </div>
                 </div>
               )}
@@ -649,10 +565,10 @@ export default function Enquire() {
                   background: "#b2996a",
                   color: "#111111",
                   border: "none",
-                  padding: "16px 36px",
+                  padding: isMobile ? "13px 24px" : "16px 36px",
                   borderRadius: "999px",
-                  fontSize: "11px",
-                  letterSpacing: "2px",
+                  fontSize: isMobile ? "10.5px" : "11px",
+                  letterSpacing: isMobile ? "1.5px" : "2px",
                   textTransform: "uppercase",
                   fontWeight: 600,
                   cursor: isSubmitting ? "not-allowed" : "pointer",
@@ -660,7 +576,7 @@ export default function Enquire() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "8px",
-                  marginTop: "8px",
+                  marginTop: isMobile ? "4px" : "8px",
                   transition: "all 0.3s ease",
                   boxShadow: "0 4px 18px rgba(178, 153, 106, 0.3)",
                   opacity: isSubmitting ? 0.7 : 1
@@ -689,17 +605,17 @@ export default function Enquire() {
           <div 
             style={{
               background: "#ffffff",
-              borderRadius: "16px",
-              padding: isMobile ? "28px 20px" : "36px 44px",
+              borderRadius: isMobile ? "12px" : "16px",
+              padding: isMobile ? "20px 16px" : "36px 44px",
               border: "1px solid rgba(178, 153, 106, 0.28)",
               boxShadow: "0 10px 30px rgba(26, 58, 82, 0.05)"
             }}
           >
-            <div style={{ marginBottom: "20px" }}>
-              <span style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "8px" }}>
+            <div style={{ marginBottom: isMobile ? "14px" : "20px" }}>
+              <span style={{ fontSize: isMobile ? "9.5px" : "11px", letterSpacing: isMobile ? "1.5px" : "2px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: isMobile ? "4px" : "8px" }}>
                 HEAD OFFICE & ADVISORY
               </span>
-              <h3 style={{ fontFamily: "var(--serif)", fontSize: "24px", color: "#1a3a52", fontWeight: 400, margin: 0 }}>
+              <h3 className="enquire-advisor-title" style={{ fontFamily: "var(--serif)", fontSize: isMobile ? "19px" : "24px", color: "#1a3a52", fontWeight: 400, margin: 0 }}>
                 Speak With an Advisor
               </h3>
             </div>
@@ -707,40 +623,40 @@ export default function Enquire() {
             <div style={{ 
               display: "grid", 
               gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", 
-              gap: isMobile ? "20px" : "24px 32px",
-              paddingTop: "24px",
+              gap: isMobile ? "14px" : "24px 32px",
+              paddingTop: isMobile ? "16px" : "24px",
               borderTop: "1px solid rgba(178, 153, 106, 0.18)"
             }}>
               {/* Phone */}
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <Phone size={18} color="#b2996a" />
+              <div style={{ display: "flex", alignItems: "flex-start", gap: isMobile ? "11px" : "14px" }}>
+                <div style={{ width: isMobile ? "34px" : "40px", height: isMobile ? "34px" : "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <Phone size={isMobile ? 15 : 18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>PHONE UAN</span>
-                  <a href="tel:+9242111777588" style={{ fontSize: "15px", fontWeight: 600, color: "#1a3a52", textDecoration: "none" }}>042 111 777 588</a>
+                  <span style={{ fontSize: isMobile ? "9.5px" : "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>PHONE UAN</span>
+                  <a href="tel:+9242111777588" style={{ fontSize: isMobile ? "13.5px" : "15px", fontWeight: 600, color: "#1a3a52", textDecoration: "none" }}>042 111 777 588</a>
                 </div>
               </div>
 
               {/* Email */}
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <Mail size={18} color="#b2996a" />
+              <div style={{ display: "flex", alignItems: "flex-start", gap: isMobile ? "11px" : "14px" }}>
+                <div style={{ width: isMobile ? "34px" : "40px", height: isMobile ? "34px" : "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <Mail size={isMobile ? 15 : 18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>EMAIL INQUIRIES</span>
-                  <a href="mailto:info@royalswisscity.com" style={{ fontSize: "15px", fontWeight: 500, color: "#1a3a52", textDecoration: "none" }}>info@royalswisscity.com</a>
+                  <span style={{ fontSize: isMobile ? "9.5px" : "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>EMAIL INQUIRIES</span>
+                  <a href="mailto:info@royalswisscity.com" style={{ fontSize: isMobile ? "13.5px" : "15px", fontWeight: 500, color: "#1a3a52", textDecoration: "none" }}>info@royalswisscity.com</a>
                 </div>
               </div>
 
               {/* Location */}
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <MapPin size={18} color="#b2996a" />
+              <div style={{ display: "flex", alignItems: "flex-start", gap: isMobile ? "11px" : "14px" }}>
+                <div style={{ width: isMobile ? "34px" : "40px", height: isMobile ? "34px" : "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <MapPin size={isMobile ? 15 : 18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>CORPORATE OFFICE</span>
-                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, lineHeight: 1.5, textAlign: "left" }}>
+                  <span style={{ fontSize: isMobile ? "9.5px" : "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>CORPORATE OFFICE</span>
+                  <p className="enquire-advisor-text" style={{ fontSize: isMobile ? "12.5px" : "14px", color: "#1a3a52", margin: 0, lineHeight: 1.45, textAlign: "left" }}>
                     {CORPORATE_OFFICE_ADDRESS_LINES[0]}
                     <br />
                     {CORPORATE_OFFICE_ADDRESS_LINES[1]}
@@ -751,13 +667,13 @@ export default function Enquire() {
               </div>
 
               {/* Hours */}
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <Clock size={18} color="#b2996a" />
+              <div style={{ display: "flex", alignItems: "flex-start", gap: isMobile ? "11px" : "14px" }}>
+                <div style={{ width: isMobile ? "34px" : "40px", height: isMobile ? "34px" : "40px", borderRadius: "50%", background: "rgba(178, 153, 106, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <Clock size={isMobile ? 15 : 18} color="#b2996a" />
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>BUSINESS HOURS</span>
-                  <p style={{ fontSize: "14px", color: "#1a3a52", margin: 0, textAlign: "left" }}>Monday – Saturday: 10:00 AM – 7:00 PM (PKT)</p>
+                  <span style={{ fontSize: isMobile ? "9.5px" : "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 600, display: "block", marginBottom: "2px" }}>BUSINESS HOURS</span>
+                  <p className="enquire-advisor-text" style={{ fontSize: isMobile ? "12.5px" : "14px", color: "#1a3a52", margin: 0, textAlign: "left" }}>Monday – Saturday: 10:00 AM – 7:00 PM (PKT)</p>
                 </div>
               </div>
             </div>

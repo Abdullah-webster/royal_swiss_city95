@@ -39,13 +39,13 @@ export default function Location() {
   }, []);
 
   const commuteDestinations = [
-    { landmark: "Lahore Ring Road (SL-3 Interchange)", distance: "3.5 km", time: "5 Mins", corridor: "Direct Signal-Free Interchange" },
-    { landmark: "Sharaqpur Sharif Interchange", distance: "6.0 km", time: "8 Mins", corridor: "Riverfront Main Boulevard" },
-    { landmark: "M-2 Motorway (Ravi / Babu Sabu)", distance: "8.0 km", time: "10 Mins", corridor: "National Motorway Link" },
-    { landmark: "Thokar Niaz Baig / Canal Bank", distance: "14.0 km", time: "15 Mins", corridor: "Canal Bank Arterial Corridor" },
-    { landmark: "Gulberg / Main Boulevard", distance: "21.0 km", time: "22 Mins", corridor: "Ring Road Express Route" },
-    { landmark: "Allama Iqbal Airport (LHE)", distance: "28.0 km", time: "25 Mins", corridor: "Non-Stop Ring Road Loop" },
-    { landmark: "DHA Lahore (Phase 5 / 6)", distance: "30.0 km", time: "28 Mins", corridor: "Direct Expressway Speedway" },
+    { landmark: "Lahore Ring Road (SL-3 Interchange)", time: "5 Mins", corridor: "Direct Signal-Free Interchange" },
+    { landmark: "Sharaqpur Sharif Interchange", time: "8 Mins", corridor: "Riverfront Main Boulevard" },
+    { landmark: "M-2 Motorway (Ravi / Babu Sabu)", time: "10 Mins", corridor: "National Motorway Link" },
+    { landmark: "Thokar Niaz Baig / Canal Bank", time: "15 Mins", corridor: "Canal Bank Arterial Corridor" },
+    { landmark: "Gulberg / Main Boulevard", time: "22 Mins", corridor: "Ring Road Express Route" },
+    { landmark: "Allama Iqbal Airport (LHE)", time: "25 Mins", corridor: "Non-Stop Ring Road Loop" },
+    { landmark: "DHA Lahore (Phase 5 / 6)", time: "28 Mins", corridor: "Direct Expressway Speedway" },
   ];
 
   const accessDetails = [
@@ -80,7 +80,7 @@ export default function Location() {
           </div>
           <h1 className="location-ultra-title">Location & Connectivity</h1>
           <p className="location-ultra-sub">
-            Prime riverfront setting engineered by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. Signal-free transit to Ring Road (5 mins), M-2 Motorway (10 mins), and Airport (25 mins).
+            Prime riverfront setting by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. Signal-free transit to Ring Road (5 mins), M-2 Motorway (10 mins), and Airport (25 mins).
           </p>
         </div>
       </section>
@@ -109,11 +109,11 @@ export default function Location() {
           </div>
         </section>
 
-        {/* Section 2: Commute Distances Table */}
+        {/* Section 2: Commute Travel Times Table */}
         <section id="transit-schedule" className="location-commute-section">
           <div className="location-table-header-box">
             <span className="location-table-kicker">PRIME ARTERIAL CONNECTIVITY</span>
-            <h2 className="location-table-title">Strategic Riverfront Positioning — Travel Times & Distances</h2>
+            <h2 className="location-table-title">Strategic Riverfront Positioning — Travel Times</h2>
             <p className="location-table-sub">
               Direct signal-free interchange access connecting Royal Swiss City to Lahore's key commercial nodes, motorways, and airport terminals.
             </p>
@@ -123,23 +123,23 @@ export default function Location() {
             <table className="location-luxury-table">
               <thead>
                 <tr>
-                  <th style={{ width: "42%" }}>Key Landmark / Destination</th>
-                  <th style={{ width: "20%" }}>Distance</th>
-                  <th style={{ width: "18%" }}>Est. Drive Time</th>
-                  <th className="th-corridor" style={{ width: "20%" }}>Access Corridor</th>
+                  <th style={{ width: "50%" }}>Key Landmark / Destination</th>
+                  <th style={{ width: "22%" }}>Est. Drive Time</th>
+                  <th className="th-corridor" style={{ width: "28%" }}>Access Corridor</th>
                 </tr>
               </thead>
               <tbody>
                 {commuteDestinations.map((c, i) => (
                   <tr key={c.landmark} className={i % 2 === 0 ? "row-even" : "row-odd"}>
-                    <td className="dest-name-cell">
-                      <MapPin size={13} color="#b2996a" style={{ flexShrink: 0 }} />
-                      <div className="dest-name-stack">
-                        <span className="dest-name">{c.landmark}</span>
-                        <span className="dest-corridor-mobile">{c.corridor}</span>
+                    <td>
+                      <div className="dest-name-cell">
+                        <MapPin size={13} color="#b2996a" style={{ flexShrink: 0 }} />
+                        <div className="dest-name-stack">
+                          <span className="dest-name">{c.landmark}</span>
+                          <span className="dest-corridor-mobile">{c.corridor}</span>
+                        </div>
                       </div>
                     </td>
-                    <td className="dest-dist">{c.distance}</td>
                     <td>
                       <span className="dest-time-badge">{c.time}</span>
                     </td>

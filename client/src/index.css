@@ -6679,6 +6679,7 @@ h1.plan-ultra-title,
 .plan-accordions-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    align-items: start;
     gap: 20px;
 }
 
@@ -6753,11 +6754,25 @@ h1.plan-ultra-title,
     color: #1a3a52;
     display: block;
     margin-bottom: 3px;
+    font-size: 11.5px !important;
 }
 
 .faq-mini-a {
     color: #555;
     margin: 0;
+    font-size: 11.5px !important;
+}
+
+.faq-page h3.faq-question-heading,
+.faq-page .faq-answer-text {
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+}
+
+@media (max-width: 768px) {
+    .faq-page h3.faq-question-heading,
+    .faq-page .faq-answer-text {
+        font-size: clamp(15px, 3.8vw, 17px) !important;
+    }
 }
 
 /* Corporate Trust & Download Action Bar (Rounded Luxury Card) */
@@ -8734,5 +8749,152 @@ h2.location-table-title,
     .luxury-grid-footer .footer-bottom-logo img {
         width: 32px;
         height: 32px;
+    }
+}
+
+/* Enquire page scoped typography (overrides global h2/h3/p !important rules) */
+.enquire-page h2.enquire-hero-title {
+    font-size: clamp(32px, 4.2vw, 52px) !important;
+    font-weight: 300 !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.04em !important;
+}
+
+.enquire-page h2.enquire-card-title {
+    font-size: clamp(24px, 2.6vw, 34px) !important;
+    font-weight: 300 !important;
+    line-height: 1.2 !important;
+}
+
+.enquire-page h3.enquire-advisor-title {
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+}
+
+.enquire-page p.enquire-card-sub,
+.enquire-page p.enquire-advisor-text,
+.enquire-page p.enquire-trust-title,
+.enquire-page p.enquire-trust-sub,
+.enquire-page p.enquire-alert-title,
+.enquire-page p.enquire-alert-text {
+    text-align: left !important;
+}
+
+@media (max-width: 768px) {
+    .enquire-page h2.enquire-hero-title {
+        font-size: 22px !important;
+        line-height: 1.2 !important;
+        margin: 0 0 10px !important;
+    }
+
+    .enquire-page p.enquire-hero-sub {
+        font-size: 12.5px !important;
+        line-height: 1.55 !important;
+        text-align: center !important;
+    }
+
+    .enquire-page p.enquire-trust-title {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+    }
+
+    .enquire-page p.enquire-trust-sub {
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+        margin: 0 !important;
+    }
+
+    .enquire-page h2.enquire-card-title {
+        font-size: 20px !important;
+        line-height: 1.25 !important;
+        margin: 0 0 6px !important;
+    }
+
+    .enquire-page p.enquire-card-sub {
+        font-size: 12.5px !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+    }
+
+    .enquire-page h3.enquire-advisor-title {
+        font-size: 18px !important;
+        line-height: 1.25 !important;
+        margin: 0 !important;
+    }
+
+    .enquire-page p.enquire-advisor-text {
+        font-size: 12.5px !important;
+        line-height: 1.45 !important;
+        margin: 0 !important;
+    }
+
+    .enquire-page p.enquire-alert-title {
+        font-size: 13px !important;
+        line-height: 1.35 !important;
+        margin: 0 !important;
+    }
+
+    .enquire-page p.enquire-alert-text {
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+        margin: 4px 0 0 0 !important;
+    }
+
+    .developer-page h2.developer-section-title {
+        font-size: 22px !important;
+        line-height: 1.2 !important;
+    }
+
+    .developer-page p.developer-section-sub {
+        font-size: 12.5px !important;
+        line-height: 1.5 !important;
+        text-align: center !important;
+    }
+
+    .home-page h4.home-leader-name {
+        font-size: 13.5px !important;
+        line-height: 1.25 !important;
+        margin: 0 0 3px 0 !important;
+    }
+
+    .home-page p.home-leader-role {
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+        margin: 0 !important;
+    }
+
+    .developer-page h4.developer-leader-name {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        margin: 0 0 2px 0 !important;
+    }
+
+    .developer-page p.developer-leader-role {
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+        margin: 0 !important;
+    }
+
+    .developer-page h2.developer-modal-title {
+        font-size: 17px !important;
+        line-height: 1.25 !important;
+        margin: 0 0 12px 0 !important;
+    }
+
+    .developer-page h3.developer-modal-card-title {
+        font-size: 13.5px !important;
+        line-height: 1.3 !important;
+        margin: 0 0 3px 0 !important;
+    }
+
+    .developer-page p.developer-modal-card-desc {
+        font-size: 11.5px !important;
+        line-height: 1.45 !important;
+        text-align: left !important;
+        margin: 0 !important;
     }
 }

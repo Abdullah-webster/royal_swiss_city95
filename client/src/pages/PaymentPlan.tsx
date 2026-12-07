@@ -69,7 +69,6 @@ export default function PaymentPlan() {
     "Development charges will be PKR 300,000/- Per Marla.",
     "These are pre-launch prices and are applicable for a limited time only.",
     "Management reserves the right to revise prices or payment plans without prior notice.",
-    "All pay orders, bank drafts, and cross cheques must be drawn exclusively in favor of HABIB RAFIQ CONSTRUCTION PVT LTD.",
   ];
 
   const compactSteps = [
@@ -94,7 +93,7 @@ export default function PaymentPlan() {
     },
     {
       q: "Who is the official developer?",
-      a: "Royal Swiss City Lahore is exclusively developed and engineered by HABIB RAFIQ CONSTRUCTION PVT LTD, with 60+ years of national infrastructure excellence.",
+      a: "Royal Swiss City Lahore is exclusively developed by HABIB RAFIQ CONSTRUCTION PVT LTD, with 60+ years of national infrastructure excellence.",
     },
     {
       q: "What are the development charges & prime location fees?",
@@ -128,7 +127,7 @@ export default function PaymentPlan() {
           </div>
           <h1 className="plan-ultra-title">Royal Swiss City Lahore — Payment Plan</h1>
           <p className="plan-ultra-sub">
-            Pre-launch residential plots engineered by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. 48 monthly installments with 10% upfront payment discount.
+            Pre-launch residential plots by <strong>HABIB RAFIQ CONSTRUCTION PVT LTD</strong>. 48 monthly installments with 10% upfront payment discount.
           </p>
         </div>
       </section>
