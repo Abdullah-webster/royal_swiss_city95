@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, Home } from "lucide-react";
@@ -5,6 +6,27 @@ import { useLocation } from "wouter";
 
 export default function NotFound() {
   const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    document.title = "404 - Page Not Found | Royal Swiss City Lahore";
+
+    const setRobotsMeta = (name: string, content: string) => {
+      let element = document.querySelector(`meta[name="${name}"]`);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute("name", name);
+        document.head.appendChild(element);
+      }
+      element.setAttribute("content", content);
+    };
+
+    setRobotsMeta("robots", "noindex, nofollow");
+    setRobotsMeta("googlebot", "noindex, nofollow");
+    setRobotsMeta("bingbot", "noindex, nofollow");
+
+    // Remove any inherited canonical or hreflang links so 404 pages never point canonical to homepage
+    document.querySelectorAll("link[rel='canonical'], link[rel='alternate'][hreflang]").forEach((el) => el.remove());
+  }, []);
 
   const handleGoHome = () => {
     setLocation("/");

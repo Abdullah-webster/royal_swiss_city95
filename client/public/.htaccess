@@ -130,12 +130,19 @@
   # 3. Redirect deprecated sitemaps
   RewriteRule ^sitemap-urdu\.xml$ /sitemap.xml [R=301,L]
 
-  # 4. Don't rewrite existing files or directories
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  
-  # 5. Rewrite everything else to index.html for SPA routing
-  RewriteRule ^ index.html [L]
+  # 3b. Return HTTP 410 Gone for legacy WordPress & Directorist paths
+  RewriteRule ^(wp-content|wp-admin|wp-includes|wp-json|xmlrpc\.php|index\.php)(/|$) - [G,L]
+
+  # 4. Serve existing files, directories, and PHP API routes directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 5. Rewrite only valid React SPA routes to index.html
+  RewriteRule ^(developer|payment-plan|location|the-city|enquire|faq|projects)/?$ index.html [L,NC]
+
+  # 6. Return HTTP 404 Not Found for any other unknown path
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # ============================================================

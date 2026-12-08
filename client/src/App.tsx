@@ -16,6 +16,7 @@ const TheCity = lazy(() => import("./pages/TheCity"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const PaymentPlan = lazy(() => import("./pages/PaymentPlan"));
 const Location = lazy(() => import("./pages/Location"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   const [location] = useLocation();
@@ -36,7 +37,9 @@ export default function App() {
 
   let page;
 
-  if (normalizedPath === "/developer") {
+  if (normalizedPath === "/") {
+    page = <Home />;
+  } else if (normalizedPath === "/developer") {
     page = (
       <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
         <Developer />
@@ -79,7 +82,11 @@ export default function App() {
       </Suspense>
     );
   } else {
-    page = <Home />;
+    page = (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1E2B" }} />}>
+        <NotFound />
+      </Suspense>
+    );
   }
 
   return (
