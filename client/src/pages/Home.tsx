@@ -8,17 +8,8 @@ import { animateLegacySection, animateFooter } from "@/utils/sectionAnimations";
 import { SEOHead } from "@/components/SEOHead";
 import { SEO_CONFIG } from "@/config/seo";
 
-const img = { logo: "/logo.webp?v=2", hero: "/city-aerial.webp", city: "/city-aerial.webp", developer: "/hrl-highrise.webp", green: "/green-energy.webp", chairman: "/chairman.webp", ceo: "/ceo.webp", partnership: "/hand_shaking.webp", aerial: "/city-aerial.webp" };
+const img = { logo: "/logo.webp?v=2", hero: "/city-aerial.webp", city: "/city-aerial.webp", developer: "/hrl-highrise.webp", green: "/green-energy.webp", chairman: "/chairman.webp", ceo: "/ceo.webp", director: "/khawaja-shahzeb-akram.webp", partnership: "/hand_shaking.webp", aerial: "/city-aerial.webp" };
 
-// SEO Keywords for on-page content
-const SEO_KEYWORDS = {
-  primary: "best society in lahore",
-  secondary: "best place to live in lahore",
-  tertiary: "gated community lahore",
-  quaternary: "residential area pakistan",
-  quinary: "luxury housing lahore",
-  senary: "HABIB RAFIQ CONSTRUCTION PVT LTD royal swiss city"
-};
 const nav = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
 const navMobile = ["HOME", "THE CITY", "PAYMENT PLAN", "LOCATION", "DEVELOPER", "CONTACT US"];
 const communityCards = [
@@ -187,11 +178,7 @@ export default function Home() {
           <span className="legacy-label-years">YEARS OF LEGACY</span>
           <h2 className="legacy-label-legacy" style={{ color: "#ffffff" }}>HABIB RAFIQ CONSTRUCTION PVT LTD</h2>
           <div className="legacy-divider-line" />
-          <p className="legacy-tagline" style={{ color: "#ffffff" }}>ROYAL SWISS CITY - SHAPING COMMUNITIES, BUILDING BETTER TOMORROW</p>
-        </div>
-        {/* Hidden SEO content */}
-        <div style={{ display: "none", fontSize: "0", overflow: "hidden" }}>
-          <p>Master Planned Community by HABIB RAFIQ CONSTRUCTION PVT LTD SIX DECADES OF ENGINEERING & INFRASTRUCTURE EXCELLENCE | Generations of Vision & Governance. Royal Swiss City represents the best society in lahore. Our gated community in lahore features world-class amenities. As the best place to live in lahore, Royal Swiss City offers luxury housing in lahore. This residential area in pakistan is developed by HABIB RAFIQ CONSTRUCTION PVT LTD, delivering premium residential plots in lahore (3.5 Marla & 5 Marla). The best gated community in lahore pakistan for investment properties in lahore.</p>
+          <p className="legacy-tagline" style={{ color: "#ffffff" }}>MEET THE LEADERSHIP SHAPING OUR VISION</p>
         </div>
       </div>
 
@@ -236,7 +223,7 @@ export default function Home() {
             </div>
             <div className="legacy-card__divider"></div>
             <div className="legacy-card__content">
-              <small>CHIEF EXECUTIVE OFFICER</small>
+              <small>CEO — ROYAL SWISS CITY PVT LTD</small>
               <h3 style={{ textTransform: "uppercase" }}>SOHAIB SHAHID RAFIQ</h3>
               <div className="legacy-card__decoration">
                 <span></span>
@@ -250,7 +237,35 @@ export default function Home() {
                 <p className="legacy-quote">We are creating spaces where future generations can thrive.</p>
               </div>
               <a href="/developer#ceo-message" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
-              <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
+              <div className="legacy-card__watermark">ROYAL SWISS CITY PVT LTD</div>
+            </div>
+          </article>
+
+          {/* Director Card (Royal Swiss City) */}
+          <article className="legacy-card legacy-card--director reveal-item">
+            <div className="legacy-card__image-wrapper">
+              <img src={img.director} alt="Khawaja Shahzeb Akram - Director of Royal Swiss City" />
+              <div className="legacy-card__image-label">
+                <span>TRUST, TRANSPARENCY & ENDURING VALUE</span>
+              </div>
+            </div>
+            <div className="legacy-card__divider"></div>
+            <div className="legacy-card__content">
+              <small>DIRECTOR — ROYAL SWISS CITY PVT LTD</small>
+              <h3 style={{ textTransform: "uppercase" }}>KHAWAJA SHAHZEB AKRAM</h3>
+              <div className="legacy-card__decoration">
+                <span></span>
+                <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
+                  <circle cx="3" cy="3" r="3" />
+                </svg>
+                <span></span>
+              </div>
+              <div className="legacy-card__quote-section">
+                <div className="legacy-card__quote-mark">"</div>
+                <p className="legacy-quote">Chairman of the Khawaja Group of Companies, a leading pharmaceutical group across Pakistan and abroad.</p>
+              </div>
+              <a href="/developer" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL PROFILE →</a>
+              <div className="legacy-card__watermark">ROYAL SWISS CITY PVT LTD</div>
             </div>
           </article>
         </div>
@@ -258,23 +273,33 @@ export default function Home() {
 
       {/* Mobile Version - Simple Layout */}
       {isMobile && (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", margin: "30px 0 40px 0" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", margin: "24px 0 36px 0" }}>
           {/* Chairman Card Mobile */}
           <div style={{ textAlign: "center" }}>
-            <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
-              <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+            <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "125px" }}>
+              <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
             </div>
-            <h3 className="home-leader-name" style={{ fontSize: "13.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h3>
-            <p className="home-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
+            <h3 className="home-leader-name" style={{ fontSize: "11.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.04em", textTransform: "uppercase" }}>Shahid Rafiq</h3>
+            <p className="home-leader-role" style={{ fontSize: "8.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.02em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
           </div>
 
           {/* CEO Card Mobile */}
           <div style={{ textAlign: "center" }}>
-            <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
-              <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City, Leading Premium Development" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+            <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "125px" }}>
+              <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City, Leading Premium Development" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
             </div>
-            <h3 className="home-leader-name" style={{ fontSize: "13.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h3>
-            <p className="home-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
+            <h3 className="home-leader-name" style={{ fontSize: "11.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.04em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h3>
+            <p className="home-leader-role" style={{ fontSize: "8.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.02em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>CEO, Royal Swiss City Pvt Ltd</p>
+          </div>
+
+          {/* Director Card Mobile (Royal Swiss City) */}
+          <div style={{ textAlign: "center" }}>
+            <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "125px" }}>
+              <img src={img.director} alt="Khawaja Shahzeb Akram - Director of Royal Swiss City" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
+            </div>
+            <h3 className="home-leader-name" style={{ fontSize: "11.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.04em", textTransform: "uppercase" }}>Khawaja Shahzeb Akram</h3>
+            <p className="home-leader-role" style={{ fontSize: "8.5px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.02em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Director, Royal Swiss City Pvt Ltd</p>
+            <p className="home-leader-bio" style={{ fontSize: "8px", color: "rgba(255, 255, 255, 0.75)", margin: "3px 0 0 0", textTransform: "none", letterSpacing: "0.01em", fontFamily: "var(--sans)", fontWeight: 400, lineHeight: 1.25, textAlign: "center" }}>Chairman of Khawaja Group of Companies</p>
           </div>
         </div>
       )}
@@ -429,7 +454,7 @@ export default function Home() {
                 >
                   <div className="partner-tile-logo-wrap">
                     {dealer.logo ? (
-                      <img src={dealer.logo} alt="" loading="lazy" />
+                      <img src={dealer.logo} alt={`${dealer.name} - Business Sales Associate`} loading="lazy" />
                     ) : (
                       <span style={{ fontSize: "12px", color: "#256131", fontWeight: 700 }}>{dealer.shortName}</span>
                     )}
@@ -525,30 +550,6 @@ export default function Home() {
         </div>
       </div>
     )}
-    {/* MASSIVE SEO CONTENT SECTION - Hidden but indexed */}
-
-        {/* Hidden SEO Content - Visible to search engines, hidden from users */}
-    {/* Hidden SEO Content */}
-    <div style={{ position: "fixed", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-      <h2>Why Royal Swiss City is the Best Society in Lahore</h2>
-      <p>Looking for the best society in lahore or the best place to live in lahore? Royal Swiss City is Pakistan's premier gated community in lahore offering world-class amenities. This residential area in pakistan combines luxury housing in lahore with premium residential plots in lahore. Our best gated community in lahore provides everything needed.</p>
-      <h3>Premium Residential Plots in Lahore (3.5 & 5 Marla)</h3>
-      <p>Royal Swiss City offers residential plots in lahore in MARLA 3.5 (PKR 1,850,000) and MARLA 5 (PKR 2,500,000) on an official 4-year installment plan. These investment properties in lahore are ideal for both end-users and investors looking for the best housing in lahore.</p>
-      <h3>HABIB RAFIQ CONSTRUCTION PVT LTD: Building Pakistan's Best Communities</h3>
-      <p>With over 60 years of experience, HABIB RAFIQ CONSTRUCTION PVT LTD has created iconic projects across Pakistan. Royal Swiss City represents the best of this legacy - combining infrastructure expertise with modern residential planning. Our HABIB RAFIQ CONSTRUCTION PVT LTD royal swiss city project brings best practices in gated communities to create the ultimate best place to live in lahore.</p>
-      <h3>Sustainable Living in Lahore's Best Society</h3>
-      <p>Royal Swiss City is committed to sustainable development with solar infrastructure, comprehensive water management, and environmental conservation. This eco-friendly residential community proves that the best society in lahore must be green and sustainable. Located in the riverfront development zone of lahore, it offers natural beauty with modern infrastructure.</p>
-    </div>
-
-        
-
-
-
-
-
-
-
-
     </main>
   
 

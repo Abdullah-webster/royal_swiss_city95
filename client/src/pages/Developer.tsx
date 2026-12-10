@@ -12,6 +12,7 @@ const img = {
   heroMobile: "/hero-dev-mobile.webp",
   chairman: "/chairman.webp",
   ceo: "/ceo.webp",
+  director: "/khawaja-shahzeb-akram.webp",
 };
 
 const projectsByCategory = {
@@ -125,7 +126,7 @@ export default function Developer() {
 
       {/* 1. Leadership Section */}
       <section className="legacy-quotes-section reveal-section" style={{ background: "#FAF8F5", padding: "48px 20px 40px" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+        <div style={{ maxWidth: "1380px", margin: "0 auto" }}>
 
           {/* Section Header */}
           <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 32px" }}>
@@ -136,17 +137,17 @@ export default function Developer() {
               Generations of Vision, Engineering & Trust
             </h1>
             <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0, textAlign: "center" }}>
-              Over six decades of civil infrastructure leadership steering Pakistan's premier national urban developments.
+              Over six decades of civil infrastructure leadership guiding Pakistan's premier national urban developments.
             </p>
           </div>
 
-          {/* Desktop Version: Two Proportional, Balanced Cards */}
+          {/* Desktop Version: Three Proportional, Balanced Cards */}
           {!isMobileView && (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px", alignItems: "stretch" }}>
 
               {/* Chairman Card */}
-              <article id="chairman-message" style={{ background: "#ffffff", borderRadius: "14px", border: "1px solid #dcd5ca", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", overflow: "hidden", display: "flex", minHeight: "360px" }}>
-                <div style={{ width: "38%", minWidth: "38%", background: "#111", position: "relative" }}>
+              <article id="chairman-message" style={{ background: "#ffffff", borderRadius: "14px", border: "1px solid #dcd5ca", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", overflow: "hidden", display: "flex", height: "100%", minHeight: "360px" }}>
+                <div style={{ width: "37%", minWidth: "37%", background: "#111", position: "relative", borderRight: "1px solid #eee8df" }}>
                   <img
                     src={img.chairman}
                     alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD"
@@ -154,27 +155,27 @@ export default function Developer() {
                     loading="eager"
                   />
                 </div>
-                <div style={{ flex: 1, padding: "26px 26px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                <div style={{ flex: 1, padding: "22px 18px", display: "flex", flexDirection: "column", justifyContent: "flex-start" }}>
                   <div>
-                    <span style={{ fontSize: "10.5px", letterSpacing: "1.8px", color: "#b2996a", fontWeight: 700, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
+                    <span style={{ fontSize: "9.5px", letterSpacing: "1.6px", color: "#b2996a", fontWeight: 700, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
                       CHAIRMAN
                     </span>
-                    <h3 style={{ fontFamily: "var(--serif)", fontSize: "22px", fontWeight: 600, color: "#1a3a52", margin: "0 0 12px 0", letterSpacing: "0.5px" }}>
+                    <h3 className="developer-leader-name" style={{ fontFamily: "var(--serif)", fontSize: "16px", fontWeight: 600, color: "#1a3a52", margin: "0 0 10px 0", letterSpacing: "0.3px" }}>
                       SHAHID RAFIQ
                     </h3>
-                    <blockquote style={{ margin: "0 0 12px 0", paddingLeft: "12px", borderLeft: "2.5px solid #b2996a", fontFamily: "var(--serif)", fontSize: "14.5px", fontStyle: "italic", color: "#1a3a52", lineHeight: 1.45 }}>
+                    <blockquote style={{ margin: "0 0 10px 0", paddingLeft: "10px", borderLeft: "2.5px solid #b2996a", fontFamily: "var(--serif)", fontSize: "13px", fontStyle: "italic", color: "#1a3a52", lineHeight: 1.45 }}>
                       "Building on this legacy, we now bring national-scale engineering expertise to modern riverfront housing."
                     </blockquote>
-                    <p style={{ fontSize: "12px", lineHeight: "1.6", color: "#555", margin: 0 }}>
-                      Shahid Rafiq is Chairman of HABIB RAFIQ CONSTRUCTION PVT LTD and lead developer behind Royal Swiss City Lahore. With over four decades steering Pakistan's most prominent civil infrastructure developments, his governance ensures landmark execution and long-term asset value.
+                    <p style={{ fontSize: "11px", lineHeight: "1.55", color: "#555", margin: 0, textAlign: "left" }}>
+                      Shahid Rafiq is Chairman of HABIB RAFIQ CONSTRUCTION PVT LTD and lead developer behind Royal Swiss City Lahore. With over four decades leading Pakistan's most prominent civil infrastructure developments, his governance ensures landmark execution and long-term asset value.
                     </p>
                   </div>
                 </div>
               </article>
 
               {/* CEO Card */}
-              <article id="ceo-message" style={{ background: "#ffffff", borderRadius: "14px", border: "1px solid #dcd5ca", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", overflow: "hidden", display: "flex", minHeight: "360px" }}>
-                <div style={{ width: "38%", minWidth: "38%", background: "#111", position: "relative" }}>
+              <article id="ceo-message" style={{ background: "#ffffff", borderRadius: "14px", border: "1px solid #dcd5ca", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", overflow: "hidden", display: "flex", height: "100%", minHeight: "360px" }}>
+                <div style={{ width: "37%", minWidth: "37%", background: "#111", position: "relative", borderRight: "1px solid #eee8df" }}>
                   <img
                     src={img.ceo}
                     alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD"
@@ -182,19 +183,47 @@ export default function Developer() {
                     loading="eager"
                   />
                 </div>
-                <div style={{ flex: 1, padding: "26px 26px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                <div style={{ flex: 1, padding: "22px 18px", display: "flex", flexDirection: "column", justifyContent: "flex-start" }}>
                   <div>
-                    <span style={{ fontSize: "10.5px", letterSpacing: "1.8px", color: "#b2996a", fontWeight: 700, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
-                      CHIEF EXECUTIVE OFFICER
+                    <span style={{ fontSize: "9.5px", letterSpacing: "1.6px", color: "#b2996a", fontWeight: 700, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
+                      CEO — ROYAL SWISS CITY PVT LTD
                     </span>
-                    <h3 style={{ fontFamily: "var(--serif)", fontSize: "22px", fontWeight: 600, color: "#1a3a52", margin: "0 0 12px 0", letterSpacing: "0.5px" }}>
+                    <h3 className="developer-leader-name" style={{ fontFamily: "var(--serif)", fontSize: "16px", fontWeight: 600, color: "#1a3a52", margin: "0 0 10px 0", letterSpacing: "0.3px" }}>
                       SOHAIB SHAHID RAFIQ
                     </h3>
-                    <blockquote style={{ margin: "0 0 12px 0", paddingLeft: "12px", borderLeft: "2.5px solid #b2996a", fontFamily: "var(--serif)", fontSize: "14.5px", fontStyle: "italic", color: "#1a3a52", lineHeight: 1.45 }}>
+                    <blockquote style={{ margin: "0 0 10px 0", paddingLeft: "10px", borderLeft: "2.5px solid #b2996a", fontFamily: "var(--serif)", fontSize: "13px", fontStyle: "italic", color: "#1a3a52", lineHeight: 1.45 }}>
                       "We are creating smart, sustainable communities where future generations can live, thrive, and prosper."
                     </blockquote>
-                    <p style={{ fontSize: "12px", lineHeight: "1.6", color: "#555", margin: 0 }}>
-                      Sohaib Shahid Rafiq serves as Chief Executive Officer of HABIB RAFIQ CONSTRUCTION PVT LTD. Spearheading the master planning and execution of Royal Swiss City Lahore, he drives solar integration, riverfront connectivity, and state-of-the-art urban engineering.
+                    <p style={{ fontSize: "11px", lineHeight: "1.55", color: "#555", margin: 0, textAlign: "left" }}>
+                      Sohaib Shahid Rafiq serves as Chief Executive Officer of Royal Swiss City Pvt Ltd. Spearheading the master planning and execution of Royal Swiss City Lahore, he drives solar integration, riverfront connectivity, and state-of-the-art urban engineering.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              {/* Director Card (Royal Swiss City) */}
+              <article id="director-message" style={{ background: "#ffffff", borderRadius: "14px", border: "1px solid #dcd5ca", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", overflow: "hidden", display: "flex", height: "100%", minHeight: "360px" }}>
+                <div style={{ width: "37%", minWidth: "37%", background: "#111", position: "relative", borderRight: "1px solid #eee8df" }}>
+                  <img
+                    src={img.director}
+                    alt="Khawaja Shahzeb Akram - Director of Royal Swiss City"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
+                    loading="eager"
+                  />
+                </div>
+                <div style={{ flex: 1, padding: "22px 18px", display: "flex", flexDirection: "column", justifyContent: "flex-start" }}>
+                  <div>
+                    <span style={{ fontSize: "9.5px", letterSpacing: "1.6px", color: "#b2996a", fontWeight: 700, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
+                      DIRECTOR — ROYAL SWISS CITY PVT LTD
+                    </span>
+                    <h3 className="developer-leader-name" style={{ fontFamily: "var(--serif)", fontSize: "16px", fontWeight: 600, color: "#1a3a52", margin: "0 0 10px 0", letterSpacing: "0.3px" }}>
+                      KHAWAJA SHAHZEB AKRAM
+                    </h3>
+                    <blockquote style={{ margin: "0 0 10px 0", paddingLeft: "10px", borderLeft: "2.5px solid #b2996a", fontFamily: "var(--serif)", fontSize: "13px", fontStyle: "italic", color: "#1a3a52", lineHeight: 1.45 }}>
+                      "Delivering a thoughtfully planned sanctuary built on trust, transparency, and enduring value."
+                    </blockquote>
+                    <p style={{ fontSize: "11px", lineHeight: "1.55", color: "#555", margin: 0, textAlign: "left" }}>
+                      Khawaja Shahzeb Akram is the Chairman of the Khawaja Group of Companies, a well-established pharmaceutical group with a strong presence in Pakistan and abroad. The group comprises Pharma Health Pakistan (Pvt.) Ltd., Mass Pharma (Pvt.) Ltd., Gallop Water Sciences (Pvt.) Ltd., Derresthetic UK Ltd., and S.J&amp;U Enterprises, a nationwide pharmaceutical distribution network.
                     </p>
                   </div>
                 </div>
@@ -203,25 +232,35 @@ export default function Developer() {
             </div>
           )}
 
-          {/* Mobile Version - Clean 2-Column Grid */}
+          {/* Mobile Version - Clean 3-Column Grid */}
           {isMobileView && (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", margin: "16px 0 0 0" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", margin: "16px 0 0 0" }}>
               {/* Chairman Card Mobile */}
-              <div style={{ textAlign: "center", background: "#ffffff", borderRadius: "10px", padding: "10px", border: "1px solid #dcd5ca", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}>
-                <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
+              <div style={{ textAlign: "center", background: "#ffffff", borderRadius: "10px", padding: "8px", border: "1px solid #dcd5ca", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}>
+                <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "6px", height: "120px" }}>
                   <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
-                <h3 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h3>
-                <p className="developer-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
+                <h3 className="developer-leader-name" style={{ fontSize: "11px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.04em", textTransform: "uppercase" }}>Shahid Rafiq</h3>
+                <p className="developer-leader-role" style={{ fontSize: "8.5px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.02em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
               </div>
 
               {/* CEO Card Mobile */}
-              <div style={{ textAlign: "center", background: "#ffffff", borderRadius: "10px", padding: "10px", border: "1px solid #dcd5ca", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}>
-                <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
+              <div style={{ textAlign: "center", background: "#ffffff", borderRadius: "10px", padding: "8px", border: "1px solid #dcd5ca", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}>
+                <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "6px", height: "120px" }}>
                   <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
-                <h3 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h3>
-                <p className="developer-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
+                <h3 className="developer-leader-name" style={{ fontSize: "11px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.04em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h3>
+                <p className="developer-leader-role" style={{ fontSize: "8.5px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.02em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>CEO, Royal Swiss City Pvt Ltd</p>
+              </div>
+
+              {/* Director Card Mobile (Royal Swiss City) */}
+              <div style={{ textAlign: "center", background: "#ffffff", borderRadius: "10px", padding: "8px", border: "1px solid #dcd5ca", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}>
+                <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "6px", height: "120px" }}>
+                  <img src={img.director} alt="Khawaja Shahzeb Akram - Director of Royal Swiss City" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
+                </div>
+                <h3 className="developer-leader-name" style={{ fontSize: "11px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.04em", textTransform: "uppercase" }}>Khawaja Shahzeb Akram</h3>
+                <p className="developer-leader-role" style={{ fontSize: "8.5px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.02em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Director, Royal Swiss City Pvt Ltd</p>
+                <p className="developer-leader-bio" style={{ fontSize: "8px", color: "#555", margin: "3px 0 0 0", textTransform: "none", letterSpacing: "0.01em", fontFamily: "var(--sans)", fontWeight: 400, lineHeight: 1.25, textAlign: "center" }}>Chairman of Khawaja Group of Companies</p>
               </div>
             </div>
           )}

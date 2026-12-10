@@ -7,10 +7,10 @@ export const SEO_CONFIG = {
   // Global Meta Tags
   site: {
     name: "Royal Swiss City",
-    description: "بہترین سوسائٹی لاہور میں - Best Residential Community in Lahore, Pakistan. Premium gated community with 60+ years of legacy by HABIB RAFIQ CONSTRUCTION PVT LTD",
+    description: "Official portal of Royal Swiss City Lahore — a master-planned gated residential community on Ravi Riverfront developed by HABIB RAFIQ CONSTRUCTION PVT LTD.",
     url: "https://royalswisscity.com",
     language: "en",
-    alternateLanguages: ["ur", "en"],
+    alternateLanguages: ["en"],
     locale: "en_PK",
   },
 
@@ -23,9 +23,9 @@ export const SEO_CONFIG = {
       "Royal Swiss Multan",
       "Royal Swiss Housing",
       "Royal Swiss Payment plan",
-      "HABIB RAFIQ CONSTRUCTION PVT LTD ltd",
-      "HABIB RAFIQ CONSTRUCTION PVT LTD construction",
       "HABIB RAFIQ CONSTRUCTION PVT LTD",
+      "HRL",
+      "Habib Rafiq",
       "Smart city",
       "green city",
       "eco friendly",
@@ -128,8 +128,8 @@ export const SEO_CONFIG = {
   pages: {
     home: {
       title: "Royal Swiss City Lahore | Official Portal | HABIB RAFIQ CONSTRUCTION PVT LTD",
-      description: "Official website of Royal Swiss City Lahore by HABIB RAFIQ CONSTRUCTION PVT LTD Explore luxury residential plots (3.5 & 5 Marla) on Ravi Riverfront with an official 4-year installment plan.",
-      keywords: "Royal Swiss City, Royal Swiss City Lahore, payment plan, location map, HABIB RAFIQ CONSTRUCTION PVT LTD, HABIB RAFIQ CONSTRUCTION PVT LTD housing, residential plots Lahore, 3.5 marla, 5 marla, Ravi Riverfront",
+      description: "Official website of Royal Swiss City Lahore by HABIB RAFIQ CONSTRUCTION PVT LTD. Explore luxury residential plots (3.5 & 5 Marla) on Ravi Riverfront with an official 4-year installment plan.",
+      keywords: "Royal Swiss City Lahore, payment plan, location map, HABIB RAFIQ CONSTRUCTION PVT LTD, residential plots Lahore, 3.5 marla, 5 marla, Ravi Riverfront",
       canonical: "https://royalswisscity.com/",
     },
     
@@ -143,7 +143,7 @@ export const SEO_CONFIG = {
     developer: {
       title: "Developer & Builder | HABIB RAFIQ CONSTRUCTION PVT LTD - Royal Swiss City",
       description: "Royal Swiss City is engineered and built by HABIB RAFIQ CONSTRUCTION PVT LTD. Over 60 years of national infrastructure leadership, engineering, and trust.",
-      keywords: "HABIB RAFIQ CONSTRUCTION PVT LTD, HABIB RAFIQ CONSTRUCTION PVT LTD, Shahid Rafiq, Sohaib Shahid Rafiq, Royal Swiss City developer, builder, EPC contractor Pakistan",
+      keywords: "HABIB RAFIQ CONSTRUCTION PVT LTD, HRL, Shahid Rafiq, Sohaib Shahid Rafiq, Khawaja Shahzeb Akram, Royal Swiss City developer",
       canonical: "https://royalswisscity.com/developer",
     },
 
@@ -163,7 +163,7 @@ export const SEO_CONFIG = {
 
     enquire: {
       title: "Enquire About Royal Swiss City Lahore Plots | Payment Plans & Investment Info",
-      description: "Contact Royal Swiss City for 3.5 Marla (PKR 1,850,000) and 5 Marla (PKR 2,500,000) residential plot inquiries. Official 4-year payment plans by HABIB RAFIQ CONSTRUCTION PVT LTD",
+      description: "Contact Royal Swiss City for 3.5 Marla (PKR 1,850,000) and 5 Marla (PKR 2,500,000) residential plot inquiries. Official 4-year payment plans by HABIB RAFIQ CONSTRUCTION PVT LTD.",
       keywords: "Royal Swiss City inquiry, plot prices, payment plan, contact Royal Swiss City, 3.5 marla, 5 marla, booking information",
       canonical: "https://royalswisscity.com/enquire",
     },
@@ -195,7 +195,7 @@ export const SEO_CONFIG = {
       "@context": "https://schema.org",
       "@type": "HomeAndConstructionBusiness",
       "name": "HABIB RAFIQ CONSTRUCTION PVT LTD",
-      "alternateName": ["HABIB RAFIQ CONSTRUCTION PVT LTD", "HRL", "HRL Group"],
+      "alternateName": ["HABIB RAFIQ CONSTRUCTION PVT LTD", "HRL", "Habib Rafiq"],
       "parentOrganization": {
         "@type": "Organization",
         "name": "HABIB RAFIQ CONSTRUCTION PVT LTD Group"

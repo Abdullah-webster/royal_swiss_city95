@@ -143,8 +143,14 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # 5. Rewrite only valid React SPA routes to index.html
-  RewriteRule ^(developer|payment-plan|location|the-city|enquire|faq|projects)/?$ index.html [L,NC]
+  # 5. Serve pre-rendered static HTML for each valid React SPA route
+  RewriteRule ^developer/?$ _prerender/developer.html [L,NC]
+  RewriteRule ^projects/?$ _prerender/developer.html [L,NC]
+  RewriteRule ^payment-plan/?$ _prerender/payment-plan.html [L,NC]
+  RewriteRule ^location/?$ _prerender/location.html [L,NC]
+  RewriteRule ^the-city/?$ _prerender/the-city.html [L,NC]
+  RewriteRule ^enquire/?$ _prerender/enquire.html [L,NC]
+  RewriteRule ^faq/?$ _prerender/faq.html [L,NC]
 
   # 6. Return HTTP 404 Not Found for any other unknown path
   RewriteRule ^ - [R=404,L]

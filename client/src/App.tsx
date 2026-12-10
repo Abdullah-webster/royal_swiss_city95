@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import Home from "./pages/Home";
 import FloatingContacts from "./components/FloatingContacts";
+import { CustomScrollbar } from "./components/CustomScrollbar";
 
 declare global {
   interface Window {
@@ -93,6 +94,7 @@ export default function App() {
     <>
       {page}
       <FloatingContacts />
+      <CustomScrollbar />
     </>
   );
 }
