@@ -127,6 +127,11 @@
   RewriteCond %{QUERY_STRING} (eval\(|base64_|select%20|union%20|concat\(|drop%20table|<script|%3Cscript|benchmark\(|sleep\() [NC]
   RewriteRule .* - [F,L]
 
+  # 2b. Canonical 301 Redirect: HTTP -> HTTPS and www -> non-www (royalswisscity.com)
+  RewriteCond %{HTTP_HOST} ^www\.royalswisscity\.com$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http [NC]
+  RewriteRule ^(.*)$ https://royalswisscity.com/$1 [R=301,L]
+
   # 3. Redirect deprecated sitemaps
   RewriteRule ^sitemap-urdu\.xml$ /sitemap.xml [R=301,L]
 
