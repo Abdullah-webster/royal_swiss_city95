@@ -79,6 +79,7 @@ export function SiteHeader({ scrolled = false, forceScrolled = false }: SiteHead
     { label: "PAYMENT PLAN", href: "/payment-plan" },
     { label: "BUSINESS SALES ASSOCIATES", href: "/#partner" },
     { label: "GALLERY", href: "/#features" },
+    { label: "FAQS", href: "/faq" },
     { label: "CONTACT US", href: "/enquire" },
   ];
 
