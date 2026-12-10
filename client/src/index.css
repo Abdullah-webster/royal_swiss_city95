@@ -8770,6 +8770,25 @@ h2.location-table-title,
     line-height: 1.2 !important;
 }
 
+.home-page h3.home-desktop-leader-name {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+}
+
+.home-page p.home-desktop-leader-role {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+.home-page p.home-desktop-leader-bio {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    margin: 4px 0 0 0 !important;
+}
+
 .enquire-page h2.enquire-card-title {
     font-size: clamp(24px, 2.6vw, 34px) !important;
     font-weight: 300 !important;

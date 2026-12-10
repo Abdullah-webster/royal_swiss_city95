@@ -182,91 +182,38 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Desktop Version - Full Cards */}
+      {/* Desktop Version - Clean Portrait Cards Matching Mobile */}
       {!isMobile && (
-        <div className="legacy-quotes">
-          {/* Chairman Card */}
-          <article className="legacy-card legacy-card--chairman reveal-item">
-            <div className="legacy-card__image-wrapper">
-              <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" />
-              <div className="legacy-card__image-label">
-                <span>YEARS OF TRUST, QUALITY & EXCELLENCE</span>
-              </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "28px", maxWidth: "1020px", margin: "32px auto 48px auto", padding: "0 20px" }}>
+          {/* Chairman Card Desktop */}
+          <article className="reveal-item" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div style={{ width: "100%", borderRadius: "12px", overflow: "hidden", marginBottom: "16px", height: "340px", border: "1px solid rgba(178, 153, 106, 0.25)", boxShadow: "0 12px 30px rgba(0, 0, 0, 0.28)" }}>
+              <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} loading="lazy" />
             </div>
-            <div className="legacy-card__divider"></div>
-            <div className="legacy-card__content">
-              <small>CHAIRMAN</small>
-              <h3 style={{ textTransform: "uppercase" }}>SHAHID RAFIQ</h3>
-              <div className="legacy-card__decoration">
-                <span></span>
-                <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
-                  <circle cx="3" cy="3" r="3" />
-                </svg>
-                <span></span>
-              </div>
-              <div className="legacy-card__quote-section">
-                <div className="legacy-card__quote-mark">"</div>
-                <p className="legacy-quote">Building on this legacy, we now bring the same expertise to modern housing.</p>
-              </div>
-              <a href="/developer#chairman-message" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
-              <div className="legacy-card__watermark">HABIB RAFIQ CONSTRUCTION PVT LTD</div>
-            </div>
+            <h3 className="home-desktop-leader-name" style={{ fontSize: "20px", fontWeight: 600, color: "#b2996a", margin: "0 0 6px 0", fontFamily: "var(--serif)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Shahid Rafiq</h3>
+            <p className="home-desktop-leader-role" style={{ fontSize: "13px", color: "rgba(178, 153, 106, 0.92)", margin: "0", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.4, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
+            <a href="/developer#chairman-message" style={{ display: "inline-block", marginTop: "12px", color: "#b2996a", fontSize: "11px", letterSpacing: "1.2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 600, transition: "opacity 0.25s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
           </article>
 
-          {/* CEO Card */}
-          <article className="legacy-card legacy-card--ceo reveal-item">
-            <div className="legacy-card__image-wrapper">
-              <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD, Leading Premium Development" />
-              <div className="legacy-card__image-label">
-                <span>A VISION FOR TODAY. A PROMISE FOR TOMORROW.</span>
-              </div>
+          {/* CEO Card Desktop */}
+          <article className="reveal-item" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div style={{ width: "100%", borderRadius: "12px", overflow: "hidden", marginBottom: "16px", height: "340px", border: "1px solid rgba(178, 153, 106, 0.25)", boxShadow: "0 12px 30px rgba(0, 0, 0, 0.28)" }}>
+              <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City Pvt Ltd, Leading Premium Development" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} loading="lazy" />
             </div>
-            <div className="legacy-card__divider"></div>
-            <div className="legacy-card__content">
-              <small>CEO — ROYAL SWISS CITY PVT LTD</small>
-              <h3 style={{ textTransform: "uppercase" }}>SOHAIB SHAHID RAFIQ</h3>
-              <div className="legacy-card__decoration">
-                <span></span>
-                <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
-                  <circle cx="3" cy="3" r="3" />
-                </svg>
-                <span></span>
-              </div>
-              <div className="legacy-card__quote-section">
-                <div className="legacy-card__quote-mark">"</div>
-                <p className="legacy-quote">We are creating spaces where future generations can thrive.</p>
-              </div>
-              <a href="/developer#ceo-message" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
-              <div className="legacy-card__watermark">ROYAL SWISS CITY PVT LTD</div>
-            </div>
+            <h3 className="home-desktop-leader-name" style={{ fontSize: "20px", fontWeight: 600, color: "#b2996a", margin: "0 0 6px 0", fontFamily: "var(--serif)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h3>
+            <p className="home-desktop-leader-role" style={{ fontSize: "13px", color: "rgba(178, 153, 106, 0.92)", margin: "0", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.4, textAlign: "center" }}>CEO, Royal Swiss City Pvt Ltd</p>
+            <a href="/developer#ceo-message" style={{ display: "inline-block", marginTop: "12px", color: "#b2996a", fontSize: "11px", letterSpacing: "1.2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 600, transition: "opacity 0.25s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL MESSAGE →</a>
           </article>
 
-          {/* Director Card (Royal Swiss City) */}
-          <article className="legacy-card legacy-card--director reveal-item">
-            <div className="legacy-card__image-wrapper">
-              <img src={img.director} alt="Khawaja Shahzeb Akram - Director of Royal Swiss City" />
-              <div className="legacy-card__image-label">
-                <span>TRUST, TRANSPARENCY & ENDURING VALUE</span>
-              </div>
+          {/* Director Card Desktop (Royal Swiss City) */}
+          <article className="reveal-item" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div style={{ width: "100%", borderRadius: "12px", overflow: "hidden", marginBottom: "16px", height: "340px", border: "1px solid rgba(178, 153, 106, 0.25)", boxShadow: "0 12px 30px rgba(0, 0, 0, 0.28)" }}>
+              <img src={img.director} alt="Khawaja Shahzeb Akram - Director of Royal Swiss City Pvt Ltd" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} loading="lazy" />
             </div>
-            <div className="legacy-card__divider"></div>
-            <div className="legacy-card__content">
-              <small>DIRECTOR — ROYAL SWISS CITY PVT LTD</small>
-              <h3 style={{ textTransform: "uppercase" }}>KHAWAJA SHAHZEB AKRAM</h3>
-              <div className="legacy-card__decoration">
-                <span></span>
-                <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
-                  <circle cx="3" cy="3" r="3" />
-                </svg>
-                <span></span>
-              </div>
-              <div className="legacy-card__quote-section">
-                <div className="legacy-card__quote-mark">"</div>
-                <p className="legacy-quote">Chairman of the Khawaja Group of Companies, a leading pharmaceutical group across Pakistan and abroad.</p>
-              </div>
-              <a href="/developer" style={{ display: "block", marginTop: "16px", marginBottom: "16px", color: "#b2996a", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none", fontWeight: 500, transition: "all 0.3s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL PROFILE →</a>
-              <div className="legacy-card__watermark">ROYAL SWISS CITY PVT LTD</div>
-            </div>
+            <h3 className="home-desktop-leader-name" style={{ fontSize: "20px", fontWeight: 600, color: "#b2996a", margin: "0 0 6px 0", fontFamily: "var(--serif)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Khawaja Shahzeb Akram</h3>
+            <p className="home-desktop-leader-role" style={{ fontSize: "13px", color: "rgba(178, 153, 106, 0.92)", margin: "0", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.4, textAlign: "center" }}>Director, Royal Swiss City Pvt Ltd</p>
+            <p className="home-desktop-leader-bio" style={{ fontSize: "12px", color: "rgba(255, 255, 255, 0.72)", margin: "4px 0 0 0", fontFamily: "var(--sans)", fontWeight: 400, lineHeight: 1.4, textAlign: "center" }}>Chairman of Khawaja Group of Companies</p>
+            <a href="/developer" style={{ display: "inline-block", marginTop: "12px", color: "#b2996a", fontSize: "11px", letterSpacing: "1.2px", textTransform: "uppercase", textDecoration: "none", fontWeight: 600, transition: "opacity 0.25s ease" }} onMouseEnter={(e) => { (e.target as HTMLElement).style.opacity = "0.7"; }} onMouseLeave={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}>READ FULL PROFILE →</a>
           </article>
         </div>
       )}
