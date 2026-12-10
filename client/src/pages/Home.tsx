@@ -173,10 +173,6 @@ export default function Home() {
     <Breadcrumb />
     
     <SiteHeader scrolled={scrolled} />
-    {/* Main H1 - Primary page topic for SEO */}
-    <h1 style={{ position: "absolute", left: "-9999px", top: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-      Royal Swiss City Lahore – Premium Riverfront Living
-    </h1>
     
     <HeroCapsuleAnimation />
 
@@ -268,7 +264,7 @@ export default function Home() {
             <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
               <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD, 60 Years Real Estate Leadership" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
-            <h4 className="home-leader-name" style={{ fontSize: "13.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
+            <h3 className="home-leader-name" style={{ fontSize: "13.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h3>
             <p className="home-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
           </div>
 
@@ -277,7 +273,7 @@ export default function Home() {
             <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "10px", height: "160px" }}>
               <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO Royal Swiss City, Leading Premium Development" style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
             </div>
-            <h4 className="home-leader-name" style={{ fontSize: "13.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
+            <h3 className="home-leader-name" style={{ fontSize: "13.5px", fontWeight: 600, color: "#b2996a", margin: "0 0 3px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h3>
             <p className="home-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.9)", margin: "0", textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
           </div>
         </div>

@@ -201,11 +201,6 @@ export default function Enquire() {
 
   return (
     <main className="walkthrough-page enquire-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
-      {/* Main H1 - Primary page topic for SEO */}
-      <h1 style={{ position: "absolute", left: "-9999px", top: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-        Enquire About Royal Swiss City Plots - Contact Sales Team for Investment Opportunities in Lahore
-      </h1>
-      
       <SEOHead
         title={SEO_CONFIG.pages.enquire.title}
         description={SEO_CONFIG.pages.enquire.description}
@@ -249,7 +244,7 @@ export default function Enquire() {
         />
 
         <div style={{ position: "relative", zIndex: 2, maxWidth: "860px", margin: "0 auto" }}>
-          <h2 
+          <h1 
             className="enquire-hero-title"
             style={{ 
               fontFamily: "var(--serif)", 
@@ -262,7 +257,7 @@ export default function Enquire() {
             }}
           >
             Connect With Our <span style={{ color: "#b2996a" }}>Team</span>
-          </h2>
+          </h1>
           
           <p 
             className="enquire-hero-sub"

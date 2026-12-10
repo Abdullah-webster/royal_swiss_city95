@@ -132,9 +132,9 @@ export default function Developer() {
             <span style={{ fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#b2996a", fontWeight: 700, display: "block", marginBottom: "6px" }}>
               GOVERNANCE & STEWARDSHIP
             </span>
-            <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
+            <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(24px, 3.2vw, 38px)", color: "#1a3a52", fontWeight: 600, margin: "0 0 8px 0", lineHeight: 1.2 }}>
               Generations of Vision, Engineering & Trust
-            </h2>
+            </h1>
             <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.5, margin: 0, textAlign: "center" }}>
               Over six decades of civil infrastructure leadership steering Pakistan's premier national urban developments.
             </p>
@@ -211,7 +211,7 @@ export default function Developer() {
                 <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
                   <img src={img.chairman} alt="Shahid Rafiq - Chairman HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
-                <h4 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h4>
+                <h3 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Shahid Rafiq</h3>
                 <p className="developer-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chairman, Habib Rafiq Construction Pvt Ltd</p>
               </div>
 
@@ -220,7 +220,7 @@ export default function Developer() {
                 <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden", marginBottom: "8px", height: "150px" }}>
                   <img src={img.ceo} alt="Sohaib Shahid Rafiq - CEO HABIB RAFIQ CONSTRUCTION PVT LTD" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} loading="lazy" />
                 </div>
-                <h4 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h4>
+                <h3 className="developer-leader-name" style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a52", margin: "0 0 2px 0", fontFamily: "var(--serif)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Sohaib Shahid Rafiq</h3>
                 <p className="developer-leader-role" style={{ fontSize: "10px", color: "rgba(178, 153, 106, 0.95)", margin: 0, textTransform: "none", letterSpacing: "0.03em", fontFamily: "var(--sans)", fontWeight: 500, lineHeight: 1.25, textAlign: "center" }}>Chief Executive Officer, Habib Rafiq Construction Pvt Ltd</p>
               </div>
             </div>

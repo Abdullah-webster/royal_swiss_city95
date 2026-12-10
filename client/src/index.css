@@ -8753,7 +8753,7 @@ h2.location-table-title,
 }
 
 /* Enquire page scoped typography (overrides global h2/h3/p !important rules) */
-.enquire-page h2.enquire-hero-title {
+.enquire-page h1.enquire-hero-title {
     font-size: clamp(32px, 4.2vw, 52px) !important;
     font-weight: 300 !important;
     line-height: 1.15 !important;
@@ -8782,7 +8782,7 @@ h2.location-table-title,
 }
 
 @media (max-width: 768px) {
-    .enquire-page h2.enquire-hero-title {
+    .enquire-page h1.enquire-hero-title {
         font-size: 22px !important;
         line-height: 1.2 !important;
         margin: 0 0 10px !important;
@@ -8853,7 +8853,7 @@ h2.location-table-title,
         text-align: center !important;
     }
 
-    .home-page h4.home-leader-name {
+    .home-page h3.home-leader-name {
         font-size: 13.5px !important;
         line-height: 1.25 !important;
         margin: 0 0 3px 0 !important;
@@ -8866,7 +8866,7 @@ h2.location-table-title,
         margin: 0 !important;
     }
 
-    .developer-page h4.developer-leader-name {
+    .developer-page h3.developer-leader-name {
         font-size: 13px !important;
         line-height: 1.25 !important;
         margin: 0 0 2px 0 !important;

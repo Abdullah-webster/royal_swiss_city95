@@ -387,11 +387,6 @@ export default function FAQ() {
 
   return (
     <main className="walkthrough-page faq-page" style={{ "--hero-progress": heroProgress } as React.CSSProperties}>
-      {/* Hidden SEO H1 */}
-      <h1 style={{ position: "absolute", left: "-9999px", top: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-        Royal Swiss City Lahore FAQs - Master Plan, Plot Sizes, Payment Plans, Approvals & HABIB RAFIQ CONSTRUCTION PVT LTD Legacy
-      </h1>
-
       {/* Structured SEO Head */}
       <SEOHead
         title={SEO_CONFIG.pages.faq.title}
@@ -480,7 +475,7 @@ export default function FAQ() {
             KNOWLEDGE BASE & GUIDELINES
           </span>
           
-          <h2 
+          <h1 
             style={{ 
               fontFamily: "var(--serif)", 
               fontSize: "clamp(34px, 5.5vw, 64px)", 
@@ -491,7 +486,7 @@ export default function FAQ() {
             }}
           >
             Frequently Asked <em style={{ fontStyle: "italic", color: "#b2996a" }}>Questions.</em>
-          </h2>
+          </h1>
           
           <p 
             style={{ 
