@@ -301,7 +301,7 @@ export default function Home() {
       <div style={{ maxWidth: "100%", margin: "0 auto", paddingLeft: window.innerWidth <= 768 ? "4vw" : "8vw", paddingRight: window.innerWidth <= 768 ? "4vw" : "8vw" }}>
         <div style={{ textAlign: "center", marginBottom: "40px" }}>
           <span style={{ fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase", color: "#b2996a", margin: "0 0 12px 0", fontWeight: 500, display: "block" }}>THE OPPORTUNITY</span>
-          <h2 style={{ fontSize: "clamp(30px, 4.5vw, 52px)", fontFamily: "var(--serif)", fontWeight: 300, color: "#1a3a52", margin: "0", lineHeight: 1.2 }}>Available Residential Plot Sizes<br />& Official 4-Year Payment Plans</h2>
+          <h2 style={{ fontSize: "clamp(30px, 4.5vw, 52px)", fontFamily: "var(--serif)", fontWeight: 300, color: "#1a3a52", margin: "0", lineHeight: 1.2 }}>Available Residential Plot Sizes</h2>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", maxWidth: "800px", margin: "0 auto 40px auto", gap: "20px" }}>
           {/* Residential Card 1: 3.5 Marla */}
