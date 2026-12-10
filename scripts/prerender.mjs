@@ -285,7 +285,7 @@ for (const route of routes) {
 
   html = html.replace(
     /<div id="root"><\/div>/i,
-    `<div id="root">${route.bodyHtml.trim()}</div>`
+    `<div id="root"><div style="min-height:100vh;background:#0B1E2B;color:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;box-sizing:border-box;"><h1 style="font-size:clamp(26px,4vw,44px);font-weight:300;letter-spacing:0.08em;color:#b2996a;margin:0 0 14px 0;">${escapeHtml(route.h1)}</h1><p style="max-width:640px;font-size:14px;line-height:1.7;color:rgba(255,255,255,0.78);margin:0 0 28px 0;text-align:center;">${escapeHtml(route.description)}</p><nav aria-label="Primary Navigation" style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;"><a href="/" style="color:rgba(255,255,255,0.55);text-decoration:none;">Home</a><a href="/developer" style="color:rgba(255,255,255,0.55);text-decoration:none;">Developer</a><a href="/the-city" style="color:rgba(255,255,255,0.55);text-decoration:none;">The City</a><a href="/location" style="color:rgba(255,255,255,0.55);text-decoration:none;">Location</a><a href="/payment-plan" style="color:rgba(255,255,255,0.55);text-decoration:none;">Payment Plan</a><a href="/faq" style="color:rgba(255,255,255,0.55);text-decoration:none;">FAQs</a><a href="/enquire" style="color:rgba(255,255,255,0.55);text-decoration:none;">Contact Us</a></nav></div></div>`
   );
 
   fs.mkdirSync(path.dirname(route.outFile), { recursive: true });
